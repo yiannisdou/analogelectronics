@@ -92,6 +92,7 @@ body.resizing,body.resizing *{cursor:col-resize!important;user-select:none!impor
 .termhit{fill:transparent;cursor:crosshair}
 .hitbox{fill:transparent;cursor:move}
 .selbox{fill:none;stroke:none}
+body.teach .sonly,body:not(.teach) .tonly,body:not(.teach) #missionBtn,body:not(.teach) .pi[data-type="D"]{display:none!important}
 .band{fill:var(--accent-soft);fill-opacity:.45;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:5 3;pointer-events:none}
 .sel .selbox{stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 4}
 .wire{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
@@ -186,7 +187,7 @@ a.mlink{color:var(--accent);cursor:pointer;font-size:13px;text-decoration:underl
     <a class="back" id="backLink" href="index.html">← Όλες οι προσομοιώσεις</a>
     <div class="titles">
       <h1>idou circuits <span class="h1sub">· αναλογικά κυκλώματα</span></h1>
-      <div class="subtitle">Στήστε κυκλώματα με πηγή, αντιστάσεις, LED και διόδους, και μετρήστε τάσεις και ρεύματα με βολτόμετρο και αμπερόμετρο.</div>
+      <div class="subtitle">Στήστε κυκλώματα με <span class="tonly">πηγή, αντιστάσεις, LED και διόδους</span><span class="sonly">πηγή, αντιστάσεις και LED</span>, και μετρήστε τάσεις και ρεύματα με βολτόμετρο και αμπερόμετρο.</div>
     </div>
     <button id="themeBtn"></button>
   </header>
@@ -237,12 +238,12 @@ a.mlink{color:var(--accent);cursor:pointer;font-size:13px;text-decoration:underl
     <summary>Πώς λειτουργεί</summary>
     <div id="helpShade"></div>
     <div id="helpBody"><h3><span>Πώς λειτουργεί</span><button id="helpClose" title="Κλείσιμο (Esc)">✕</button></h3>
-    <p><b>Σχεδίαση.</b> Σύρετε στοιχεία από την παλέτα στον πίνακα. Ενώστε δύο ακροδέκτες τραβώντας με το ποντίκι από τον έναν στον άλλον. Αν αφήσετε το καλώδιο σε κενό σημείο ή πάνω σε άλλο καλώδιο, δημιουργείται εκεί κόμβος (τελεία) για διακλάδωση. Ένα νέο καλώδιο έχει μία γωνία (σχήμα Γ): αν ξεκινήσετε να σέρνετε οριζόντια, πηγαίνει πρώτα οριζόντια και μετά κάθετα· αν ξεκινήσετε κάθετα, το αντίθετο. Για να αλλάξετε, γυρίστε το ποντίκι στο σημείο εκκίνησης και ξεκινήστε ξανά. Κάθε ευθύγραμμο τμήμα ενός καλωδίου μετακινείται αν το σύρετε (↕ ή ↔). Όταν οι δύο ακροδέκτες κοιτάζουν προς την ίδια μεριά (παράλληλη σύνδεση), το καλώδιο βγαίνει λίγο πέρα από τον πιο απομακρυσμένο ακροδέκτη και επιστρέφει: σχήμα Π όταν κοιτάζουν πάνω, U όταν κοιτάζουν κάτω. Στη σύνδεση σε σειρά το καλώδιο μένει ευθύ. Κλικ = επιλογή, Delete = διαγραφή, R = περιστροφή κατά 90°.</p>
+    <p><b>Σχεδίαση.</b> Σύρετε στοιχεία από την παλέτα στον πίνακα. Ενώστε δύο ακροδέκτες τραβώντας με το ποντίκι από τον έναν στον άλλον. Αν αφήσετε το καλώδιο σε κενό σημείο ή πάνω σε άλλο καλώδιο, δημιουργείται εκεί κόμβος (τελεία) για διακλάδωση. Ένα νέο καλώδιο έχει μία γωνία (σχήμα Γ): αν ξεκινήσετε να σέρνετε οριζόντια, πηγαίνει πρώτα οριζόντια και μετά κάθετα· αν ξεκινήσετε κάθετα, το αντίθετο. Για να αλλάξετε, γυρίστε το ποντίκι στο σημείο εκκίνησης και ξεκινήστε ξανά. Κάθε ευθύγραμμο τμήμα ενός καλωδίου μετακινείται αν το σύρετε (↕ ή ↔). Δύο ακροδέκτες που κοιτάζουν προς την ίδια μεριά (π.χ. τα πάνω άκρα μιας πηγής και μιας αντίστασης σε παράλληλη σύνδεση) ενώνονται με καλώδιο σε σχήμα Π (από πάνω) ή U (από κάτω). Ακροδέκτες που κοιτάζουν ο ένας τον άλλον (στοιχεία σε σειρά) ενώνονται με ευθεία. Κλικ = επιλογή, Delete = διαγραφή, R = περιστροφή κατά 90°.</p>
     <p><b>Πολλαπλή επιλογή, αντιγραφή.</b> Σύρετε ένα ορθογώνιο σε κενό σημείο για να επιλέξετε όσα στοιχεία περικλείει, ή κάντε Shift+κλικ (ή Ctrl+κλικ) σε στοιχεία. Τα επιλεγμένα μετακινούνται μαζί. Ctrl+C αντιγραφή, Ctrl+V επικόλληση (μαζί με τα καλώδια ανάμεσά τους), Ctrl+X αποκοπή, Ctrl+A επιλογή όλων, Delete διαγραφή, Esc ακύρωση της επιλογής.</p>
     <p><b>Στοιχεία.</b> Η <b>πηγή τάσης</b> έχει ρυθμιζόμενη τάση (το μακρύ πλακίδιο είναι ο θετικός πόλος +). Η <b>γείωση</b> είναι το σημείο αναφοράς 0 V. Η τιμή της <b>αντίστασης</b> γράφεται π.χ. 220, 1k, 4,7k, 1M. Το <b>LED</b> έχει χρώμα κόκκινο, κίτρινο, πράσινο, μπλε ή λευκό· ανάβει μόνο όταν η άνοδος (αριστερά, τρίγωνο) είναι θετικότερη από την κάθοδο (γραμμή) και φωτίζει περισσότερο όσο μεγαλώνει το ρεύμα. Αν περάσει πολύ μεγάλο ρεύμα (πάνω από 60 mA), <b>καίγεται</b> — γι' αυτό μπαίνει πάντα αντίσταση σε σειρά, π.χ. 220 Ω. Η <b>δίοδος</b> είναι δίοδος πυριτίου: η άνοδος (A) είναι η πλευρά του τριγώνου και η κάθοδος (K) η πλευρά της γραμμής· με «⇄ Αναστροφή» γυρίζει ανάποδα. Την τάση της πηγής την αλλάζετε και με τον ολισθητή, σε βήματα 0,1 V.</p>
     <p><b>Όργανα.</b> Το <b>βολτόμετρο</b> μετρά την τάση ανάμεσα στους ακροδέκτες του (+ κόκκινο, − μαύρο) και συνδέεται <b>παράλληλα</b>· έχει πολύ μεγάλη εσωτερική αντίσταση (10 MΩ). Το <b>αμπερόμετρο</b> μετρά το ρεύμα που περνά από μέσα του από το + προς το − και συνδέεται <b>σε σειρά</b>· έχει σχεδόν μηδενική αντίσταση, γι' αυτό αν συνδεθεί παράλληλα στην πηγή προκαλεί βραχυκύκλωμα. Αρνητική ένδειξη σημαίνει ότι το όργανο είναι ανάποδα συνδεδεμένο.</p>
     <p><b>Ροή ρεύματος.</b> Με το κουμπί «Ροή ρεύματος» οι κίτρινες τελείες δείχνουν τη συμβατική φορά του ρεύματος (από το + προς το −)· όσο μεγαλύτερο το ρεύμα, τόσο πιο γρήγορα κινούνται. Το χρώμα των καλωδίων δείχνει το δυναμικό: γκρι κοντά στα 0 V, κόκκινο κοντά στη μέγιστη τάση της πηγής.</p>
-    <p><b>Αποστολή «Η δίοδος».</b> Με το κουμπί «🎯 Αποστολή: Δίοδος» (ή με τη διεύθυνση <code>?mission=diode</code>) ανοίγει καθοδηγούμενη εργασία: υπόθεση, σύνδεση του κυκλώματος με έλεγχο, ορθή και ανάστροφη πόλωση, καταγραφή μετρήσεων και σχεδίαση της χαρακτηριστικής I–V. Οι μετρήσεις και το γράφημα εξάγονται σε CSV και PNG. Το κύκλωμα της αποστολής αποθηκεύεται χωριστά από το ελεύθερο κύκλωμα.</p>
+    <p class="tonly"><b>Αποστολή «Η δίοδος».</b> Με το κουμπί «🎯 Αποστολή: Δίοδος» (ή με τη διεύθυνση <code>?mission=diode</code>) ανοίγει καθοδηγούμενη εργασία: υπόθεση, σύνδεση του κυκλώματος με έλεγχο, ορθή και ανάστροφη πόλωση, καταγραφή μετρήσεων και σχεδίαση της χαρακτηριστικής I–V. Οι μετρήσεις και το γράφημα εξάγονται σε CSV και PNG. Το κύκλωμα της αποστολής αποθηκεύεται χωριστά από το ελεύθερο κύκλωμα.</p>
     <p><b>Τιμές.</b> Η επιλογή «Εμφάνιση των τιμών όλων των στοιχείων» δείχνει τάση, ρεύμα και ισχύ κάθε στοιχείου — χρήσιμη για έλεγχο του νόμου του Ohm. Αν θέλετε οι μαθητές να μετρήσουν μόνοι τους, αφήστε την κλειστή.</p>
     </div>
   </details>
@@ -683,7 +684,7 @@ window.addEventListener('pointermove',ev=>{
     if(!drag.moved){ if(Math.hypot(p.x-drag.px,p.y-drag.py)<4) return; if(!startSegDrag(wi,drag)) { drag.kind='none'; return; } drag.moved=true; }
     const v=drag.horiz?snap(p.y):snap(p.x); drag.j.forEach(j=>{ if(drag.horiz) wi.via[j].y=v; else wi.via[j].x=v; }); redraw(); return; }
   if(drag.kind==='wire'){ if(Math.hypot(p.x-drag.px,p.y-drag.py)>4) drag.moved=true; const tmp=$('temp');
-    const m={x:p.x,y:p.y}; traceMove(drag,m); const pv=tracePreview(drag,{x:p.x,y:p.y});
+    const m={x:p.x,y:p.y}; drag.minY=Math.min(drag.minY??drag.start.y,p.y); drag.maxY=Math.max(drag.maxY??drag.start.y,p.y); traceMove(drag,m); const pv=tracePreview(drag,{x:p.x,y:p.y});
     tmp.style.display=''; tmp.setAttribute('d','M'+pv.map(q=>q.x+','+q.y).join(' L'));
     document.querySelectorAll('.term.hot').forEach(e=>e.classList.remove('hot'));
     const el=document.elementFromPoint(ev.clientX,ev.clientY), tm=termOf(el); if(tm&&el.nextElementSibling&&el.nextElementSibling.classList.contains('term')) el.nextElementSibling.classList.add('hot'); }
@@ -982,6 +983,11 @@ window.addEventListener('resize',()=>{ fitToolbar(); redraw(); });
 buildPalette(); applySideW(); fitToolbar();
 { const s=store.get(KEY); if(!(s&&load(s))) setTimeout(()=>{ if(!mission) flash('Σύρετε εξαρτήματα από αριστερά για να στήσετε κύκλωμα, ή πατήστε «💡 Παράδειγμα» για ένα έτοιμο κύκλωμα με LED.'); },400); }
 redraw(); hist=[stateStr()]; hpos=0; $('undoBtn').disabled=true; $('redoBtn').disabled=true;
+// the diode and its mission are visible only on the teacher's browser: open once with ?douflias (and ?douflias=off to hide them again);
+// the link ?mission=diode shows them for that visit only (for the lesson)
+(function(){ const q=new URLSearchParams(location.search);
+  if(q.has('douflias')){ if(q.get('douflias')==='off') store.set('idouAnalogTeacher',''); else store.set('idouAnalogTeacher','1'); }
+  if(store.get('idouAnalogTeacher')==='1'||q.get('mission')==='diode') document.body.classList.add('teach'); fitToolbar(); })();
 if(new URLSearchParams(location.search).get('mission')==='diode') startMission();
 </script>
 </body>
