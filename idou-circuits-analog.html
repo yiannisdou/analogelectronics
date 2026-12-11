@@ -108,6 +108,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:118px 1fr 330px;gap:
 .lcd{fill:var(--lcd);stroke:var(--stroke);stroke-width:1.2}
 .lcdt{fill:var(--lcdt);font-size:15px;font-weight:bold;text-anchor:middle;dominant-baseline:central;font-family:Consolas,"DejaVu Sans Mono",monospace;pointer-events:none}
 .burnt{fill:#555!important}
+.ak{fill:var(--muted);font-size:12px;font-weight:bold;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#props input[type=range]{width:130px;padding:0;border:none;background:none;accent-color:var(--accent)}
 /* right side */
 #side{display:flex;flex-direction:column;padding:8px 10px;gap:7px;overflow:hidden}
 #side h2{font-size:16px;margin:0;display:flex;align-items:center;gap:6px}
@@ -136,6 +138,28 @@ details[open] #helpBody{display:block;position:fixed;left:50%;top:50%;transform:
 #helpShade{display:none;position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:99}
 details[open] #helpShade{display:block}
 .toolbar.compact > button .txt{display:none}
+/* missions */
+body.mission main{grid-template-columns:118px 1fr 390px}
+body.mission #exBtn,body.mission #showValsLbl,body.mission .ohm,body.mission #sideSp,body.mission #valBox{display:none!important}
+body.mission #side{overflow:auto}
+#missionBox{display:none;flex-direction:column;gap:6px;border:1px solid var(--accent);border-radius:9px;padding:7px 10px;background:var(--accent-soft);flex:0 0 auto}
+body.mission #missionBox{display:flex}
+.mhead{display:flex;align-items:center;gap:6px;font-size:14px}.mhead .mst{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
+.mtitle{font-size:17px;font-weight:bold;color:var(--accent)}
+.mtext{font-size:14.5px;line-height:1.4}.mtext p{margin:4px 0}.mtext ul,.mtext ol{margin:4px 0;padding-left:20px}
+.mnote{color:var(--muted);font-size:13px}
+.mfb{font-size:14px;border-radius:7px;padding:5px 8px;line-height:1.35}.mfb.ok{background:var(--ok-soft);color:var(--ok);font-weight:bold}.mfb.bad{background:var(--bad-soft);color:var(--bad)}.mfb.warn{background:var(--warn-soft)}
+.mnav{display:flex;gap:6px;align-items:center}
+.hopt{display:block;width:100%;text-align:left;margin:4px 0;font-size:14px;line-height:1.3}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.chipv{font-size:13px;border:1px solid var(--line);border-radius:12px;padding:1px 8px;background:var(--panel)}
+.chipv.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:bold}
+.msch svg{width:100%;height:auto;display:block;background:var(--panel);border:1px solid var(--line);border-radius:7px}
+a.mlink{color:var(--accent);cursor:pointer;font-size:13px;text-decoration:underline}
+#recBox{display:none;flex:0 0 auto;flex-direction:column;gap:5px}#recBox.show{display:flex}
+.rtools{display:flex;gap:4px;align-items:center}.rtools button{font-size:13px;padding:3px 8px}
+#chartBox svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+#recTbl{max-height:190px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+
 </style>
 </head>
 <body>
@@ -144,7 +168,7 @@ details[open] #helpShade{display:block}
     <a class="back" id="backLink" href="index.html">← Όλες οι προσομοιώσεις</a>
     <div class="titles">
       <h1>idou circuits <span class="h1sub">· αναλογικά κυκλώματα</span></h1>
-      <div class="subtitle">Στήστε κυκλώματα με πηγή, αντιστάσεις και LED, και μετρήστε τάσεις και ρεύματα με βολτόμετρο και αμπερόμετρο.</div>
+      <div class="subtitle">Στήστε κυκλώματα με πηγή, αντιστάσεις, LED και διόδους, και μετρήστε τάσεις και ρεύματα με βολτόμετρο και αμπερόμετρο.</div>
     </div>
     <button id="themeBtn"></button>
   </header>
@@ -154,6 +178,7 @@ details[open] #helpShade{display:block}
     <button id="delBtn" title="Διαγραφή επιλεγμένου (Delete)">🗑<span class="txt"> Διαγραφή</span></button>
     <button id="flowBtn" title="Κινούμενες τελείες που δείχνουν τη φορά του ρεύματος (συμβατική φορά)">⇢<span class="txt"> Ροή ρεύματος</span></button>
     <span class="spacer"></span>
+    <button id="missionBtn" title="Καθοδηγούμενη εργασία με βήματα">🎯<span class="txt"> Αποστολή: Δίοδος</span></button>
     <button id="exBtn" title="Φορτώνει ένα έτοιμο παράδειγμα">💡<span class="txt"> Παράδειγμα</span></button>
     <button id="clearBtn" title="Σβήσιμο όλου του κυκλώματος">⟲<span class="txt"> Καθαρισμός</span></button>
     <button id="pngBtn" title="Εικόνα του κυκλώματος (PNG)">🖼<span class="txt"> Εικόνα</span></button>
@@ -178,9 +203,11 @@ details[open] #helpShade{display:block}
      <div id="statusBar"><div id="msg"></div><div id="hintTip"></div></div>
     </div>
     <div class="panel" id="side">
+      <div id="missionBox"></div>
       <h2>Όργανα μέτρησης</h2>
       <div id="meters"></div>
-      <label class="chk"><input type="checkbox" id="showVals"> Εμφάνιση των τιμών όλων των στοιχείων</label>
+      <div id="recBox"></div>
+      <label class="chk" id="showValsLbl"><input type="checkbox" id="showVals"> Εμφάνιση των τιμών όλων των στοιχείων</label>
       <div id="valBox" style="display:none"><table class="vt" id="vt"></table></div>
       <div class="sp" style="flex:1" id="sideSp"></div>
       <div class="ohm"><b>Νόμος του Ohm:</b> I = V / R. Το <b>βολτόμετρο</b> συνδέεται <b>παράλληλα</b> στο στοιχείο, το <b>αμπερόμετρο</b> <b>σε σειρά</b> με αυτό.</div>
@@ -191,9 +218,10 @@ details[open] #helpShade{display:block}
     <div id="helpShade"></div>
     <div id="helpBody"><h3><span>Πώς λειτουργεί</span><button id="helpClose" title="Κλείσιμο (Esc)">✕</button></h3>
     <p><b>Σχεδίαση.</b> Σύρετε στοιχεία από την παλέτα στον πίνακα. Ενώστε δύο ακροδέκτες τραβώντας με το ποντίκι από τον έναν στον άλλον. Αν αφήσετε το καλώδιο σε κενό σημείο ή πάνω σε άλλο καλώδιο, δημιουργείται εκεί κόμβος (τελεία) για διακλάδωση. Ένα νέο καλώδιο έχει μία γωνία (σχήμα Γ): αν ξεκινήσετε να σέρνετε οριζόντια, πηγαίνει πρώτα οριζόντια και μετά κάθετα· αν ξεκινήσετε κάθετα, το αντίθετο. Για να αλλάξετε, γυρίστε το ποντίκι στο σημείο εκκίνησης και ξεκινήστε ξανά. Κάθε ευθύγραμμο τμήμα ενός καλωδίου μετακινείται αν το σύρετε (↕ ή ↔). Κλικ = επιλογή, Delete = διαγραφή, R = περιστροφή κατά 90°.</p>
-    <p><b>Στοιχεία.</b> Η <b>πηγή τάσης</b> έχει ρυθμιζόμενη τάση (το μακρύ πλακίδιο είναι ο θετικός πόλος +). Η <b>γείωση</b> είναι το σημείο αναφοράς 0 V. Η τιμή της <b>αντίστασης</b> γράφεται π.χ. 220, 1k, 4,7k, 1M. Το <b>LED</b> έχει χρώμα κόκκινο, κίτρινο, πράσινο, μπλε ή λευκό· ανάβει μόνο όταν η άνοδος (αριστερά, τρίγωνο) είναι θετικότερη από την κάθοδο (γραμμή) και φωτίζει περισσότερο όσο μεγαλώνει το ρεύμα. Αν περάσει πολύ μεγάλο ρεύμα (πάνω από 60 mA), <b>καίγεται</b> — γι' αυτό μπαίνει πάντα αντίσταση σε σειρά, π.χ. 220 Ω.</p>
+    <p><b>Στοιχεία.</b> Η <b>πηγή τάσης</b> έχει ρυθμιζόμενη τάση (το μακρύ πλακίδιο είναι ο θετικός πόλος +). Η <b>γείωση</b> είναι το σημείο αναφοράς 0 V. Η τιμή της <b>αντίστασης</b> γράφεται π.χ. 220, 1k, 4,7k, 1M. Το <b>LED</b> έχει χρώμα κόκκινο, κίτρινο, πράσινο, μπλε ή λευκό· ανάβει μόνο όταν η άνοδος (αριστερά, τρίγωνο) είναι θετικότερη από την κάθοδο (γραμμή) και φωτίζει περισσότερο όσο μεγαλώνει το ρεύμα. Αν περάσει πολύ μεγάλο ρεύμα (πάνω από 60 mA), <b>καίγεται</b> — γι' αυτό μπαίνει πάντα αντίσταση σε σειρά, π.χ. 220 Ω. Η <b>δίοδος</b> είναι δίοδος πυριτίου: η άνοδος (A) είναι η πλευρά του τριγώνου και η κάθοδος (K) η πλευρά της γραμμής· με «⇄ Αναστροφή» γυρίζει ανάποδα. Την τάση της πηγής την αλλάζετε και με τον ολισθητή, σε βήματα 0,1 V.</p>
     <p><b>Όργανα.</b> Το <b>βολτόμετρο</b> μετρά την τάση ανάμεσα στους ακροδέκτες του (+ κόκκινο, − μαύρο) και συνδέεται <b>παράλληλα</b>· έχει πολύ μεγάλη εσωτερική αντίσταση (10 MΩ). Το <b>αμπερόμετρο</b> μετρά το ρεύμα που περνά από μέσα του από το + προς το − και συνδέεται <b>σε σειρά</b>· έχει σχεδόν μηδενική αντίσταση, γι' αυτό αν συνδεθεί παράλληλα στην πηγή προκαλεί βραχυκύκλωμα. Αρνητική ένδειξη σημαίνει ότι το όργανο είναι ανάποδα συνδεδεμένο.</p>
     <p><b>Ροή ρεύματος.</b> Με το κουμπί «Ροή ρεύματος» οι κίτρινες τελείες δείχνουν τη συμβατική φορά του ρεύματος (από το + προς το −)· όσο μεγαλύτερο το ρεύμα, τόσο πιο γρήγορα κινούνται. Το χρώμα των καλωδίων δείχνει το δυναμικό: γκρι κοντά στα 0 V, κόκκινο κοντά στη μέγιστη τάση της πηγής.</p>
+    <p><b>Αποστολή «Η δίοδος».</b> Με το κουμπί «🎯 Αποστολή: Δίοδος» (ή με τη διεύθυνση <code>?mission=diode</code>) ανοίγει καθοδηγούμενη εργασία: υπόθεση, σύνδεση του κυκλώματος με έλεγχο, ορθή και ανάστροφη πόλωση, καταγραφή μετρήσεων και σχεδίαση της χαρακτηριστικής I–V. Οι μετρήσεις και το γράφημα εξάγονται σε CSV και PNG. Το κύκλωμα της αποστολής αποθηκεύεται χωριστά από το ελεύθερο κύκλωμα.</p>
     <p><b>Τιμές.</b> Η επιλογή «Εμφάνιση των τιμών όλων των στοιχείων» δείχνει τάση, ρεύμα και ισχύ κάθε στοιχείου — χρήσιμη για έλεγχο του νόμου του Ohm. Αν θέλετε οι μαθητές να μετρήσουν μόνοι τους, αφήστε την κλειστή.</p>
     </div>
   </details>
@@ -215,11 +243,12 @@ try{ if(window.self!==window.top) $('backLink').style.display='none'; }catch(e){
 { const h=(location.hash||'').toLowerCase(); setTheme(h==='#dark'?true:h==='#light'?false:store.get('gateSimTheme')==='dark'); }
 
 // ---------------- components ----------------
-const NAMES={VS:'Πηγή τάσης',GND:'Γείωση',R:'Αντίσταση',LED:'LED',VM:'Βολτόμετρο',AM:'Αμπερόμετρο',NODE:'Κόμβος'};
-const PREFIX={VS:'V',R:'R',LED:'LED',VM:'VM',AM:'AM'};
+const TWO=['VS','R','LED','D','VM','AM'];
+const NAMES={VS:'Πηγή τάσης',GND:'Γείωση',R:'Αντίσταση',LED:'LED',D:'Δίοδος',VM:'Βολτόμετρο',AM:'Αμπερόμετρο',NODE:'Κόμβος'};
+const PREFIX={VS:'V',R:'R',LED:'LED',D:'D',VM:'VM',AM:'AM'};
 const LEDC={red:{n:'κόκκινο',c:'#e53935',off:'#f4c7c4',vf:1.9},yellow:{n:'κίτρινο',c:'#fdd835',off:'#f6eec0',vf:2.0},green:{n:'πράσινο',c:'#43a047',off:'#cfe8cf',vf:2.1},
   blue:{n:'μπλε',c:'#1e88e5',off:'#c7dcf2',vf:3.0},white:{n:'λευκό',c:'#f4f8ff',g:'#8fbaff',off:'#e4e7ec',vf:3.0}};
-const TL={VS:[[-40,0],[40,0]],R:[[-40,0],[40,0]],LED:[[-40,0],[40,0]],VM:[[-40,0],[40,0]],AM:[[-40,0],[40,0]],GND:[[0,-20]],NODE:[[0,0]]};
+const TL={VS:[[-40,0],[40,0]],R:[[-40,0],[40,0]],LED:[[-40,0],[40,0]],D:[[-40,0],[40,0]],VM:[[-40,0],[40,0]],AM:[[-40,0],[40,0]],GND:[[0,-20]],NODE:[[0,0]]};
 const rot=(x,y,r)=>{ for(let i=0;i<(r||0);i++){ const t=x; x=-y; y=t; } return [x,y]; }; // 90° clockwise each step (screen y points down)
 function terms(c){ return TL[c.type].map(([x,y],k)=>{ const [rx,ry]=rot(x,y,c.r); const [dx,dy]=c.type==='NODE'?[0,0]:rot(Math.sign(x),Math.sign(y),c.r); return {x:c.x+rx,y:c.y+ry,dx,dy,k}; }); }
 const byId=id=>comps.find(c=>c.id===id);
@@ -243,6 +272,8 @@ function parseVal(s){ // "220", "1k", "4,7k", "4k7", "1M", "10 kΩ"
 // ---------------- solver: nodal analysis, LEDs by Newton's method ----------------
 const RS=0.05, RAM=0.001, RVM=1e7, GMIN=1e-9, NVT=0.05, IBURN=0.06, ISHORT=2;
 const ledIs=c=>0.02/Math.exp(LEDC[c.color].vf/NVT); // 20 mA at the nominal forward voltage
+const DIS=0.01/Math.exp(0.7/NVT); // silicon diode (1N4148-like): 10 mA at 0,7 V, reverse current ≈ 8 nA
+const jIs=c=>c.type==='D'?DIS:ledIs(c);
 function solveLinear(A,b){ const n=b.length; for(let i=0;i<n;i++){ let p=i; for(let r=i+1;r<n;r++) if(Math.abs(A[r][i])>Math.abs(A[p][i])) p=r;
     if(Math.abs(A[p][i])<1e-30) return null; [A[i],A[p]]=[A[p],A[i]]; [b[i],b[p]]=[b[p],b[i]];
     for(let r=i+1;r<n;r++){ const f=A[r][i]/A[i][i]; if(!f) continue; for(let c=i;c<n;c++) A[r][c]-=f*A[i][c]; b[r]-=f*b[i]; } }
@@ -253,14 +284,21 @@ function nets(){ // union-find of terminals joined by wires; every ground symbol
   P.G='G'; comps.forEach(c=>terms(c).forEach((t,k)=>{ P[c.id+':'+k]=c.id+':'+k; }));
   wires.forEach(w=>{ const a=w.a.c+':'+w.a.k, b=w.b.c+':'+w.b.k; if(P[a]&&P[b]) u(a,b); });
   comps.forEach(c=>{ if(c.type==='GND') u(c.id+':0','G'); });
+  // a circuit (or part of it) without a ground symbol floats: its voltages are taken from the − pole of its source (or any point)
+  const Q={}, fq=a=>{ while(Q[a]!==a){ Q[a]=Q[Q[a]]; a=Q[a]; } return a; }, uq=(a,b)=>{ a=fq(a); b=fq(b); if(a!==b) Q[a]=b; };
+  Object.keys(P).forEach(k=>{ const r=f(k); Q[r]=r; });
+  comps.forEach(c=>{ if(TWO.includes(c.type)) uq(f(c.id+':0'),f(c.id+':1')); });
+  let noGnd=false; const done=new Set([fq(f('G'))]);
+  [...comps.filter(c=>c.type==='VS').map(c=>c.id+':1'),...Object.keys(P)].forEach(k=>{ const g=fq(f(k)); if(done.has(g)) return; done.add(g);
+    if(comps.some(c=>TWO.includes(c.type)&&fq(f(c.id+':0'))===g)){ noGnd=true; u(k,'G'); } });
   const idx={}; let n=0; const g=f('G'); Object.keys(P).forEach(k=>{ const r=f(k); if(r===g) idx[k]=-1; else { if(!(r in idx)) idx[r]=n++; idx[k]=idx[r]; } });
-  return {node:(c,k)=>idx[c+':'+k],n}; }
+  return {node:(c,k)=>idx[c+':'+k],n,noGnd}; }
 function solve(){
-  const N=nets(), n=N.n, el=comps.filter(c=>['VS','R','LED','VM','AM'].includes(c.type));
+  const N=nets(), n=N.n, el=comps.filter(c=>TWO.includes(c.type));
   const nd=c=>[N.node(c.id,0),N.node(c.id,1)];
   let V=new Array(n).fill(0), ok=true, burntNow=[];
   for(let pass=0;pass<4;pass++){
-    const leds=el.filter(c=>c.type==='LED'&&!c.burnt), vd={}; leds.forEach(c=>vd[c.id]=0);
+    const leds=el.filter(c=>(c.type==='LED'&&!c.burnt)||c.type==='D'), vd={}; leds.forEach(c=>vd[c.id]=0);
     let conv=false;
     for(let it=0;it<400&&!conv;it++){
       const A=Array.from({length:n},()=>new Array(n).fill(0)), b=new Array(n).fill(0);
@@ -272,30 +310,30 @@ function solve(){
         else if(c.type==='VM') G(a,k,1/RVM);
         else if(c.type==='AM') G(a,k,1/RAM);
         else if(c.type==='VS'){ G(a,k,1/RS); I(k,a,c.v/RS); } // Norton: the source pushes current out of its + terminal
-        else if(c.type==='LED'&&!c.burnt){ const Is=ledIs(c), x=vd[c.id], e=Math.exp(Math.min(x/NVT,80)), id=Is*(e-1), gd=Is/NVT*e+1e-12;
+        else if((c.type==='LED'&&!c.burnt)||c.type==='D'){ const Is=jIs(c), x=vd[c.id], e=Math.exp(Math.min(x/NVT,80)), id=Is*(e-1), gd=Is/NVT*e+1e-12;
           G(a,k,gd); I(a,k,id-gd*x); } });
       const x=solveLinear(A,b); if(!x){ ok=false; break; }
       conv=true; for(let i=0;i<n;i++) if(Math.abs(x[i]-V[i])>1e-7*Math.max(1,Math.abs(x[i]))) conv=false;
       V=x;
-      leds.forEach(c=>{ const [a,k]=nd(c), vn=(a>=0?V[a]:0)-(k>=0?V[k]:0), Is=ledIs(c), vcrit=NVT*Math.log(NVT/(Math.SQRT2*Is));
+      leds.forEach(c=>{ const [a,k]=nd(c), vn=(a>=0?V[a]:0)-(k>=0?V[k]:0), Is=jIs(c), vcrit=NVT*Math.log(NVT/(Math.SQRT2*Is));
         const lim=pnjlim(vn,vd[c.id],NVT,vcrit); if(Math.abs(lim-vd[c.id])>1e-9) conv=conv&&Math.abs(lim-vn)<1e-9; vd[c.id]=lim; });
     }
     if(!conv) ok=false;
     // a LED with too much current burns: solve again without it
-    const nb=leds.filter(c=>{ const [a,k]=nd(c), v=(a>=0?V[a]:0)-(k>=0?V[k]:0); return ledIs(c)*(Math.exp(Math.min(v/NVT,80))-1)>IBURN; });
+    const nb=leds.filter(c=>{ if(c.type!=='LED') return false; const [a,k]=nd(c), v=(a>=0?V[a]:0)-(k>=0?V[k]:0); return jIs(c)*(Math.exp(Math.min(v/NVT,80))-1)>IBURN; });
     if(!nb.length) break; nb.forEach(c=>{ c.burnt=true; burntNow.push(c.id); });
   }
   const vAt=(c,k)=>{ const i=N.node(c.id,k); return i>=0?V[i]:0; };
   const res={}; comps.forEach(c=>{ const t=terms(c), va=vAt(c,0), vb=t.length>1?vAt(c,1):va; let i=0, v=va-vb;
     if(c.type==='R') i=v/c.ohm; else if(c.type==='VM') i=v/RVM; else if(c.type==='AM') i=v/RAM;
-    else if(c.type==='VS') i=(v-c.v)/RS; else if(c.type==='LED') i=c.burnt?0:ledIs(c)*(Math.exp(Math.min(v/NVT,80))-1);
+    else if(c.type==='VS') i=(v-c.v)/RS; else if(c.type==='LED') i=c.burnt?0:jIs(c)*(Math.exp(Math.min(v/NVT,80))-1); else if(c.type==='D') i=jIs(c)*(Math.exp(Math.min(v/NVT,80))-1);
     res[c.id]={v,i,va,vb}; });
   return {ok,res,N,V,burntNow,vAt}; }
 
 // current in each wire (for the moving dots): the wires of a group form a tree; each terminal injects its current
 function wireCurrents(S){
   const out={}, inj={}; comps.forEach(c=>{ const r=S.res[c.id]; if(!r) return;
-    if(['VS','R','LED','VM','AM'].includes(c.type)){ inj[c.id+':0']=r.i; inj[c.id+':1']=-r.i; } else inj[c.id+':0']=0; });
+    if(TWO.includes(c.type)){ inj[c.id+':0']=r.i; inj[c.id+':1']=-r.i; } else inj[c.id+':0']=0; });
   const adj={}; wires.forEach(w=>{ const a=w.a.c+':'+w.a.k, b=w.b.c+':'+w.b.k; (adj[a]=adj[a]||[]).push([b,w]); (adj[b]=adj[b]||[]).push([a,w]); });
   const seen=new Set();
   const roots=Object.keys(adj).sort((x,y)=>{ const gx=byId(+x.split(':')[0])?.type==='GND'?0:1, gy=byId(+y.split(':')[0])?.type==='GND'?0:1; return gx-gy; });
@@ -389,6 +427,7 @@ function shapeOf(c,S){ // local coordinates (horizontal); the group is rotated
   if(c.type==='VS') return '<line class="lead" x1="-40" y1="0" x2="-5" y2="0"/><line class="lead" x1="5" y1="0" x2="40" y2="0"/><line class="lead" x1="-5" y1="-18" x2="-5" y2="18" style="stroke-width:2.6"/><line class="lead" x1="5" y1="-9" x2="5" y2="9" style="stroke-width:5"/>';
   if(c.type==='GND') return '<line class="lead" x1="0" y1="-20" x2="0" y2="0"/><line class="lead" x1="-15" y1="0" x2="15" y2="0" style="stroke-width:2.6"/><line class="lead" x1="-9" y1="6" x2="9" y2="6" style="stroke-width:2.4"/><line class="lead" x1="-4" y1="12" x2="4" y2="12" style="stroke-width:2.2"/>';
   if(c.type==='VM'||c.type==='AM') return '<line class="lead" x1="-40" y1="0" x2="-20" y2="0"/><line class="lead" x1="20" y1="0" x2="40" y2="0"/><circle class="gbody" r="20"/>';
+  if(c.type==='D') return '<line class="lead" x1="-40" y1="0" x2="-12" y2="0"/><line class="lead" x1="11" y1="0" x2="40" y2="0"/><path d="M-12,-13 L-12,13 L11,0 Z" fill="var(--stroke)" stroke="var(--stroke)" stroke-width="2.2" stroke-linejoin="round"/><line class="lead" x1="11" y1="-13" x2="11" y2="13" style="stroke-width:2.6"/>';
   if(c.type==='LED'){ const L=LEDC[c.color]||LEDC.red, r=S&&S.res[c.id], i=r?r.i:0, b=c.burnt?0:Math.max(0,Math.min(1,i/0.02));
     const on=b>0.02, fill=c.burnt?'#5a5a5a':on?mix(L.off,L.c,Math.pow(b,0.5)):L.off;
     return `${on?`<circle r="24" fill="${L.g||L.c}" opacity="${(0.25+0.65*Math.pow(b,0.6)).toFixed(2)}" filter="url(#glow)"/>`:''}
@@ -402,9 +441,9 @@ function iconSVG(t){ const c={type:t,r:0,color:'red',v:5,ohm:220};
   if(t==='NODE') return '<svg viewBox="-48 -26 96 52"><line class="lead" x1="-30" y1="0" x2="30" y2="0"/><line class="lead" x1="0" y1="0" x2="0" y2="22"/><circle class="nodedot" r="6" fill="var(--zero)"/></svg>';
   if(t==='GND') return '<svg viewBox="-48 -26 96 52">'+shapeOf(c).replace(/y1="-20"/,'y1="-22"')+'</svg>';
   const let_=t==='VM'?'V':t==='AM'?'A':''; return `<svg viewBox="-48 -28 96 56">${shapeOf(c)}${let_?`<text class="mlet" x="0" y="1">${let_}</text>`:''}</svg>`; }
-function buildPalette(){ const items=[['VS','Πηγή τάσης'],['GND','Γείωση'],['R','Αντίσταση'],['LED','LED'],['VM','Βολτόμετρο'],['AM','Αμπερόμετρο'],['NODE','Κόμβος']];
-  $('palette').innerHTML='<div class="ph">Στοιχεία</div>'+items.slice(0,4).map(([t,n])=>`<div class="pi" data-type="${t}" title="${n}">${iconSVG(t)}<span>${n}</span></div>`).join('')
-    +'<div class="ph">Όργανα</div>'+items.slice(4,6).map(([t,n])=>`<div class="pi" data-type="${t}" title="${n}">${iconSVG(t)}<span>${n}</span></div>`).join('')
+function buildPalette(){ const items=[['VS','Πηγή τάσης'],['GND','Γείωση'],['R','Αντίσταση'],['LED','LED'],['D','Δίοδος'],['VM','Βολτόμετρο'],['AM','Αμπερόμετρο'],['NODE','Κόμβος']];
+  $('palette').innerHTML='<div class="ph">Στοιχεία</div>'+items.slice(0,5).map(([t,n])=>`<div class="pi" data-type="${t}" title="${n}">${iconSVG(t)}<span>${n}</span></div>`).join('')
+    +'<div class="ph">Όργανα</div>'+items.slice(5,7).map(([t,n])=>`<div class="pi" data-type="${t}" title="${n}">${iconSVG(t)}<span>${n}</span></div>`).join('')
     +'<div class="ph">Σύνδεση</div>'+`<div class="pi" data-type="NODE" title="Σημείο διακλάδωσης καλωδίων">${iconSVG('NODE')}<span>Κόμβος</span></div>`;
   $('palette').querySelectorAll('.pi').forEach(el=>el.addEventListener('pointerdown',ev=>startNew(ev,el.dataset.type))); }
 
@@ -462,11 +501,13 @@ function redraw(){
       const bx=L.anchor==='middle'?L.x-wd/2:L.anchor==='end'?L.x-wd+2:L.x-2; g+=`<rect class="lcd" x="${bx}" y="${L.y-12}" width="${wd}" height="24" rx="5"/><text class="lcdt" x="${bx+wd/2}" y="${L.y+1}">${txt}</text>`; }
     else if(c.type==='VS'){ const [px,py]=rot(-14,-14,c.r); g+=`<text class="pol p" x="${c.x+px}" y="${c.y+py}">+</text>`; const L=labelPos(c); g+=`<text class="clabel" x="${L.x}" y="${L.y}" text-anchor="${L.anchor}">${c.label} = ${eng(c.v,'V')}</text>`; }
     else if(c.type==='R'){ const L=labelPos(c); g+=`<text class="clabel" x="${L.x}" y="${L.y}" text-anchor="${L.anchor}">${c.label} = ${eng(c.ohm,'Ω')}</text>`; }
+    else if(c.type==='D'){ const L=labelPos(c); g+=`<text class="clabel" x="${L.x}" y="${L.y}" text-anchor="${L.anchor}">${c.label}</text>`;
+      const vt=c.r%2===1, off=vt?[-16,0]:[0,16], [ax0,ay0]=rot(-28,0,c.r), [kx0,ky0]=rot(28,0,c.r), ax=ax0+off[0], ay=ay0+off[1], kx=kx0+off[0], ky=ky0+off[1]; g+=`<text class="ak" x="${c.x+ax}" y="${c.y+ay}">A</text><text class="ak" x="${c.x+kx}" y="${c.y+ky}">K</text>`; }
     else if(c.type==='LED'){ const L=labelPos(c); g+=`<text class="cval" x="${L.x}" y="${L.y}" text-anchor="${L.anchor}">${c.label}${c.burnt?' · κάηκε!':''}</text>`; }
     T.forEach((t,k)=>{ g+=`<circle class="termhit" cx="${t.x}" cy="${t.y}" r="9" data-term="${c.id}:${k}"/><circle class="term" cx="${t.x}" cy="${t.y}" r="4" style="pointer-events:none"/>`; });
     h+=g+'</g>'; });
   $('compsG').innerHTML=h;
-  renderSide(S); renderProps(); status(S); autosave();
+  renderSide(S); missionTick(S); renderMission(); renderRec(S); renderProps(); status(S); autosave();
   if(!drag) commit(); $('undoBtn').disabled=hpos<=0; $('redoBtn').disabled=hpos>=hist.length-1;
   $('rotBtn').disabled=!(sel&&sel.type==='comp'&&byId(sel.id)&&byId(sel.id).type!=='NODE'); $('delBtn').disabled=!sel;
   $('flowBtn').classList.toggle('on',flowOn);
@@ -478,10 +519,10 @@ function renderSide(S){
   $('meters').innerHTML=M.length?M.map(c=>{ const r=S.res[c.id]; return `<div class="mrow"><span class="mi">${c.type==='VM'?'V':'A'}</span><span class="mn">${c.type==='VM'?'Βολτόμετρο':'Αμπερόμετρο'} ${c.label.replace(/\D/g,'')}</span><span class="mv">${c.type==='VM'?eng(r.v,'V'):eng(r.i,'A')}</span></div>`; }).join('')
     :'<div class="empty">Δεν υπάρχουν όργανα. Σύρετε ένα <b>βολτόμετρο</b> (παράλληλα στο στοιχείο) ή ένα <b>αμπερόμετρο</b> (σε σειρά) από την παλέτα.</div>';
   const show=$('showVals').checked; $('valBox').style.display=show?'':'none'; $('sideSp').style.display=show?'none':'';
-  if(show){ const E=comps.filter(c=>['VS','R','LED'].includes(c.type)).sort((a,b)=>'VSRLED'.indexOf(a.type)-'VSRLED'.indexOf(b.type)||a.label.localeCompare(b.label,undefined,{numeric:true}));
+  if(show){ const ORD={VS:0,R:1,D:2,LED:3}; const E=comps.filter(c=>['VS','R','LED','D'].includes(c.type)).sort((a,b)=>ORD[a.type]-ORD[b.type]||a.label.localeCompare(b.label,undefined,{numeric:true}));
     $('vt').innerHTML='<tr><th>Στοιχείο</th><th>Τάση</th><th>Ρεύμα</th><th>Ισχύς</th></tr>'+(E.length?E.map(c=>{ const r=S.res[c.id];
       const v=c.type==='VS'?-r.v*0+r.v:r.v, i=c.type==='VS'?-r.i:r.i, p=Math.abs(v*i);
-      const nm=c.type==='R'?`${c.label} (${eng(c.ohm,'Ω')})`:c.type==='VS'?`${c.label} (πηγή)`:`${c.label} (${LEDC[c.color].n})`;
+      const nm=c.type==='R'?`${c.label} (${eng(c.ohm,'Ω')})`:c.type==='VS'?`${c.label} (πηγή)`:c.type==='D'?`${c.label} (δίοδος)`:`${c.label} (${LEDC[c.color].n})`;
       return `<tr><td>${nm}</td><td>${eng(Math.abs(v)<1e-9?0:v,'V')}</td><td>${eng(Math.abs(i)<1e-12?0:i,'A')}</td><td>${eng(p<1e-12?0:p,'W')}</td></tr>`; }).join(''):'<tr><td colspan="4" class="empty">Δεν υπάρχουν στοιχεία.</td></tr>'); }
 }
 $('showVals').onchange=()=>redraw();
@@ -497,8 +538,9 @@ function status(S){
   $('hintTip').textContent=sc?({VS:'Πηγή τάσης: το μακρύ πλακίδιο είναι ο θετικός πόλος (+). Αλλάξτε την τάση στο πλαίσιο κάτω αριστερά.',
       R:'Αντίσταση: γράψτε την τιμή π.χ. 220, 1k, 4,7k, 1M.',LED:'LED: ανάβει όταν η άνοδος (τρίγωνο) είναι θετικότερη από την κάθοδο (γραμμή). Χρειάζεται αντίσταση σε σειρά.',
       VM:'Βολτόμετρο: συνδέεται παράλληλα· δείχνει τη διαφορά δυναμικού ανάμεσα στο + και στο −.',AM:'Αμπερόμετρο: συνδέεται σε σειρά· δείχνει το ρεύμα που μπαίνει από το + και βγαίνει από το −.',
+      D:'Δίοδος: η άνοδος (A) είναι η πλευρά του τριγώνου, η κάθοδος (K) η πλευρά της γραμμής. Με «⇄ Αναστροφή» γυρίζει ανάποδα.',
       GND:'Γείωση: το σημείο αναφοράς (0 V). Όλες οι γειώσεις είναι ενωμένες μεταξύ τους.',NODE:'Κόμβος: σημείο διακλάδωσης· τραβήξτε από αυτόν για νέο καλώδιο.'}[sc.type])
-    : sel&&sel.type==='wire'&&wires.find(w=>w.id===sel.id)?(()=>{ const w=wires.find(x=>x.id===sel.id); return `Καλώδιο: δυναμικό ${eng(S.vAt(byId(w.a.c),w.a.k),'V')} ως προς τη γείωση. Σύρετε ένα τμήμα του για να το μετακινήσετε.`; })()
+    : sel&&sel.type==='wire'&&wires.find(w=>w.id===sel.id)?(()=>{ const w=wires.find(x=>x.id===sel.id); return `Καλώδιο: δυναμικό ${eng(S.vAt(byId(w.a.c),w.a.k),'V')} ως προς ${S.N.noGnd?'τον αρνητικό πόλο της πηγής (δεν υπάρχει γείωση)':'τη γείωση'}. Σύρετε ένα τμήμα του για να το μετακινήσετε.`; })()
     : 'Κλικ = επιλογή · Delete = διαγραφή · R = περιστροφή · τραβήξτε από ακροδέκτη σε ακροδέκτη για καλώδιο (σε κενό σημείο → κόμβος)';
   if(Date.now()<flashUntil) return;
   const vs=comps.filter(c=>c.type==='VS'), am=comps.filter(c=>c.type==='AM'), leds=comps.filter(c=>c.type==='LED');
@@ -522,14 +564,19 @@ function renderProps(){
   if(!c||c.type==='NODE'){ propsKey=''; P.className=''; P.innerHTML=''; return; }
   const k=c.type+c.id+':'+(c.color||'')+(c.burnt?'b':''); if(propsKey===k) return; propsKey=k; P.className='show';
   const rotB='<button data-rot title="Περιστροφή 90° (R)">↻</button>';
-  if(c.type==='VS'){ P.innerHTML=`<b>${c.label}:</b><input id="valIn" value="${String(c.v).replace('.',',')}"><span class="note">V</span>${[1.5,3,5,9,12].map(v=>`<button data-q="${v}">${String(v).replace('.',',')} V</button>`).join('')}${rotB}`; }
+  if(c.type==='VS'){ P.innerHTML=`<b>${c.label}:</b><button data-step="-0.1" title="−0,1 V">◀</button><input type="range" id="valRange" min="0" max="12" step="0.1" value="${c.v}"><button data-step="0.1" title="+0,1 V">▶</button><input id="valIn" value="${String(c.v).replace('.',',')}"><span class="note">V</span>${[0,1,2,5,12].map(v=>`<button data-q="${v}">${v} V</button>`).join('')}${rotB}`; }
+  else if(c.type==='D'){ P.innerHTML=`<b>${c.label}:</b><span class="note">δίοδος πυριτίου</span><button data-flip title="Γυρίζει τη δίοδο ανάποδα (άνοδος ↔ κάθοδος)">⇄ Αναστροφή</button>${rotB}`; }
   else if(c.type==='R'){ P.innerHTML=`<b>${c.label}:</b><input id="valIn" value="${eng(c.ohm,'').trim()}"><span class="note">Ω</span>${[100,220,330,470,'1k','10k'].map(v=>`<button data-q="${v}">${v}</button>`).join('')}
       <button data-sym title="Σύμβολο αντίστασης">${resSym==='iec'?'▭':'⋀⋁'}</button>${rotB}`; }
   else if(c.type==='LED'){ P.innerHTML=`<b>${c.label}:</b>${Object.keys(LEDC).map(n=>`<button data-col="${n}" class="${c.color===n?'on':''}"><span class="cdot" style="background:${LEDC[n].c}"></span>${LEDC[n].n}</button>`).join('')}${c.burnt?'<button data-fix class="primary">🔄 Νέο LED</button>':''}${rotB}`; }
   else P.innerHTML=`<b>${NAMES[c.type]}</b>${rotB}`;
-  const I=P.querySelector('#valIn');
+  const I=P.querySelector('#valIn'), RG=P.querySelector('#valRange');
+  const setV=v=>{ v=Math.round(Math.min(Math.max(v,0),30)*100)/100; c.v=v; if(I) I.value=String(v).replace('.',','); if(RG) RG.value=v; redraw(); };
+  if(RG){ RG.oninput=()=>setV(parseFloat(RG.value)); RG.onchange=()=>{ RG.blur(); commit(); }; }
+  P.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{ setV(Math.round((c.v+parseFloat(b.dataset.step))*10)/10); commit(); });
+  const fl=P.querySelector('[data-flip]'); if(fl) fl.onclick=()=>{ flipDiode(c); redraw(); };
   if(I){ const apply=()=>{ const v=parseVal(I.value), okv=c.type==='VS'?(isFinite(v)&&v>=0&&v<=30):(isFinite(v)&&v>=1&&v<=1e7);
-      I.classList.toggle('bad',!okv); if(okv){ if(c.type==='VS') c.v=v; else c.ohm=v; redraw(); } };
+      I.classList.toggle('bad',!okv); if(okv){ if(c.type==='VS'){ c.v=v; if(RG) RG.value=v; } else c.ohm=v; redraw(); } };
     I.oninput=apply; I.onkeydown=ev=>{ if(ev.key==='Enter'||ev.key==='Escape') I.blur(); };
     I.onblur=()=>{ I.value=c.type==='VS'?String(c.v).replace('.',','):eng(c.ohm,'').trim(); I.classList.remove('bad'); commit(); }; }
   P.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ const v=parseVal(b.dataset.q); if(c.type==='VS') c.v=v; else c.ohm=v; propsKey=''; redraw(); });
@@ -538,13 +585,15 @@ function renderProps(){
   const sy=P.querySelector('[data-sym]'); if(sy) sy.onclick=()=>{ resSym=resSym==='iec'?'zig':'iec'; store.set('idouAnalogResSym',resSym); propsKey=''; buildPalette(); redraw(); };
   P.querySelector('[data-rot]').onclick=rotateSel;
 }
+// turn a diode the other way round: the body turns 180° and each wire stays where it was, now on the other terminal
+function flipDiode(c){ c.r=((c.r||0)+2)%4; wires.forEach(w=>{ ['a','b'].forEach(e=>{ if(w[e].c===c.id) w[e].k=1-w[e].k; }); }); }
 function rotateSel(){ const c=sel&&sel.type==='comp'?byId(sel.id):null; if(!c||c.type==='NODE') return; c.r=((c.r||0)+1)%4; wires.forEach(w=>{ if(w.a.c===c.id||w.b.c===c.id) delete w.mo; }); redraw(); }
 $('rotBtn').onclick=rotateSel;
 
 // ---------------- undo / redo ----------------
 let hist=[], hpos=-1;
 const stateStr=()=>JSON.stringify({c:comps,w:wires,n:nextId});
-function commit(){ if(document.activeElement&&document.activeElement.id==='valIn') return; const s=stateStr(); if(hist[hpos]===s) return; hist=hist.slice(0,hpos+1); hist.push(s); if(hist.length>100) hist.shift(); hpos=hist.length-1; }
+function commit(){ if(document.activeElement&&['valIn','valRange'].includes(document.activeElement.id)) return; const s=stateStr(); if(hist[hpos]===s) return; hist=hist.slice(0,hpos+1); hist.push(s); if(hist.length>100) hist.shift(); hpos=hist.length-1; }
 function restore(s){ const d=JSON.parse(s); comps=d.c; wires=d.w; nextId=d.n; sel=null; propsKey=''; }
 function undo(){ if(hpos>0){ hpos--; restore(hist[hpos]); redraw(); } }
 function redo(){ if(hpos<hist.length-1){ hpos++; restore(hist[hpos]); redraw(); } }
@@ -651,7 +700,7 @@ function disarmClear(){ clearTimeout(clearArmed); clearArmed=null; $('clearBtn')
 $('clearBtn').onclick=()=>{ if(comps.length&&!clearArmed){ $('clearBtn').innerHTML='⚠ Ξανά για σβήσιμο'; $('clearBtn').classList.add('primary'); clearArmed=setTimeout(disarmClear,3500); return; }
   disarmClear(); comps=[]; wires=[]; nextId=1; sel=null; propsKey=''; redraw(); };
 function snapshot(){ return JSON.stringify({v:1,app:'idou-analog',title,comps,wires}); }
-function autosave(){ store.set(KEY,snapshot()); }
+function autosave(){ store.set(mission?KEYM:KEY,snapshot()); }
 function load(txt){ try{ const d=JSON.parse(txt); if(!d||!Array.isArray(d.comps)||!Array.isArray(d.wires)) return false;
     const okT=Object.keys(TL); const cs=d.comps.filter(c=>c&&typeof c.id==='number'&&okT.includes(c.type)&&isFinite(c.x)&&isFinite(c.y));
     cs.forEach(c=>{ c.r=[0,1,2,3].includes(c.r)?c.r:0; if(c.type==='VS') c.v=isFinite(c.v)?Math.min(Math.max(+c.v,0),30):5; if(c.type==='R') c.ohm=isFinite(c.ohm)?Math.min(Math.max(+c.ohm,1),1e7):220;
@@ -688,12 +737,179 @@ $('pngBtn').onclick=()=>{
   img.onerror=()=>flash('Δεν ήταν δυνατή η δημιουργία της εικόνας.','bad');
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl)); };
 
+// ---------------- missions (guided tasks) ----------------
+const KEYM='idouAnalogMissionDiode', KEYMS='idouAnalogMissionState';
+let mission=null;
+function newMission(){ return {id:'diode',step:0,hyp:null,okConn:false,sawFwd:false,sawRev:false,recs:[],cmp:false,fb:null}; }
+function saveMission(){ if(mission) store.set(KEYMS,JSON.stringify(mission)); }
+function missionBtnText(){ $('missionBtn').innerHTML=mission?'✖<span class="txt"> Έξοδος από την αποστολή</span>':'🎯<span class="txt"> Αποστολή: Δίοδος</span>'; }
+function freshState(){ sel=null; propsKey=''; hist=[stateStr()]; hpos=0; }
+function startMission(){ if(mission) return; autosave();
+  let m=null; try{ m=JSON.parse(store.get(KEYMS)||'null'); }catch(e){}
+  mission=(m&&m.id==='diode')?Object.assign(newMission(),m):newMission(); mission.fb=null;
+  document.body.classList.add('mission');
+  const s=store.get(KEYM); comps=[]; wires=[]; nextId=1; if(!(s&&load(s))){ comps=[]; wires=[]; nextId=1; title='Η δίοδος'; $('titleIn').value=title; }
+  flashUntil=0; freshState(); missionBtnText(); fitToolbar(); redraw(); }
+function exitMission(){ if(!mission) return; autosave(); saveMission(); mission=null; document.body.classList.remove('mission');
+  const s=store.get(KEY); comps=[]; wires=[]; nextId=1; if(!(s&&load(s))){ comps=[]; wires=[]; nextId=1; title=''; $('titleIn').value=''; }
+  freshState(); missionBtnText(); fitToolbar(); redraw(); }
+$('missionBtn').onclick=()=>{ mission?exitMission():startMission(); };
+
+const NMS={VS:'πηγή τάσης',R:'αντίσταση',D:'δίοδος',AM:'αμπερόμετρο',VM:'βολτόμετρο'};
+function dParts(){ const one=t=>comps.filter(c=>c.type===t); return {VS:one('VS'),R:one('R'),D:one('D'),AM:one('AM'),VM:one('VM'),LED:one('LED')}; }
+function diodeTopo(S){ // null = the connections are right; otherwise a message for the student
+  if(!S) return 'Δεν υπάρχει κύκλωμα.';
+  const P=dParts(), miss=['VS','R','D','AM','VM'].filter(t=>!P[t].length).map(t=>NMS[t]);
+  if(miss.length) return 'Λείπει: '+miss.join(', ')+'.';
+  const many=['VS','R','D','AM','VM'].filter(t=>P[t].length>1).map(t=>NMS[t]);
+  if(many.length) return 'Χρειάζεται ένα μόνο στοιχείο από κάθε είδος. Περισσεύει: '+many.join(', ')+'.';
+  if(P.LED.length) return 'Σε αυτή την αποστολή δεν χρειάζεται LED. Αφαιρέστε το.';
+  const N=S.N, nd=c=>[N.node(c.id,0),N.node(c.id,1)], same=(a,b)=>(a[0]===b[0]&&a[1]===b[1])||(a[0]===b[1]&&a[1]===b[0]);
+  const vs=P.VS[0], r=P.R[0], d=P.D[0], am=P.AM[0], vm=P.VM[0];
+  if(nd(am)[0]===nd(am)[1]) return 'Οι δύο ακροδέκτες του αμπερομέτρου είναι ενωμένοι μεταξύ τους: το ρεύμα δεν περνά μέσα από αυτό.';
+  if(same(nd(am),nd(d))||same(nd(am),nd(r))||same(nd(am),nd(vs))) return 'Το αμπερόμετρο είναι συνδεδεμένο παράλληλα. Το αμπερόμετρο συνδέεται σε σειρά: όλο το ρεύμα του κυκλώματος πρέπει να περνά μέσα από αυτό.';
+  const deg={}; [vs,r,d,am].forEach(c=>nd(c).forEach(n=>deg[n]=(deg[n]||0)+1));
+  if(Object.keys(deg).length!==4||Object.values(deg).some(x=>x!==2)) return 'Η πηγή, η αντίσταση, το αμπερόμετρο και η δίοδος πρέπει να σχηματίζουν έναν κλειστό βρόχο σε σειρά. Ελέγξτε αν κάποιος ακροδέκτης δεν είναι συνδεδεμένος ή αν υπάρχει περιττό καλώδιο.';
+  if(!same(nd(vm),nd(d))){
+    if(same(nd(vm),nd(vs))) return 'Το βολτόμετρο μετρά την τάση της πηγής. Συνδέστε το παράλληλα στη δίοδο: ένας ακροδέκτης στην άνοδο (A) και ένας στην κάθοδο (K).';
+    if(same(nd(vm),nd(r))) return 'Το βολτόμετρο μετρά την τάση της αντίστασης. Συνδέστε το παράλληλα στη δίοδο.';
+    return 'Το βολτόμετρο πρέπει να συνδεθεί παράλληλα στη δίοδο: ένας ακροδέκτης στην άνοδο (A) και ένας στην κάθοδο (K).'; }
+  return null; }
+function diodeFull(S){ const t=diodeTopo(S); if(t) return t; const P=dParts(), vs=P.VS[0], d=P.D[0], am=P.AM[0], vm=P.VM[0], R_=S.res;
+  if(vs.v<1) return 'Ρυθμίστε την πηγή στα 5 V και πατήστε ξανά «Έλεγχος κυκλώματος».';
+  if(R_[d.id].v<0) return 'Οι συνδέσεις είναι σωστές, αλλά η δίοδος είναι γυρισμένη ανάποδα σε σχέση με το σχηματικό: η άνοδος (A) πρέπει να είναι προς τον θετικό πόλο (+) της πηγής. Επιλέξτε τη δίοδο και πατήστε «⇄ Αναστροφή». Τι γίνεται όταν είναι ανάποδα θα το δείτε σε επόμενο βήμα.';
+  if(R_[am.id].i<0) return 'Το αμπερόμετρο δείχνει αρνητική τιμή, άρα είναι ανάποδα συνδεδεμένο: το ρεύμα πρέπει να μπαίνει από το + και να βγαίνει από το −.';
+  if(R_[vm.id].v<0) return 'Το βολτόμετρο δείχνει αρνητική τιμή, άρα είναι ανάποδα συνδεδεμένο: το + πρέπει να είναι στην άνοδο (A) της διόδου.';
+  return null; }
+function dState(S){ if(diodeTopo(S)) return null; const P=dParts(), d=P.D[0], rev=S.res[d.id].v<0, vm=S.res[P.VM[0].id].v, am=S.res[P.AM[0].id].i;
+  // what the instruments show, with the sign of the characteristic (reverse bias = negative V and I)
+  return {vs:P.VS[0].v, vd:rev?-Math.abs(vm):Math.abs(vm), id:rev?-Math.abs(am):Math.abs(am)}; }
+function missionTick(S){ if(!mission) return; const st=dState(S); let ch=false;
+  if(mission.step===3&&st&&st.vd>0&&st.id>1e-3&&Math.abs(st.vs-5)<0.051&&!mission.sawFwd){ mission.sawFwd=true; ch=true; }
+  if(mission.step===4&&st&&st.vd<-0.5&&!mission.sawRev){ mission.sawRev=true; ch=true; }
+  if(ch) saveMission(); }
+
+// ---- measurements and the I–V graph ----
+const TARGETS=[0,0.2,0.4,0.6,0.8,1,1.5,2,3,4,5];
+const fmtN=(v,d)=>(Math.abs(v)<1e-9?0:v).toFixed(d).replace('.',',').replace('-','−');
+function recordPoint(){ const S=lastSol, t=diodeTopo(S); if(t){ mission.fb={c:'bad',t:'Δεν έγινε καταγραφή: '+t}; redraw(); return; }
+  const st=dState(S), p={vs:Math.round(st.vs*100)/100, vd:st.vd, id:st.id}, recs=mission.recs;
+  const i=recs.findIndex(q=>Math.abs(q.vs-p.vs)<0.005&&(q.vd>=0)===(p.vd>=0)); if(i>=0) recs[i]=p; else recs.push(p);
+  mission.fb={c:'ok',t:`Καταγράφηκε: V<sub>D</sub> = ${eng(p.vd,'V')}, I<sub>D</sub> = ${eng(p.id,'A')}`}; saveMission(); redraw(); }
+function targetDone(v){ return mission.recs.some(q=>q.vd>=0&&Math.abs(q.vs-v)<0.005); }
+function niceStep(r,n){ const raw=r/(n||5), e=Math.pow(10,Math.floor(Math.log10(raw))), m=raw/e; return (m<1.5?1:m<3?2:m<7?5:10)*e; }
+function chartSVG(W,H,col,live,big){
+  const pts=(mission?mission.recs:[]).map(p=>({x:p.vd,y:p.id*1000})).sort((a,b)=>a.x-b.x);
+  const all=live?pts.concat([live]):pts;
+  const XL=-0.25; let xmin=Math.max(XL,Math.min(0,...all.map(p=>p.x))), xmax=Math.max(1,...all.map(p=>p.x)), ymin=Math.min(0,...all.map(p=>p.y)), ymax=Math.max(5,...all.map(p=>p.y));
+  xmax*=1.06; ymax*=1.08; if(xmin<0) xmin*=1.06; if(ymin<0) ymin=Math.min(ymin*1.1,-ymax*0.04);
+  const fs=big?16:12, L=big?60:44, Rm=big?20:12, T=big?44:12, B=big?46:32, pw=W-L-Rm, ph=H-T-B;
+  const X=v=>L+(v-xmin)/(xmax-xmin)*pw, Y=v=>T+ph-(v-ymin)/(ymax-ymin)*ph;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Calibri,Carlito,Arial"><rect width="${W}" height="${H}" fill="${col.bg}"/>`;
+  if(big&&title) s+=`<text x="${L}" y="28" font-size="20" font-weight="bold" fill="${col.text}">${title.replace(/[<&]/g,'')}</text>`;
+  const xs=niceStep(xmax-xmin,big?8:5), ys=niceStep(ymax-ymin,big?8:5);
+  for(let v=Math.ceil(xmin/xs)*xs; v<=xmax+1e-9; v+=xs){ const x=X(v); s+=`<line x1="${x}" y1="${T}" x2="${x}" y2="${T+ph}" stroke="${col.grid}" stroke-width="1"/><text x="${x}" y="${T+ph+fs+2}" font-size="${fs}" text-anchor="middle" fill="${col.axis}">${fmtN(v,xs<0.1?2:xs<1?1:0)}</text>`; }
+  for(let v=Math.ceil(ymin/ys)*ys; v<=ymax+1e-9; v+=ys){ const y=Y(v); s+=`<line x1="${L}" y1="${y}" x2="${L+pw}" y2="${y}" stroke="${col.grid}" stroke-width="1"/><text x="${L-5}" y="${y+fs*0.35}" font-size="${fs}" text-anchor="end" fill="${col.axis}">${fmtN(v,ys<1?1:0)}</text>`; }
+  s+=`<line x1="${X(0)}" y1="${T}" x2="${X(0)}" y2="${T+ph}" stroke="${col.text}" stroke-width="1.6"/><line x1="${L}" y1="${Y(0)}" x2="${L+pw}" y2="${Y(0)}" stroke="${col.text}" stroke-width="1.6"/>`;
+  s+=`<text x="${L+pw}" y="${T+ph+B-6}" font-size="${fs}" font-weight="bold" text-anchor="end" fill="${col.text}">V_D (V)</text><text x="${L+6}" y="${T+fs}" font-size="${fs}" font-weight="bold" fill="${col.text}">I_D (mA)</text>`;
+  if(mission&&mission.cmp){ const f=pts.filter(p=>p.x>0.05); if(f.length){ const pm=f.reduce((a,b)=>b.y>a.y?b:a), k=pm.y/pm.x; let x2=xmax, y2=k*x2; if(y2>ymax){ y2=ymax; x2=ymax/k; }
+      s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${col.cmp}" stroke-width="2" stroke-dasharray="7 5"/><text x="${X(x2*0.55)+6}" y="${Y(y2*0.55)}" font-size="${fs}" text-anchor="start" fill="${col.cmp}">αν ήταν αντιστάτης</text>`; } }
+  const cl=p=>({x:Math.max(p.x,xmin),y:p.y});
+  if(pts.length>1) s+=`<polyline points="${pts.map(cl).map(p=>X(p.x).toFixed(1)+','+Y(p.y).toFixed(1)).join(' ')}" fill="none" stroke="${col.line}" stroke-width="2.4" stroke-linejoin="round"/>`;
+  pts.forEach(p=>{ if(p.x<xmin){ const y=Y(p.y); s+=`<path d="M${L+2},${y} l9,-5 v10 z" fill="${col.pt}"/><text x="${L+14}" y="${y-6}" font-size="${fs-1}" fill="${col.pt}">${fmtN(p.x,2)} V</text>`; return; }
+    s+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${big?5:4}" fill="${col.pt}" stroke="${col.bg}" stroke-width="1.2"/>`; });
+  if(live) live=cl(live);
+  if(live) s+=`<circle cx="${X(live.x)}" cy="${Y(live.y)}" r="6" fill="none" stroke="${col.live}" stroke-width="2" stroke-dasharray="3 2"/>`;
+  return s+'</svg>'; }
+const scrCol=()=>({bg:cssv('--panel'),grid:cssv('--grid'),axis:cssv('--muted'),text:cssv('--text'),line:cssv('--accent'),pt:cssv('--one'),live:cssv('--accent'),cmp:cssv('--muted')});
+const pngCol={bg:'#ffffff',grid:'#e3e7ee',axis:'#5b6475',text:'#1d2433',line:'#1f5fbf',pt:'#e8411f',live:'#1f5fbf',cmp:'#5b6475'};
+function exportCSV(){ const rows=[...mission.recs].sort((a,b)=>a.vd-b.vd).map((p,i)=>[i+1,fmtN(p.vs,2),fmtN(p.vd,3),fmtN(p.id*1000,4)].join(';'));
+  download(new Blob(['﻿'+['α/α;V πηγής (V);V_D (V);I_D (mA)',...rows].join('\r\n')],{type:'text/csv;charset=utf-8'}),fileBase()+'_μετρήσεις.csv'); }
+function exportChart(){ const W=900,H=560, img=new Image(); img.onload=()=>{ const c=document.createElement('canvas'); c.width=W*2; c.height=H*2; const ctx=c.getContext('2d'); ctx.scale(2,2); ctx.drawImage(img,0,0,W,H); c.toBlob(b=>download(b,fileBase()+'_χαρακτηριστική.png'),'image/png'); };
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(chartSVG(W,H,pngCol,null,true)); }
+let recClrArm=null;
+function renderRec(S){ const box=$('recBox'), show=!!mission&&mission.step>=5; box.className=show?'show':''; if(!show){ box.innerHTML=''; return; }
+  const st=dState(S), live=st?{x:st.vd,y:st.id*1000}:null, recs=[...mission.recs].sort((a,b)=>a.vd-b.vd);
+  box.innerHTML=`<div class="rtools"><button class="primary" id="recBtn" ${st?'':'disabled'} title="Κρατά τις ενδείξεις των οργάνων">📌 Καταγραφή</button><button id="recUndo" ${mission.recs.length?'':'disabled'} title="Διαγραφή της τελευταίας καταγραφής">↶</button><button id="recClr" ${mission.recs.length?'':'disabled'}>${recClrArm?'⚠ Ξανά':'🗑'}</button><span class="spacer"></span><button id="recCsv" ${recs.length?'':'disabled'} title="Οι μετρήσεις σε αρχείο για το Excel">⬇ CSV</button><button id="recPng" ${recs.length?'':'disabled'} title="Το γράφημα ως εικόνα">🖼 Γράφημα</button></div>
+    <div id="chartBox">${chartSVG(360,205,scrCol(),live)}</div>
+    <div id="recTbl"><table class="vt"><tr><th>#</th><th>V πηγής</th><th>V<sub>D</sub></th><th>I<sub>D</sub></th></tr>${recs.length?recs.map((p,i)=>`<tr><td>${i+1}</td><td>${eng(p.vs,'V')}</td><td>${eng(p.vd,'V')}</td><td>${eng(Math.abs(p.id)<1e-12?0:p.id,'A')}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Καμία μέτρηση ακόμα. Ο διακεκομμένος κύκλος στο γράφημα δείχνει τη σημερινή μέτρηση.</td></tr>'}</table></div>`;
+  $('recBtn').onclick=recordPoint; $('recUndo').onclick=()=>{ mission.recs.pop(); mission.fb=null; saveMission(); redraw(); };
+  $('recClr').onclick=()=>{ if(!recClrArm){ recClrArm=setTimeout(()=>{ recClrArm=null; redraw(); },3000); redraw(); return; } clearTimeout(recClrArm); recClrArm=null; mission.recs=[]; mission.fb=null; saveMission(); redraw(); };
+  $('recCsv').onclick=exportCSV; $('recPng').onclick=exportChart; }
+
+// ---- the steps ----
+const HOPTS=['Όπως σε αντιστάτη: το ρεύμα αυξάνεται ανάλογα με την τάση (ευθεία γραμμή).','Το ρεύμα αυξάνεται, αλλά όχι ανάλογα με την τάση (καμπύλη).','Δεν περνά καθόλου ρεύμα, όποια τάση κι αν εφαρμόσουμε.','Δεν μπορούμε να το προβλέψουμε.'];
+const SYM_D=`<svg viewBox="0 0 340 92"><g stroke="var(--stroke)" stroke-width="2.4" fill="none"><line x1="20" y1="40" x2="75" y2="40"/><line x1="105" y1="40" x2="160" y2="40"/><path d="M75,24 L75,56 L105,40 Z" fill="var(--stroke)"/><line x1="105" y1="24" x2="105" y2="56" stroke-width="3"/>
+  <line x1="200" y1="40" x2="232" y2="40"/><line x1="298" y1="40" x2="330" y2="40"/></g><rect x="232" y="30" width="66" height="20" rx="5" fill="#2b2f36"/><rect x="282" y="30" width="9" height="20" fill="#c9ced6"/>
+  <g font-size="14" font-weight="bold" fill="var(--text)" text-anchor="middle"><text x="38" y="30">A</text><text x="142" y="30">K</text><text x="90" y="80" font-weight="normal" fill="var(--muted)">σύμβολο</text><text x="214" y="30">A</text><text x="314" y="30">K</text><text x="265" y="80" font-weight="normal" fill="var(--muted)">εξάρτημα (λωρίδα = K)</text></g></svg>`;
+const SCH_D=`<svg viewBox="0 0 350 165"><g stroke="var(--stroke)" stroke-width="2.2" fill="none">
+  <line x1="40" y1="30" x2="40" y2="72"/><line x1="24" y1="72" x2="56" y2="72" stroke-width="2.6"/><line x1="32" y1="82" x2="48" y2="82" stroke-width="5"/><line x1="40" y1="82" x2="40" y2="145"/>
+  <line x1="40" y1="30" x2="88" y2="30"/><path d="M88,30 L92,22 L100,38 L108,22 L116,38 L124,22 L132,38 L136,30"/><line x1="136" y1="30" x2="178" y2="30"/>
+  <circle cx="195" cy="30" r="17" fill="var(--panel)"/><line x1="212" y1="30" x2="270" y2="30"/><line x1="270" y1="30" x2="270" y2="66"/>
+  <path d="M258,66 L282,66 L270,88 Z" fill="var(--stroke)"/><line x1="258" y1="88" x2="282" y2="88" stroke-width="2.8"/><line x1="270" y1="88" x2="270" y2="145"/>
+  <line x1="270" y1="45" x2="320" y2="45"/><line x1="320" y1="45" x2="320" y2="60"/><circle cx="320" cy="77" r="17" fill="var(--panel)"/><line x1="320" y1="94" x2="320" y2="125"/><line x1="320" y1="125" x2="270" y2="125"/>
+  <line x1="40" y1="145" x2="270" y2="145"/></g>
+  <circle cx="270" cy="45" r="3.6" fill="var(--stroke)"/><circle cx="270" cy="125" r="3.6" fill="var(--stroke)"/>
+  <g font-weight="bold" fill="var(--text)" font-size="15" text-anchor="middle"><text x="195" y="35">A</text><text x="320" y="82">V</text><text x="112" y="15">220 Ω</text><text x="14" y="80">5 V</text>
+  <text x="252" y="72" font-size="13">A</text><text x="252" y="93" font-size="13">K</text><text x="214" y="160" font-size="13" font-weight="normal" fill="var(--muted)">βρόχος σε σειρά · βολτόμετρο στη δίοδο</text></g>
+  <g font-weight="bold" font-size="14" text-anchor="middle"><text x="56" y="62" fill="#d32f2f">+</text><text x="176" y="17" fill="#d32f2f">+</text><text x="214" y="17" fill="var(--text)">−</text><text x="336" y="60" fill="#d32f2f">+</text><text x="336" y="104" fill="var(--text)">−</text></g></svg>`;
+const chip=(ok,t)=>`<span class="chipv${ok?' done':''}">${ok?'✔ ':''}${t}</span>`;
+const MSTEPS=[
+ {t:'Γνωριμία με τη δίοδο',can:()=>true,html:()=>`<p>Η <b>δίοδος</b> είναι ένα ηλεκτρονικό στοιχείο με δύο ακροδέκτες: την <b>άνοδο (A)</b> και την <b>κάθοδο (K)</b>.</p><div class="msch">${SYM_D}</div>
+   <p>Σε αυτή την αποστολή θα ερευνήσετε πώς συμπεριφέρεται η δίοδος όταν της εφαρμόζουμε τάση. Θα τη βρείτε στην παλέτα, στα «Στοιχεία».</p>`},
+ {t:'Η υπόθεσή σας',can:()=>mission.hyp!==null,html:()=>`<p>Στην Ηλεκτροτεχνία μάθατε ότι σε έναν <b>αντιστάτη</b> το ρεύμα είναι ανάλογο της τάσης (νόμος του Ohm, I = V / R): αν διπλασιαστεί η τάση, διπλασιάζεται και το ρεύμα.</p>
+   <p><b>Πώς πιστεύετε ότι θα αλλάζει το ρεύμα της διόδου, καθώς αυξάνεται η τάση στα άκρα της;</b></p>${HOPTS.map((o,i)=>`<button class="hopt${mission.hyp===i?' on':''}" data-h="${i}">${o}</button>`).join('')}
+   <p class="mnote">Γράψτε την υπόθεση της ομάδας και στο φύλλο εργασίας.</p>`,
+  bind:b=>b.querySelectorAll('[data-h]').forEach(x=>x.onclick=()=>{ mission.hyp=+x.dataset.h; saveMission(); redraw(); })},
+ {t:'Σύνδεση του κυκλώματος',can:S=>mission.okConn&&!diodeTopo(S),html:()=>`<div class="msch">${SCH_D}</div>
+   <ul><li>Πηγή <b>5 V</b>, αντίσταση <b>220 Ω</b>, αμπερόμετρο και δίοδος <b>σε σειρά</b>.</li><li>Η άνοδος (A) της διόδου προς τον θετικό πόλο (+) της πηγής.</li><li>Βολτόμετρο <b>παράλληλα</b> στη δίοδο, με το + στην άνοδο.</li></ul>
+   <div class="mnav"><button id="mCheck" class="primary">✔ Έλεγχος κυκλώματος</button><span class="spacer"></span><a class="mlink" id="mReady">${readyArm?'αντικατάσταση; ξανά κλικ':'έτοιμο κύκλωμα'}</a></div>`,
+  bind:()=>{ $('mCheck').onclick=()=>{ const m=diodeFull(lastSol); mission.okConn=!m;
+      mission.fb=m?{c:'bad',t:m}:{c:'ok',t:'Σωστά! Το κύκλωμα είναι σωστά συνδεδεμένο. Πατήστε «Επόμενο».'+(dParts().R[0].ohm!==220?' (Στο σχηματικό η αντίσταση είναι 220 Ω.)':'')}; saveMission(); redraw(); };
+    $('mReady').onclick=()=>{ if(comps.length&&!readyArm){ readyArm=setTimeout(()=>{ readyArm=null; redraw(); },3500); redraw(); return; } clearTimeout(readyArm); readyArm=null;
+      buildDiodeCircuit(); mission.okConn=false; mission.fb={c:'warn',t:'Φορτώθηκε έτοιμο κύκλωμα. Μελετήστε πώς είναι συνδεδεμένα τα όργανα και πατήστε «Έλεγχος κυκλώματος».'}; saveMission(); redraw(); }; }},
+ {t:'Ορθή πόλωση',can:()=>mission.sawFwd,html:S=>`${brokeMsg(S)}<p>Η άνοδος της διόδου είναι προς τον θετικό πόλο της πηγής: η δίοδος είναι <b>ορθά πολωμένη</b>.</p>
+   <p>Με την πηγή στα <b>5 V</b>, διαβάστε τα όργανα και σημειώστε στο φύλλο την τάση της διόδου V<sub>D</sub> (βολτόμετρο) και το ρεύμα I (αμπερόμετρο).</p>
+   <p>Από τα 5 V της πηγής, πόσα «πέφτουν» στη δίοδο και πόσα στην αντίσταση;</p><div class="chips">${chip(mission.sawFwd,'Μέτρηση με την πηγή στα 5 V')}</div>
+   <p class="mnote">Την τάση της πηγής την αλλάζετε επιλέγοντας την πηγή: εμφανίζεται πλαίσιο κάτω αριστερά.</p>`},
+ {t:'Ανάστροφη πόλωση',can:S=>{ const st=dState(S); return mission.sawRev&&st&&st.vd>-0.05; },html:S=>{ const st=dState(S); return `${brokeMsg(S)}<p>Επιλέξτε τη δίοδο και πατήστε <b>«⇄ Αναστροφή»</b>. Τώρα η κάθοδος είναι προς τον θετικό πόλο: η δίοδος είναι <b>ανάστροφα πολωμένη</b>.</p>
+   <p>Τι δείχνουν τώρα το βολτόμετρο και το αμπερόμετρο; Σημειώστε τα στο φύλλο. Πού «πέφτει» τώρα η τάση της πηγής;</p><p>Στο τέλος γυρίστε τη δίοδο ξανά στην ορθή πόλωση.</p>
+   <div class="chips">${chip(mission.sawRev,'Ανάστροφη πόλωση (πηγή ≥ 1 V)')}${chip(mission.sawRev&&st&&st.vd>-0.05,'Ξανά ορθή πόλωση')}</div>`; }},
+ {t:'Η χαρακτηριστική της διόδου',can:()=>TARGETS.filter(targetDone).length>=8,html:S=>`${brokeMsg(S)}<p>Ρυθμίστε την πηγή διαδοχικά στις παρακάτω τιμές και σε κάθε τιμή πατήστε <b>«📌 Καταγραφή»</b> (κάτω δεξιά). Ο πίνακας και το γράφημα συμπληρώνονται αυτόματα· αντιγράψτε τις τιμές V<sub>D</sub> και I<sub>D</sub> και στο φύλλο.</p>
+   <div class="chips">${TARGETS.map(v=>chip(targetDone(v),fmtN(v,v%1?1:0)+' V')).join('')}</div>
+   <p class="mnote">Χρειάζονται τουλάχιστον 8 τιμές. Προαιρετικά: αναστρέψτε τη δίοδο και καταγράψτε 2–3 τιμές της ανάστροφης πόλωσης· στο γράφημα εμφανίζονται με αρνητική τάση.</p>`},
+ {t:'Συμπεράσματα',can:()=>false,html:()=>`<p>Η υπόθεσή σας ήταν: <i>«${mission.hyp!==null?HOPTS[mission.hyp]:'—'}»</i></p>
+   <label class="chk"><input type="checkbox" id="mCmp" ${mission.cmp?'checked':''}> Σύγκριση με αντιστάτη στο γράφημα</label>
+   <p>Απαντήστε στο φύλλο εργασίας:</p><ol><li>Επαληθεύτηκε η υπόθεσή σας;</li><li>Μέχρι περίπου ποια τάση V<sub>D</sub> το ρεύμα είναι σχεδόν μηδέν;</li><li>Τι συμβαίνει στο ρεύμα πάνω από αυτή την τάση;</li><li>Συμπεριφέρεται η δίοδος σαν αντιστάτης; Γιατί;</li><li>Πότε η δίοδος άγει και πότε όχι;</li></ol>`,
+  bind:()=>{ $('mCmp').onchange=()=>{ mission.cmp=$('mCmp').checked; saveMission(); redraw(); }; }}
+];
+let readyArm=null, restartArm=null;
+function brokeMsg(S){ const t=diodeTopo(S); return t?`<div class="mfb warn">⚠ Το κύκλωμα άλλαξε: ${t}</div>`:''; }
+function renderMission(){ const box=$('missionBox'); if(!mission){ box.innerHTML=''; return; }
+  const k=Math.min(Math.max(mission.step,0),MSTEPS.length-1), st=MSTEPS[k], S=lastSol, last=k===MSTEPS.length-1;
+  box.innerHTML=`<div class="mhead"><b>🎯 Αποστολή: Η δίοδος</b><span class="mst">Βήμα ${k+1} από ${MSTEPS.length}</span></div><div class="mtitle">${st.t}</div><div class="mtext">${st.html(S)}</div>
+    ${mission.fb?`<div class="mfb ${mission.fb.c}">${mission.fb.t}</div>`:''}
+    <div class="mnav"><button id="mPrev" ${k?'':'disabled'}>◀ Πίσω</button><span class="spacer"></span>${last?`<button id="mRestart">${restartArm?'⚠ Ξανά κλικ':'↺ Από την αρχή'}</button>`:`<button id="mNext" class="primary" ${st.can(S)?'':'disabled'}>Επόμενο ▶</button>`}</div>`;
+  $('mPrev').onclick=()=>{ mission.step=k-1; mission.fb=null; saveMission(); redraw(); };
+  if($('mNext')) $('mNext').onclick=()=>{ mission.step=k+1; mission.fb=null; saveMission(); redraw(); $('missionBox').scrollTop=0; };
+  if($('mRestart')) $('mRestart').onclick=()=>{ if(!restartArm){ restartArm=setTimeout(()=>{ restartArm=null; redraw(); },3500); redraw(); return; } clearTimeout(restartArm); restartArm=null; mission=newMission(); saveMission(); redraw(); };
+  if(st.bind) st.bind(box); }
+function buildDiodeCircuit(){ comps=[]; wires=[]; nextId=1; sel=null; propsKey='';
+  const {w,h}=canvasSize(), cx=Math.max(300,snap(w/2-30)), cy=Math.max(200,snap(h/2));
+  const V=addComp('VS',cx-200,cy,{r:1,v:5}), R=addComp('R',cx-60,cy-120,{ohm:220}), A=addComp('AM',cx+80,cy-120),
+    n1=addComp('NODE',cx+170,cy-120), D=addComp('D',cx+170,cy,{r:1}), M=addComp('VM',cx+270,cy,{r:1}),
+    n2=addComp('NODE',cx+170,cy+120), G=addComp('GND',cx-200,cy+140);
+  const W=(a,ka,b,kb,mo)=>wires.push({id:nextId++,a:{c:a.id,k:ka},b:{c:b.id,k:kb},...(mo!==undefined?{mo}:{})});
+  W(V,0,R,0); W(R,1,A,0); W(A,1,n1,0); W(n1,0,D,0); W(n1,0,M,0,0); W(D,1,n2,0); W(M,1,n2,0,70); W(n2,0,G,0); W(V,1,G,0);
+  title='Η δίοδος'; $('titleIn').value=title; }
+
 // ---------------- start ----------------
 function fitToolbar(){ const tb=document.querySelector('.toolbar'); tb.classList.remove('compact'); if(tb.offsetHeight>44) tb.classList.add('compact'); }
 window.addEventListener('resize',()=>{ fitToolbar(); redraw(); });
 buildPalette(); fitToolbar();
-{ const s=store.get(KEY); if(!(s&&load(s))) setTimeout(()=>flash('Σύρετε εξαρτήματα από αριστερά για να στήσετε κύκλωμα, ή πατήστε «💡 Παράδειγμα» για ένα έτοιμο κύκλωμα με LED.'),400); }
+{ const s=store.get(KEY); if(!(s&&load(s))) setTimeout(()=>{ if(!mission) flash('Σύρετε εξαρτήματα από αριστερά για να στήσετε κύκλωμα, ή πατήστε «💡 Παράδειγμα» για ένα έτοιμο κύκλωμα με LED.'); },400); }
 redraw(); hist=[stateStr()]; hpos=0; $('undoBtn').disabled=true; $('redoBtn').disabled=true;
+if(new URLSearchParams(location.search).get('mission')==='diode') startMission();
 </script>
 </body>
 </html>
