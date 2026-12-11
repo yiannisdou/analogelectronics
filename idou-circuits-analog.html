@@ -38,7 +38,12 @@ body.dark button.on{color:#0d1420}
 .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .spacer{flex:1}
 button.ico{font-size:19px;padding:1px 9px;line-height:1.2}
-main{flex:1;min-height:0;display:grid;grid-template-columns:118px 1fr 330px;gap:10px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:118px minmax(300px,1fr) 12px var(--sideW,330px);gap:10px 0}
+#palette{margin-right:10px}
+#split{cursor:col-resize;display:flex;align-items:center;justify-content:center;touch-action:none;border-radius:6px}
+#split::before{content:'';width:4px;height:44px;border-radius:2px;background:var(--line)}
+#split:hover::before,#split.drag::before{background:var(--accent)}
+body.resizing,body.resizing *{cursor:col-resize!important;user-select:none!important}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:0}
 /* palette */
 #palette{padding:6px;display:flex;flex-direction:column;gap:5px;overflow:auto}
@@ -108,8 +113,20 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:118px 1fr 330px;gap:
 .lcd{fill:var(--lcd);stroke:var(--stroke);stroke-width:1.2}
 .lcdt{fill:var(--lcdt);font-size:15px;font-weight:bold;text-anchor:middle;dominant-baseline:central;font-family:Consolas,"DejaVu Sans Mono",monospace;pointer-events:none}
 .burnt{fill:#555!important}
+.vslider{display:flex;flex-direction:column;gap:7px;width:300px;padding:2px 2px 3px}
+.vsh{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:bold}
+.vpill{display:inline-flex;align-items:center;gap:3px;background:var(--accent-soft);color:var(--accent);border-radius:13px;padding:1px 10px 1px 4px;font-weight:bold;font-size:15px}
+#props .vpill input{width:52px;border:none;background:transparent;color:var(--accent);font-weight:bold;text-align:right;padding:0 2px;font-size:15px}
+#props .vpill input:focus{outline:1px solid var(--accent);border-radius:6px}
+.vsr{display:flex;align-items:center;gap:9px}
+#props .rbtn{width:26px;height:26px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;font-weight:bold;border:1.6px solid var(--accent);color:var(--accent);background:transparent;flex:0 0 auto}
+#props .rbtn:hover{background:var(--accent-soft)}
+#props input.vr{-webkit-appearance:none;appearance:none;flex:1;width:auto;height:6px;border-radius:3px;padding:0;border:none;outline:none;background:linear-gradient(to right,var(--accent) 0 var(--p,0%),var(--line) var(--p,0%) 100%)}
+#props input.vr::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);border:3px solid var(--panel);box-shadow:0 0 0 2px var(--accent);cursor:pointer}
+#props input.vr::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--accent);border:3px solid var(--panel);box-shadow:0 0 0 2px var(--accent);cursor:pointer}
+#props input.vr::-moz-range-track{background:transparent}
+
 .ak{fill:var(--muted);font-size:12px;font-weight:bold;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-#props input[type=range]{width:130px;padding:0;border:none;background:none;accent-color:var(--accent)}
 /* right side */
 #side{display:flex;flex-direction:column;padding:8px 10px;gap:7px;overflow:hidden}
 #side h2{font-size:16px;margin:0;display:flex;align-items:center;gap:6px}
@@ -139,7 +156,7 @@ details[open] #helpBody{display:block;position:fixed;left:50%;top:50%;transform:
 details[open] #helpShade{display:block}
 .toolbar.compact > button .txt{display:none}
 /* missions */
-body.mission main{grid-template-columns:118px 1fr 390px}
+body.mission main{--sideW:390px}
 body.mission #exBtn,body.mission #showValsLbl,body.mission .ohm,body.mission #sideSp,body.mission #valBox{display:none!important}
 body.mission #side{overflow:auto}
 #missionBox{display:none;flex-direction:column;gap:6px;border:1px solid var(--accent);border-radius:9px;padding:7px 10px;background:var(--accent-soft);flex:0 0 auto}
@@ -202,6 +219,7 @@ a.mlink{color:var(--accent);cursor:pointer;font-size:13px;text-decoration:underl
      </div>
      <div id="statusBar"><div id="msg"></div><div id="hintTip"></div></div>
     </div>
+    <div id="split" title="Σύρετε για να αλλάξετε το πλάτος των παραθύρων (διπλό κλικ: επαναφορά)"></div>
     <div class="panel" id="side">
       <div id="missionBox"></div>
       <h2>Όργανα μέτρησης</h2>
@@ -398,7 +416,11 @@ function traceMove(d,m){ const S=d.start;
 function tracePreview(d,m){ const S=d.start; if(!d.dir) return [S,m]; return tidyPts([S,d.dir==='h'?{x:m.x,y:S.y}:{x:S.x,y:m.y},m]); }
 // the corner of the L; next to a terminal that faces sideways a short 20 px piece keeps the wire entering/leaving
 // along the terminal's own direction (so it never runs over the component)
-function lCorner(d,T,dS,dT){ const S=d.start; if(!d.dir) return [];
+function lCorner(d,T,dS,dT){ const S=d.start;
+  // two terminals that face the same way (e.g. both up): a Π shape, with two right angles, 20 px beyond the farther terminal
+  if(dS[1]&&dS[1]===dT[1]&&S.x!==T.x){ const Y=dS[1]<0?Math.min(S.y,T.y)-20:Math.max(S.y,T.y)+20; return [{x:S.x,y:Y},{x:T.x,y:Y}]; }
+  if(dS[0]&&dS[0]===dT[0]&&S.y!==T.y){ const X=dS[0]>0?Math.max(S.x,T.x)+20:Math.min(S.x,T.x)-20; return [{x:X,y:S.y},{x:X,y:T.y}]; }
+  if(!d.dir) return [];
   if(d.dir==='h'){ if(S.y===T.y) return []; return [{x:dT[0]?T.x+dT[0]*20:T.x,y:S.y}]; }
   if(S.x===T.x) return []; return [{x:dS[0]?S.x+dS[0]*20:S.x,y:T.y}]; }
 const tdir=T=>T.dx?'h':T.dy?'v':null;
@@ -559,26 +581,28 @@ function status(S){
 
 // ---------------- properties box ----------------
 let propsKey='';
+const fmtV=v=>(+v).toFixed(2).replace('.',','), pctV=v=>Math.max(0,Math.min(100,v/12*100)).toFixed(1);
 function renderProps(){
   const P=$('props'), c=sel&&sel.type==='comp'?byId(sel.id):null;
   if(!c||c.type==='NODE'){ propsKey=''; P.className=''; P.innerHTML=''; return; }
   const k=c.type+c.id+':'+(c.color||'')+(c.burnt?'b':''); if(propsKey===k) return; propsKey=k; P.className='show';
   const rotB='<button data-rot title="Περιστροφή 90° (R)">↻</button>';
-  if(c.type==='VS'){ P.innerHTML=`<b>${c.label}:</b><button data-step="-0.1" title="−0,1 V">◀</button><input type="range" id="valRange" min="0" max="12" step="0.1" value="${c.v}"><button data-step="0.1" title="+0,1 V">▶</button><input id="valIn" value="${String(c.v).replace('.',',')}"><span class="note">V</span>${[0,1,2,5,12].map(v=>`<button data-q="${v}">${v} V</button>`).join('')}${rotB}`; }
+  if(c.type==='VS'){ P.innerHTML=`<div class="vslider"><div class="vsh"><span>Τάση πηγής ${c.label}</span><span class="vpill"><input id="valIn" value="${fmtV(c.v)}" title="Γράψτε τιμή και Enter">V</span></div>
+      <div class="vsr"><button class="rbtn" data-step="-0.1" title="−0,1 V">−</button><input type="range" class="vr" id="valRange" min="0" max="12" step="0.1" value="${c.v}" style="--p:${pctV(c.v)}%"><button class="rbtn" data-step="0.1" title="+0,1 V">+</button></div></div>${rotB}`; }
   else if(c.type==='D'){ P.innerHTML=`<b>${c.label}:</b><span class="note">δίοδος πυριτίου</span><button data-flip title="Γυρίζει τη δίοδο ανάποδα (άνοδος ↔ κάθοδος)">⇄ Αναστροφή</button>${rotB}`; }
   else if(c.type==='R'){ P.innerHTML=`<b>${c.label}:</b><input id="valIn" value="${eng(c.ohm,'').trim()}"><span class="note">Ω</span>${[100,220,330,470,'1k','10k'].map(v=>`<button data-q="${v}">${v}</button>`).join('')}
       <button data-sym title="Σύμβολο αντίστασης">${resSym==='iec'?'▭':'⋀⋁'}</button>${rotB}`; }
   else if(c.type==='LED'){ P.innerHTML=`<b>${c.label}:</b>${Object.keys(LEDC).map(n=>`<button data-col="${n}" class="${c.color===n?'on':''}"><span class="cdot" style="background:${LEDC[n].c}"></span>${LEDC[n].n}</button>`).join('')}${c.burnt?'<button data-fix class="primary">🔄 Νέο LED</button>':''}${rotB}`; }
   else P.innerHTML=`<b>${NAMES[c.type]}</b>${rotB}`;
   const I=P.querySelector('#valIn'), RG=P.querySelector('#valRange');
-  const setV=v=>{ v=Math.round(Math.min(Math.max(v,0),30)*100)/100; c.v=v; if(I) I.value=String(v).replace('.',','); if(RG) RG.value=v; redraw(); };
+  const setV=v=>{ v=Math.round(Math.min(Math.max(v,0),30)*100)/100; c.v=v; if(I) I.value=fmtV(v); if(RG){ RG.value=v; RG.style.setProperty('--p',pctV(v)+'%'); } redraw(); };
   if(RG){ RG.oninput=()=>setV(parseFloat(RG.value)); RG.onchange=()=>{ RG.blur(); commit(); }; }
   P.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{ setV(Math.round((c.v+parseFloat(b.dataset.step))*10)/10); commit(); });
   const fl=P.querySelector('[data-flip]'); if(fl) fl.onclick=()=>{ flipDiode(c); redraw(); };
   if(I){ const apply=()=>{ const v=parseVal(I.value), okv=c.type==='VS'?(isFinite(v)&&v>=0&&v<=30):(isFinite(v)&&v>=1&&v<=1e7);
-      I.classList.toggle('bad',!okv); if(okv){ if(c.type==='VS'){ c.v=v; if(RG) RG.value=v; } else c.ohm=v; redraw(); } };
+      I.classList.toggle('bad',!okv); if(okv){ if(c.type==='VS'){ c.v=v; if(RG){ RG.value=v; RG.style.setProperty('--p',pctV(v)+'%'); } } else c.ohm=v; redraw(); } };
     I.oninput=apply; I.onkeydown=ev=>{ if(ev.key==='Enter'||ev.key==='Escape') I.blur(); };
-    I.onblur=()=>{ I.value=c.type==='VS'?String(c.v).replace('.',','):eng(c.ohm,'').trim(); I.classList.remove('bad'); commit(); }; }
+    I.onblur=()=>{ I.value=c.type==='VS'?fmtV(c.v):eng(c.ohm,'').trim(); I.classList.remove('bad'); commit(); }; }
   P.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ const v=parseVal(b.dataset.q); if(c.type==='VS') c.v=v; else c.ohm=v; propsKey=''; redraw(); });
   P.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>{ c.color=b.dataset.col; redraw(); });
   const fx=P.querySelector('[data-fix]'); if(fx) fx.onclick=()=>{ delete c.burnt; propsKey=''; redraw(); };
@@ -651,7 +675,7 @@ window.addEventListener('pointerup',ev=>{
     const el=document.elementFromPoint(ev.clientX,ev.clientY), tm=termOf(el), p=pt(ev);
     if(tm){ if(tm.c===d.from.c&&tm.k===d.from.k) { redraw(); return; }
       if(wires.some(w=>(w.a.c===d.from.c&&w.a.k===d.from.k&&w.b.c===tm.c&&w.b.k===tm.k)||(w.b.c===d.from.c&&w.b.k===d.from.k&&w.a.c===tm.c&&w.a.k===tm.k))){ flash('Αυτοί οι ακροδέκτες είναι ήδη ενωμένοι.'); redraw(); return; }
-      const T=terms(byId(tm.c))[tm.k], S0=terms(byId(d.from.c))[d.from.k], via=lCorner(d,T,[S0.dx,S0.dy],[T.dx,T.dy]), nw={id:nextId++,a:d.from,b:tm,...(via.length?{via}:{})}; wires.push(nw); alignWire(nw); redraw(); return; }
+      const T=terms(byId(tm.c))[tm.k], S0=terms(byId(d.from.c))[d.from.k], via=lCorner(d,T,[S0.dx,S0.dy],[T.dx,T.dy]), nw={id:nextId++,a:d.from,b:tm,...(via.length?{via}:{})}; wires.push(nw); if(!(via.length===2)) alignWire(nw); redraw(); return; }
     // dropped on a wire or on empty space: a new node there
     if(comps.length>=60){ flash('Το πολύ 60 στοιχεία.'); redraw(); return; }
     const hit=wireAt(p.x,p.y); const n=addComp('NODE',hit?hit.q.x:p.x,hit?hit.q.y:p.y);
@@ -749,10 +773,10 @@ function startMission(){ if(mission) return; autosave();
   mission=(m&&m.id==='diode')?Object.assign(newMission(),m):newMission(); mission.fb=null;
   document.body.classList.add('mission');
   const s=store.get(KEYM); comps=[]; wires=[]; nextId=1; if(!(s&&load(s))){ comps=[]; wires=[]; nextId=1; title='Η δίοδος'; $('titleIn').value=title; }
-  flashUntil=0; freshState(); missionBtnText(); fitToolbar(); redraw(); }
+  flashUntil=0; applySideW(); freshState(); missionBtnText(); fitToolbar(); redraw(); }
 function exitMission(){ if(!mission) return; autosave(); saveMission(); mission=null; document.body.classList.remove('mission');
   const s=store.get(KEY); comps=[]; wires=[]; nextId=1; if(!(s&&load(s))){ comps=[]; wires=[]; nextId=1; title=''; $('titleIn').value=''; }
-  freshState(); missionBtnText(); fitToolbar(); redraw(); }
+  applySideW(); freshState(); missionBtnText(); fitToolbar(); redraw(); }
 $('missionBtn').onclick=()=>{ mission?exitMission():startMission(); };
 
 const NMS={VS:'πηγή τάσης',R:'αντίσταση',D:'δίοδος',AM:'αμπερόμετρο',VM:'βολτόμετρο'};
@@ -903,10 +927,23 @@ function buildDiodeCircuit(){ comps=[]; wires=[]; nextId=1; sel=null; propsKey='
   W(V,0,R,0); W(R,1,A,0); W(A,1,n1,0); W(n1,0,D,0); W(n1,0,M,0,0); W(D,1,n2,0); W(M,1,n2,0,70); W(n2,0,G,0); W(V,1,G,0);
   title='Η δίοδος'; $('titleIn').value=title; }
 
+
+// ---------------- resizable side panel ----------------
+(function(){ const sp=$('split'), M=document.querySelector('main'); let on=false, t=0;
+  const key=()=>mission?'idouAnalogSideWM':'idouAnalogSideW';
+  const apply=w=>{ if(w) M.style.setProperty('--sideW',w+'px'); else M.style.removeProperty('--sideW'); };
+  window.applySideW=()=>{ const w=parseFloat(store.get(key())); apply(isFinite(w)&&w>0?w:null); };
+  const widthAt=x=>{ const r=M.getBoundingClientRect(); return Math.round(Math.min(Math.max(r.right-x-4,260),Math.max(260,r.width-118-12-320))); };
+  sp.addEventListener('pointerdown',ev=>{ ev.preventDefault(); on=true; sp.classList.add('drag'); document.body.classList.add('resizing'); sp.setPointerCapture(ev.pointerId); });
+  sp.addEventListener('pointermove',ev=>{ if(!on) return; apply(widthAt(ev.clientX)); const n=Date.now(); if(n-t>60){ t=n; redraw(); } });
+  const end=ev=>{ if(!on) return; on=false; sp.classList.remove('drag'); document.body.classList.remove('resizing'); const w=widthAt(ev.clientX); apply(w); store.set(key(),String(w)); fitToolbar(); redraw(); };
+  sp.addEventListener('pointerup',end); sp.addEventListener('pointercancel',end);
+  sp.addEventListener('dblclick',()=>{ store.set(key(),''); apply(null); redraw(); });
+})();
 // ---------------- start ----------------
 function fitToolbar(){ const tb=document.querySelector('.toolbar'); tb.classList.remove('compact'); if(tb.offsetHeight>44) tb.classList.add('compact'); }
 window.addEventListener('resize',()=>{ fitToolbar(); redraw(); });
-buildPalette(); fitToolbar();
+buildPalette(); applySideW(); fitToolbar();
 { const s=store.get(KEY); if(!(s&&load(s))) setTimeout(()=>{ if(!mission) flash('Σύρετε εξαρτήματα από αριστερά για να στήσετε κύκλωμα, ή πατήστε «💡 Παράδειγμα» για ένα έτοιμο κύκλωμα με LED.'); },400); }
 redraw(); hist=[stateStr()]; hpos=0; $('undoBtn').disabled=true; $('redoBtn').disabled=true;
 if(new URLSearchParams(location.search).get('mission')==='diode') startMission();
