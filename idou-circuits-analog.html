@@ -319,8 +319,8 @@ body.embed.edit #embReset,body.embed.edit #embFlow{display:none}
     <p><b>Ροή ρεύματος.</b> Με το κουμπί «Ροή ρεύματος» οι κίτρινες τελείες δείχνουν τη συμβατική φορά του ρεύματος (από το + προς το −)· όσο μεγαλύτερο το ρεύμα, τόσο πιο γρήγορα κινούνται. Το χρώμα των καλωδίων δείχνει το δυναμικό: γκρι κοντά στα 0 V, κόκκινο κοντά στη μέγιστη τάση της πηγής.</p>
     <p><b>Αποστολή «Ο αντιστάτης».</b> Από τη λίστα «🎯 Αποστολές» (ή με τη διεύθυνση <code>?mission=resistor</code>) ανοίγει καθοδηγούμενη εργασία για όσους χρησιμοποιούν πρώτη φορά το εργαλείο: γνωριμία με τα βασικά χειριστήρια, υπόθεση, σύνδεση κυκλώματος με έλεγχο, μετρήσεις και η χαρακτηριστική I–V δύο αντιστάσεων (1 kΩ, με θετικές και αρνητικές τάσεις, και 470 Ω).</p>
     <p class="tonly"><b>Αποστολή «Η δίοδος».</b> Από τη λίστα «🎯 Αποστολές» → «Η δίοδος» (ή με τη διεύθυνση <code>?mission=diode</code>) ανοίγει καθοδηγούμενη εργασία: υπόθεση, σύνδεση του κυκλώματος με έλεγχο, ορθή και ανάστροφη πόλωση, καταγραφή μετρήσεων και σχεδίαση της χαρακτηριστικής I–V (καρτέλα «Προσομοίωση 1 · Η δίοδος»). Η καρτέλα «Προσομοίωση 2 · Η δίοδος LED» συγκρίνει κόκκινο και μπλε LED με τη δίοδο, για όσους τελειώσουν νωρίτερα. Οι μετρήσεις και το γράφημα εξάγονται σε CSV και PNG. Το κύκλωμα της αποστολής αποθηκεύεται χωριστά από το ελεύθερο κύκλωμα.</p>
-    <p><b>Αποστολές.</b> Με το «🎯 Αποστολές» ανοίγει η λίστα: οι καθοδηγούμενες αποστολές και όσες έχει βάλει ο εκπαιδευτικός. Σε μια αποστολή του εκπαιδευτικού είτε τα εξαρτήματα είναι ήδη στον πίνακα και τα συνδέετε εσείς, είτε το κύκλωμα είναι έτοιμο και κάνετε μετρήσεις. Απαντάτε στις ερωτήσεις (αριθμός, π.χ. 2,5, στη μονάδα που γράφει δίπλα, ή επιλογή) και πατάτε «✔ Έλεγχος». Ο έλεγχος σύνδεσης δοκιμάζει το κύκλωμά σας σε όλους τους συνδυασμούς των διακοπτών. Αποστολή που σας έστειλε ο εκπαιδευτικός ανοίγει με τον σύνδεσμο ή με το 📂 Άνοιγμα και μένει στη λίστα.</p>
-    <p class="adminonly"><b>Για τον εκπαιδευτικό.</b> Με <b>?διαχείριση</b> στο τέλος της διεύθυνσης (…/idou-circuits-analog.html?διαχείριση) εμφανίζονται τέσσερα κουμπιά που οι μαθητές δεν βλέπουν. <b>🎓 Νέα αποστολή</b>: σχεδιάστε τη λύση και διαλέξτε αν ο μαθητής παίρνει τα εξαρτήματα χωρίς καλώδια ή το έτοιμο κύκλωμα. Προσθέστε ερωτήσεις: αριθμητικές, όπου η σωστή τιμή βγαίνει από το κύκλωμά σας όπως είναι εκείνη τη στιγμή (στοιχείο, μέγεθος, μονάδα, ανοχή), ή πολλαπλής επιλογής. Μετά πάρτε σύνδεσμο, αρχείο αποστολής, «Ενσωμάτωση ως άσκηση» (iframe για τη σελίδα δραστηριοτήτων, με το αρχείο στον φάκελο missions του GitHub) ή «Στη λίστα αποστολών». <b>🔗 Ενσωμάτωση</b>: κώδικας iframe για να μπει το κύκλωμα ως προσομοίωση στην ιστοσελίδα (με τα όργανα, τον πίνακα τιμών, αλλαγή τιμών ή κυκλώματος, αν θέλετε)· το κύκλωμα μπαίνει μέσα στον σύνδεσμο ή ως αρχείο στον φάκελο circuits. <b>✎ Κείμενα</b>: αλλάζετε την εκφώνηση, τις ερωτήσεις και τις απαντήσεις της υπόθεσης στις δύο καθοδηγούμενες αποστολές (αντιστάτης, δίοδος)· οι αλλαγές ισχύουν για όλους όταν ανεβάσετε το mission-texts.json δίπλα στη σελίδα. <b>⚙ Λίστα</b>: σειρά και αφαίρεση αποστολών· οι αλλαγές ισχύουν για όλους όταν ανεβάσετε το missions.json στο repository analogelectronics, δίπλα στο idou-circuits-analog.html.</p>
+    <p><b>Αποστολές.</b> Με το «🎯 Αποστολές» ανοίγει η λίστα: οι καθοδηγούμενες αποστολές και όσες έχει βάλει ο εκπαιδευτικός. Σε μια αποστολή του εκπαιδευτικού είτε τα εξαρτήματα είναι ήδη στον πίνακα και τα συνδέετε εσείς, είτε το κύκλωμα είναι έτοιμο και κάνετε μετρήσεις, είτε ο πίνακας είναι άδειος και φτιάχνετε όλο το κύκλωμα μόνοι σας (με τα εξαρτήματα και τις τιμές που ζητά η αποστολή· τα ονόματα και οι θέσεις δεν παίζουν ρόλο). Απαντάτε στις ερωτήσεις (αριθμός, π.χ. 2,5, στη μονάδα που γράφει δίπλα, ή επιλογή) και πατάτε «✔ Έλεγχος». Ο έλεγχος σύνδεσης δοκιμάζει το κύκλωμά σας σε όλους τους συνδυασμούς των διακοπτών. Αποστολή που σας έστειλε ο εκπαιδευτικός ανοίγει με τον σύνδεσμο ή με το 📂 Άνοιγμα και μένει στη λίστα.</p>
+    <p class="adminonly"><b>Για τον εκπαιδευτικό.</b> Με <b>?διαχείριση</b> στο τέλος της διεύθυνσης (…/idou-circuits-analog.html?διαχείριση) εμφανίζονται τέσσερα κουμπιά που οι μαθητές δεν βλέπουν. <b>🎓 Νέα αποστολή</b>: σχεδιάστε τη λύση και διαλέξτε αν ο μαθητής παίρνει τα εξαρτήματα χωρίς καλώδια, το έτοιμο κύκλωμα ή κενό πίνακα (φτιάχνει μόνος του όλο το κύκλωμα). Προσθέστε ερωτήσεις: αριθμητικές, όπου η σωστή τιμή βγαίνει από το κύκλωμά σας όπως είναι εκείνη τη στιγμή (στοιχείο, μέγεθος, μονάδα, ανοχή), ή πολλαπλής επιλογής. Μετά πάρτε σύνδεσμο, αρχείο αποστολής, «Ενσωμάτωση ως άσκηση» (iframe για τη σελίδα δραστηριοτήτων, με το αρχείο στον φάκελο missions του GitHub) ή «Στη λίστα αποστολών». <b>🔗 Ενσωμάτωση</b>: κώδικας iframe για να μπει το κύκλωμα ως προσομοίωση στην ιστοσελίδα (με τα όργανα, τον πίνακα τιμών, αλλαγή τιμών ή κυκλώματος, αν θέλετε)· το κύκλωμα μπαίνει μέσα στον σύνδεσμο ή ως αρχείο στον φάκελο circuits. <b>✎ Κείμενα</b>: αλλάζετε την εκφώνηση, τις ερωτήσεις και τις απαντήσεις της υπόθεσης στις δύο καθοδηγούμενες αποστολές (αντιστάτης, δίοδος)· οι αλλαγές ισχύουν για όλους όταν ανεβάσετε το mission-texts.json δίπλα στη σελίδα. <b>⚙ Λίστα</b>: σειρά και αφαίρεση αποστολών· οι αλλαγές ισχύουν για όλους όταν ανεβάσετε το missions.json στο repository analogelectronics, δίπλα στο idou-circuits-analog.html.</p>
     <p><b>Τιμές.</b> Η επιλογή «Εμφάνιση των τιμών όλων των στοιχείων» δείχνει τάση, ρεύμα και ισχύ κάθε στοιχείου — χρήσιμη για έλεγχο του νόμου του Ohm. Αν θέλετε οι μαθητές να μετρήσουν μόνοι τους, αφήστε την κλειστή.</p>
     </div>
   </details>
@@ -1544,7 +1544,7 @@ function normMission(d){ if(!d||d.t!=='idou-analog-mission'||!Array.isArray(d.pa
     .slice(0,20).map(q=>q.t==='num'?{t:'num',q:q.q.slice(0,400),c:q.c,k:['v','i','p','m'].includes(q.k)?q.k:'v',unit:q.unit,tol:Math.min(Math.max(+q.tol||5,0.5),50),val:+q.val}
       :{t:'mc',q:q.q.slice(0,400),opts:q.opts.slice(0,6).map(o=>String(o).slice(0,200)),a:q.a});
   return {t:'idou-analog-mission',v:1,id:/^[\w-]{1,40}$/.test(d.id)?d.id:'m'+slugify(d.title).slice(0,20),title:String(d.title||'Αποστολή').slice(0,80),text:String(d.text||'').slice(0,3000),hint:String(d.hint||'').slice(0,2000),
-    start:d.start==='circuit'?'circuit':'parts',parts:P.cs,wires:d.start==='circuit'?P.ws:[],qs,tgt:Array.isArray(d.tgt)?d.tgt.slice(0,64):null}; }
+    start:['circuit','empty'].includes(d.start)?d.start:'parts',parts:P.cs,wires:d.start==='circuit'?P.ws:[],qs,tgt:Array.isArray(d.tgt)?d.tgt.slice(0,64):null,list:d.list!==false}; }
 // ---- solving a copy of a circuit (for the checks) ----
 function solveWith(cs,ws){ const kc=comps, kw=wires; comps=cs; wires=ws; try{ return solve(); } finally{ comps=kc; wires=kw; } }
 const OBS=['LAMP','LED','VM','AM'], obsOf=cs=>cs.filter(c=>OBS.includes(c.type));
@@ -1576,12 +1576,45 @@ function checkWiring(){ // the student's circuit against the teacher's, for ever
     if(msgs.length){ const d=swDesc(T.s); bad.push((d?d[0].toUpperCase()+d.slice(1)+': ':'')+msgs.slice(0,3).join(', ')+'.'); if(bad.length>=3) break; } }
   return bad.length?{ok:false,t:'Η σύνδεση δεν είναι ακόμα σωστή. '+bad.join(' ')}
     :{ok:true,t:cmis.tgt.length>1?`Σωστή σύνδεση: το κύκλωμα κάνει ό,τι πρέπει σε όλους τους συνδυασμούς των διακοπτών (${cmis.tgt.length}).`:'Σωστή σύνδεση: το κύκλωμα κάνει ό,τι πρέπει.'}; }
+// a circuit the student built from nothing: its parts have other names and places. First the parts are compared (type and value),
+// then the page looks for the way to pair the student's switches, lamps, LEDs and meters with the teacher's ones so that
+// they behave the same in every combination of the switches
+const sigOf=c=>c.type==='VS'?'VS:'+c.v:c.type==='R'?'R:'+c.ohm:c.type==='LAMP'?'LAMP:'+c.vn+'/'+c.pn:c.type==='LED'?'LED:'+c.color:c.type;
+function sigTxt(g,n){ const [t,v]=g.split(':'), pl=n>1;
+  if(t==='VS') return `${pl?n+' πηγές':'πηγή'} ${numT(+v)} V`; if(t==='R') return `${pl?n+' αντιστάσεις':'αντίσταση'} ${eng(+v,'Ω')}`;
+  if(t==='LAMP'){ const [a,b]=v.split('/'); return `${pl?n+' λαμπτήρες':'λαμπτήρας'} ${numT(+a)} V / ${numT(+b)} W`; } if(t==='LED') return `${pl?n+' LED':'LED'} ${LEDC[v]?LEDC[v].n:''}`;
+  return ({SW:pl?n+' διακόπτες':'διακόπτης',D:pl?n+' δίοδοι':'δίοδος',VM:pl?n+' βολτόμετρα':'βολτόμετρο',AM:pl?n+' αμπερόμετρα':'αμπερόμετρο'})[t]||t; }
+const sigCount=cs=>{ const m={}; cs.filter(c=>!['NODE','GND'].includes(c.type)).forEach(c=>{ const g=sigOf(c); m[g]=(m[g]||0)+1; }); return m; };
+const needTxt=()=>{ const m=sigCount(cmis.parts); return Object.keys(m).map(g=>sigTxt(g,m[g])).join(', '); };
+function perms(a){ if(a.length<=1) return [a.slice()]; const r=[]; a.forEach((x,i)=>perms(a.slice(0,i).concat(a.slice(i+1))).forEach(p=>r.push([x,...p]))); return r; }
+function checkFree(){ const need=sigCount(cmis.parts), have=sigCount(comps), miss=[], extra=[];
+  Object.keys(need).forEach(g=>{ const d=need[g]-(have[g]||0); if(d>0) miss.push(sigTxt(g,d)); });
+  Object.keys(have).forEach(g=>{ const meter=/^(VM|AM)$/.test(g), d=have[g]-(need[g]||0); if(d>0&&!meter) extra.push(sigTxt(g,d)); }); // more meters than the teacher's do no harm
+  if(miss.length||extra.length) return {ok:false,t:'Τα εξαρτήματα δεν είναι αυτά που χρειάζονται. '+(miss.length?'Λείπει: '+miss.join(', ')+'. ':'')+(extra.length?'Περισσεύει: '+extra.join(', ')+'. ':'')+'(Ελέγξτε και τις τιμές τους.)'};
+  const cs0=clone(comps).map(c=>{ delete c.burnt; return c; }), TS=swsOf(cmis.parts), SS=swsOf(cs0), TO=cmis.parts.filter(c=>OBS.includes(c.type)), SO=cs0.filter(c=>OBS.includes(c.type));
+  let best=null;
+  for(const P of perms(SS)){ // P[j] = the student's switch that plays the teacher's switch TS[j]
+    const G=[]; let bad=false;
+    for(const T of cmis.tgt){ const st={}; TS.forEach((l,j)=>st[P[j]]=T.s[l]); const c2=clone(cs0); setSw(c2,st); const g=observe(c2,clone(wires)); if(!g){ bad=true; break; } G.push({st,g}); }
+    if(bad) return {ok:false,t:'Το κύκλωμα δεν μπορεί να λυθεί: ελέγξτε τις συνδέσεις.'};
+    // which student part can stand for which teacher part (same kind and value, the same behaviour in every combination)
+    const fits=TO.map(t=>SO.filter(s=>s.type===t.type&&(OBS.slice(2).includes(t.type)||sigOf(s)===sigOf(t))&&cmis.tgt.every((T,k)=>!cmpObs(s,T.o[t.label],G[k].g[s.label]??0))));
+    const used=new Set(), go=i=>{ if(i===TO.length) return true; for(const s of fits[i]){ if(used.has(s.id)) continue; used.add(s.id); if(go(i+1)) return true; used.delete(s.id); } return false; };
+    if(go(0)) return {ok:true,t:cmis.tgt.length>1?`Σωστό κύκλωμα: κάνει ό,τι πρέπει σε όλους τους συνδυασμούς των διακοπτών (${cmis.tgt.length}).`:'Σωστό κύκλωμα: κάνει ό,τι πρέπει.'};
+    const sc=fits.filter(f=>f.length).length; if(!best||sc>best.sc) best={sc,G,fits}; }
+  // not right: describe the first teacher part that nobody in the student's circuit imitates
+  const by=new Map(); let n=0; TO.forEach((t,i)=>{ if(n>=3||best.fits[i].length) return; // messages grouped by the position of the switches
+    const cand=SO.filter(s=>s.type===t.type&&(OBS.slice(2).includes(t.type)||sigOf(s)===sigOf(t)));
+    for(let k=0;k<cmis.tgt.length&&cand.length;k++){ const s=cand[0], m=cmpObs(s,cmis.tgt[k].o[t.label],best.G[k].g[s.label]??0); if(m){ const d=swDesc(best.G[k].st); if(!by.has(d)) by.set(d,[]); by.get(d).push(m); n++; break; } } });
+  const msgs=[...by].map(([d,L])=>(d?d[0].toUpperCase()+d.slice(1)+': ':'')+L.join(', ')+'.');
+  return {ok:false,t:'Το κύκλωμα δεν είναι ακόμα σωστό. '+(msgs.join(' ')||'Ελέγξτε τις συνδέσεις και τη θέση των οργάνων.')}; }
 function parseAns(t){ t=String(t||'').trim().replace(/\s+/g,'').replace(',','.').replace(/[a-zA-ZΩµμ]+$/,''); return /^[-−]?\d*\.?\d+$/.test(t)?parseFloat(t.replace('−','-')):NaN; }
 function qName(q,cs){ const c=(cs||comps).find(x=>x.id===q.c); return c?c.label:'?'; }
 const QK={v:'τάση',i:'ρεύμα',p:'ισχύς',m:'ένδειξη'};
 function numOk(q,a){ const e=(q.k==='m'?q.val:Math.abs(q.val))/UNITS[q.unit], g=q.k==='m'?a:Math.abs(a); return Math.abs(g-e)<=q.tol/100*Math.abs(e)+0.006; }
 function cmCheck(){ const res=[]; let all=true;
-  if(cmis.start==='parts'&&cmis.tgt&&cmis.tgt.length&&obsOf(cmis.parts).length){ const r=checkWiring(); res.push(r); if(!r.ok) all=false; }
+  if(cmis.start==='empty'&&!obsOf(cmis.parts).length){ const r=checkFree(); res.push(r); if(!r.ok) all=false; }
+  if(cmis.start!=='circuit'&&cmis.tgt&&cmis.tgt.length&&obsOf(cmis.parts).length){ const r=cmis.start==='empty'?checkFree():checkWiring(); res.push(r); if(!r.ok) all=false; }
   cmis.qs.forEach((q,i)=>{ const a=cmState.a[i];
     if(q.t==='num'){ const v=parseAns(a); if(a===undefined||a===''||isNaN(v)){ all=false; res.push({ok:false,t:`Ερώτηση ${i+1}: δεν έχετε δώσει απάντηση (μόνο αριθμός, π.χ. 2,5).`,q:i}); return; }
       const ok=numOk(q,v); if(!ok) all=false; res.push({ok,t:`Ερώτηση ${i+1}: ${ok?'σωστή απάντηση':'η απάντηση δεν είναι σωστή· ξαναμετρήστε'}.`,q:i}); }
@@ -1591,14 +1624,14 @@ function cmCheck(){ const res=[]; let all=true;
   cmSave(); cmKey=''; redraw(); }
 const doneList=()=>{ try{ const a=JSON.parse(store.get(KEYDONE)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } };
 function cmSave(){ if(cmis) store.set('idouAnalogCMA_'+cmis.id,JSON.stringify({a:cmState.a})); }
-function cmBuild(){ comps=clone(cmis.parts).map(c=>{ delete c.burnt; c.fixed=true; return c; }); wires=clone(cmis.wires||[]);
+function cmBuild(){ comps=cmis.start==='empty'?[]:clone(cmis.parts).map(c=>{ delete c.burnt; c.fixed=true; return c; }); wires=cmis.start==='empty'?[]:clone(cmis.wires||[]);
   nextId=Math.max(0,...comps.map(c=>c.id),...wires.map(w=>w.id))+1; sel=null; msel.clear(); title=cmis.title; $('titleIn').value=title; }
 function startCM(m,embedded){ if(mission) exitMission(); else if(cmis) exitCM(); else autosave();
   cmis=m; cmis.embedded=!!embedded; let st=null; try{ st=JSON.parse(store.get('idouAnalogCMA_'+m.id)||'null'); }catch(e){}
   cmState={a:st&&typeof st.a==='object'&&st.a?st.a:{},res:null,hint:false,all:false};
-  palAllowed=['NODE','GND','VM','AM']; buildPalette(); document.body.classList.add('mission');
+  palAllowed=m.start==='empty'?[...new Set(['NODE','GND','VM','AM',...m.parts.map(c=>c.type)])]:['NODE','GND','VM','AM']; buildPalette(); document.body.classList.add('mission');
   const s=store.get('idouAnalogCM_'+m.id); comps=[]; wires=[];
-  if(!(s&&load(s)&&m.parts.every(p=>comps.some(c=>c.id===p.id&&c.fixed&&c.type===p.type)))) cmBuild();
+  if(!(s&&load(s)&&(m.start==='empty'||m.parts.every(p=>comps.some(c=>c.id===p.id&&c.fixed&&c.type===p.type))))) cmBuild();
   title=m.title; $('titleIn').value=title; flashUntil=0; cmKey=''; disarmClear(); applySideW(); freshState(); missionBtnText(); fitToolbar(); redraw(); viewFit(); }
 function exitCM(){ if(!cmis) return; autosave(); cmSave(); cmis=null; cmState=null; disarmClear(); palAllowed=null; buildPalette(); document.body.classList.remove('mission');
   const s=store.get(KEY); comps=[]; wires=[]; nextId=1; if(!(s&&load(s))){ comps=[]; wires=[]; nextId=1; title=''; $('titleIn').value=''; }
@@ -1611,7 +1644,7 @@ function renderCM(){ const box=$('missionBox'), st=cmState;
   // the same strip above the drawing as the guided missions: title and buttons on one line, the text below it (it can be folded)
   let h=`<div class="mhead"><b>${cmis.embedded?'📝 Άσκηση':'🎯 Αποστολή'}</b>${doneList().includes(cmis.id)?'<span class="mst">✔ ολοκληρώθηκε</span>':''}<span class="mtitle">${escH(cmis.title)}</span>
     <div class="mnav"><button id="cmColl" class="mcol" title="${st.coll?'Εμφάνιση της εκφώνησης':'Σύμπτυξη της εκφώνησης, για περισσότερο χώρο σχεδίασης'}">${st.coll?'▼ Εκφώνηση':'▲'}</button>${cmis.hint?`<button id="cmHint">💡 ${st.hint?'Απόκρυψη βοήθειας':'Βοήθεια'}</button>`:''}<button id="cmCheck" class="primary">✔ Έλεγχος</button></div></div>
-    <div class="mbody"><div class="mleft"><div class="mtext">${cmis.text?'<p>'+txtH(cmis.text)+'</p>':''}<p class="mnote">${cmis.start==='parts'?'Τα εξαρτήματα είναι ήδη στον πίνακα: ενώστε τα με καλώδια (τραβήξτε από ακροδέκτη σε ακροδέκτη). Από την παλέτα προσθέτετε κόμβους, γείωση και όργανα μέτρησης.':'Το κύκλωμα είναι έτοιμο. Ανοίξτε και κλείστε τους διακόπτες και μετρήστε με το βολτόμετρο και το αμπερόμετρο της παλέτας.'}</p>`;
+    <div class="mbody"><div class="mleft"><div class="mtext">${cmis.text?'<p>'+txtH(cmis.text)+'</p>':''}<p class="mnote">${cmis.start==='empty'?'Φτιάξτε το κύκλωμα από την αρχή, με τα εξαρτήματα της παλέτας (ρυθμίστε και τις τιμές τους).'+(cmis.list?' Θα χρειαστείτε: <b>'+escH(needTxt())+'</b>.':''):cmis.start==='parts'?'Τα εξαρτήματα είναι ήδη στον πίνακα: ενώστε τα με καλώδια (τραβήξτε από ακροδέκτη σε ακροδέκτη). Από την παλέτα προσθέτετε κόμβους, γείωση και όργανα μέτρησης.':'Το κύκλωμα είναι έτοιμο. Ανοίξτε και κλείστε τους διακόπτες και μετρήστε με το βολτόμετρο και το αμπερόμετρο της παλέτας.'}</p>`;
   if(cmis.qs.length) h+=cmis.qs.map((q,i)=>q.t==='num'?`<div class="cq"><b>${i+1}.</b> ${txtH(q.q)}<br><input class="cqin" data-q="${i}" value="${escH(st.a[i]??'')}" inputmode="decimal" autocomplete="off"> ${q.unit.replace('W','W')}${mark(i)}</div>`
     :`<div class="cq"><b>${i+1}.</b> ${txtH(q.q)}${mark(i)}${q.opts.map((o,j)=>`<button class="hopt${st.a[i]===j?' on':''}" data-mc="${i}:${j}">${escH(o)}</button>`).join('')}</div>`).join('');
   h+='</div>';
@@ -1664,9 +1697,10 @@ function mkProblems(){ const P=[], L=comps.filter(c=>c.label).map(c=>c.label);
   return P; }
 function mkBuild(){ const P=mkProblems(); if(P.length) return {err:P[0]};
   const parts=comps.filter(c=>MK.start==='circuit'||!['NODE','GND'].includes(c.type)).map(c=>{ const o=clone(c); delete o.burnt; delete o.fixed; return o; });
-  const m={t:'idou-analog-mission',v:1,id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:MK.title.trim()||title||'Αποστολή',text:MK.text.trim(),hint:MK.hint.trim(),start:MK.start,parts,qs:clone(MK.qs.filter(q=>q.t==='mc'||parts.some(c=>c.id===q.c)))};
+  if(MK.start==='empty'&&comps.filter(c=>c.type==='SW').length>4) return {err:'Σε αποστολή με κενό πίνακα, το πολύ 4 διακόπτες.'};
+  const m={t:'idou-analog-mission',v:1,id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:MK.title.trim()||title||'Αποστολή',text:MK.text.trim(),hint:MK.hint.trim(),start:MK.start,list:MK.list!==false,parts,qs:clone(MK.qs.filter(q=>q.t==='mc'||parts.some(c=>c.id===q.c)))};
   if(MK.start==='circuit'){ m.wires=clone(wires); if(!m.qs.length) return {err:'Με έτοιμο κύκλωμα, προσθέστε τουλάχιστον μία ερώτηση (τι πρέπει να μετρήσουν ή να απαντήσουν οι μαθητές).'}; }
-  else { if(!obsOf(parts).length&&!m.qs.length) return {err:'Για να ελεγχθεί η σύνδεση χρειάζεται λαμπτήρας, LED ή όργανο μέτρησης στο κύκλωμα (ή προσθέστε ερωτήσεις).'};
+  else { if(!obsOf(parts).length&&!m.qs.length&&MK.start!=='empty') return {err:'Για να ελεγχθεί η σύνδεση χρειάζεται λαμπτήρας, LED ή όργανο μέτρησης στο κύκλωμα (ή προσθέστε ερωτήσεις).'};
     const cs=comps.filter(c=>c.type!=='GND'||true).map(c=>{ const o=clone(c); delete o.burnt; return o; }), T=targets(cs,clone(wires)); if(!T) return {err:'Το κύκλωμα δεν λύνεται σε κάποιον συνδυασμό των διακοπτών.'}; m.tgt=T; }
   return normMission(m)?m:{err:'Η αποστολή δεν φτιάχτηκε σωστά.'}; }
 function mkRender(msg){ const B=$('mkBody'), P=mkProblems(), S=lastSol||solve();
@@ -1678,8 +1712,12 @@ function mkRender(msg){ const B=$('mkBody'), P=mkProblems(), S=lastSol||solve();
     <label class="h" for="mkH">Υπόδειξη για το κουμπί «Βοήθεια» (προαιρετικά)</label><textarea id="mkH" rows="2" maxlength="2000">${escH(MK.hint)}</textarea>
     <label class="h">Τι παίρνει ο μαθητής</label>
     <label class="r"><input type="radio" name="mkS" value="parts"${MK.start==='parts'?' checked':''}> τα εξαρτήματα στη θέση τους, <b>χωρίς καλώδια</b> (τα συνδέει ο ίδιος)</label><br>
-    <label class="r"><input type="radio" name="mkS" value="circuit"${MK.start==='circuit'?' checked':''}> το <b>έτοιμο κύκλωμα</b> (κάνει μετρήσεις και απαντά)</label>
-    <div class="info">${MK.start==='parts'?`Εξαρτήματα: <b>${parts.map(c=>c.label).join(', ')}</b> (οι τιμές τους δεν αλλάζουν). Ο μαθητής προσθέτει μόνο κόμβους, γείωση και όργανα.<br>
+    <label class="r"><input type="radio" name="mkS" value="circuit"${MK.start==='circuit'?' checked':''}> το <b>έτοιμο κύκλωμα</b> (κάνει μετρήσεις και απαντά)</label><br>
+    <label class="r"><input type="radio" name="mkS" value="empty"${MK.start==='empty'?' checked':''}> <b>κενό πίνακα</b> (φτιάχνει μόνος του όλο το κύκλωμα από την παλέτα)</label>
+    <div class="info">${MK.start==='empty'?`Ο μαθητής ξεκινά με άδειο πίνακα· η παλέτα έχει μόνο τα είδη εξαρτημάτων του κυκλώματός σας (και κόμβους, γείωση, όργανα).
+      Ο έλεγχος κοιτά πρώτα αν έβαλε τα ίδια εξαρτήματα με τις ίδιες τιμές (${escH((()=>{ const m=sigCount(comps); return Object.keys(m).map(g=>sigTxt(g,m[g])).join(', '); })())}) και μετά αν ${obs.length?`${obs.map(c=>c.label).join(', ')} συμπεριφέρονται όπως στο δικό σας${sws.length?` σε όλους τους συνδυασμούς των διακοπτών (${1<<sws.length})`:''}· τα ονόματα και οι θέσεις δεν παίζουν ρόλο`:'… — ⚠ δεν υπάρχει λαμπτήρας, LED ή όργανο, άρα ελέγχονται μόνο τα εξαρτήματα και οι ερωτήσεις'}.<br>
+      <label class="r" style="margin-top:4px"><input type="checkbox" id="mkList"${MK.list!==false?' checked':''}> Να βλέπει ο μαθητής ποια εξαρτήματα θα χρειαστεί</label>`
+      :MK.start==='parts'?`Εξαρτήματα: <b>${parts.map(c=>c.label).join(', ')}</b> (οι τιμές τους δεν αλλάζουν). Ο μαθητής προσθέτει μόνο κόμβους, γείωση και όργανα.<br>
       ${obs.length?`Έλεγχος σύνδεσης: συγκρίνονται ${obs.map(c=>c.label).join(', ')} με το δικό σας κύκλωμα${sws.length?` σε όλους τους συνδυασμούς των διακοπτών (${1<<sws.length})`:''}.`:'⚠ Δεν υπάρχει λαμπτήρας, LED ή όργανο: η σύνδεση δεν μπορεί να ελεγχθεί, μόνο οι ερωτήσεις.'}`
       :`Ο μαθητής παίρνει το κύκλωμα όπως είναι τώρα (και τους διακόπτες στη θέση που είναι). Ελέγχονται οι απαντήσεις στις ερωτήσεις.`}</div>`;
   // questions
@@ -1707,7 +1745,7 @@ function mkRender(msg){ const B=$('mkBody'), P=mkProblems(), S=lastSol||solve();
     <div class="small" style="margin-top:8px">Ο σύνδεσμος ανοίγει τη σελίδα με την αποστολή έτοιμη (για το e-class ή την ιστοσελίδα). Το αρχείο ανοίγει με το 📂 Άνοιγμα. Η αποστολή μένει στη λίστα «🎓 Από τον εκπαιδευτικό» στον υπολογιστή του μαθητή.</div>`;
   B.innerHTML=h;
   const sync=()=>{ MK.title=$('mkT').value; MK.text=$('mkX').value; MK.hint=$('mkH').value; if($('qQ')) MKF.q=$('qQ').value; MKF.mq=$('mQ').value; MKF.mo=$('mO').value; mkSave(); };
-  ['mkT','mkX','mkH','mQ','mO'].forEach(id=>$(id).oninput=sync);
+  ['mkT','mkX','mkH','mQ','mO'].forEach(id=>$(id).oninput=sync); if($('mkList')) $('mkList').onchange=()=>{ MK.list=$('mkList').checked; mkSave(); };
   B.querySelectorAll('input[name=mkS]').forEach(r=>r.onchange=()=>{ sync(); MK.start=r.value; mkSave(); mkRender(); });
   B.querySelectorAll('[data-qdel]').forEach(b=>b.onclick=()=>{ sync(); MK.qs.splice(+b.dataset.qdel,1); mkSave(); mkRender(); });
   B.querySelectorAll('[data-qup]').forEach(b=>b.onclick=()=>{ sync(); const i=+b.dataset.qup; [MK.qs[i-1],MK.qs[i]]=[MK.qs[i],MK.qs[i-1]]; mkSave(); mkRender(); });
