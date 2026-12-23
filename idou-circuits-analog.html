@@ -270,6 +270,23 @@ body.embed #helpBtn,body.embed #fsBtn{display:none!important}
   body.mission .mrow{padding:3px 8px} body.mission .mrow .mv{font-size:18px} .mrow .mi{width:24px;height:24px}
   #side{gap:5px;padding:6px 8px} button.recbig{padding:4px 8px;font-size:16px} #chartBox svg{max-height:160px} .vtog{margin:0}
 }
+#tourBox{display:none;position:fixed;z-index:60;width:330px;overflow:auto;background:var(--panel);color:var(--text);border:2px solid var(--accent);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:15px;line-height:1.4}
+#tourBox .th{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--accent);color:#fff}
+#tourBox .th b{font-size:15px}#tourBox .ts{flex:1;font-size:13px;opacity:.9}
+#tourBox .th button{background:transparent;border:0;color:#fff;font:inherit;font-size:15px;cursor:pointer;padding:0 4px;min-width:0;box-shadow:none}
+#tourBox.min{width:auto}#tourBox.min .tb{display:none}
+#tourBox .tb{padding:9px 12px 11px}
+#tourBox .tt{font-weight:bold;font-size:17px;margin-bottom:5px}#tourBox .tok{color:#2e9d4a}
+#tourBox .tx p{margin:0 0 6px}#tourBox .tx ul{margin:0 0 6px;padding-left:20px}#tourBox .tx li{margin:2px 0}
+#tourBox .tstat{margin:6px 0 8px;padding:6px 8px;border-radius:8px;background:rgba(240,160,40,.14);font-size:14px}
+#tourBox .tstat.ok{background:rgba(46,157,74,.15);color:inherit}
+#tourBox .tbtn{display:flex;gap:6px;align-items:center}
+#tourBox .tbtn button{font:inherit;font-size:14px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer}
+#tourBox .tbtn button.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:bold}
+#tourBox .tbtn button:disabled{opacity:.45;cursor:default}
+#tourBox .tbtn button.lnk{border:0;background:transparent;text-decoration:underline;color:var(--muted);padding:5px 4px}
+#tourBox kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font-family:inherit;font-weight:bold}
+@media (max-height:700px){#tourBox{font-size:14px;width:300px}#tourBox .tt{font-size:15.5px}}
 </style>
 </head>
 <body>
@@ -284,6 +301,7 @@ body.embed #helpBtn,body.embed #fsBtn{display:none!important}
   </header>
   <div class="toolbar">
     <div class="seg"><button id="mFree" class="on" title="Ελεύθερη σχεδίαση">✏️<span class="txt"> Ελεύθερη σχεδίαση</span></button><button id="mChA" title="Καθοδηγούμενες αποστολές">🎯<span class="txt"> Αποστολές</span></button><button id="mChU" title="Αποστολές που σας έστειλε ο εκπαιδευτικός" style="display:none">🎓<span class="txt"> Εκπαιδευτικού</span></button></div>
+    <button id="tourBtn" title="Γνωριμία με το εργαλείο: σύντομη καθοδηγούμενη ξενάγηση για αρχάριους">🧭<span class="txt"> Γνωριμία</span></button>
     <select id="chSel" style="display:none" title="Διαλέξτε αποστολή"></select><button id="chRm" style="display:none" title="Αφαίρεση αυτής της αποστολής από αυτόν τον υπολογιστή">🗑</button>
     <span class="spacer"></span>
     <button id="undoBtn" class="ico" title="Αναίρεση (Ctrl+Z)">↶</button><button id="redoBtn" class="ico" title="Επανάληψη (Ctrl+Y)">↷</button>
@@ -346,6 +364,7 @@ body.embed #helpBtn,body.embed #fsBtn{display:none!important}
     <p><b>Ροή ρεύματος.</b> Με το κουμπί «Ροή ρεύματος» οι κίτρινες τελείες δείχνουν τη συμβατική φορά του ρεύματος (από το + προς το −)· όσο μεγαλύτερο το ρεύμα, τόσο πιο γρήγορα κινούνται. Το χρώμα των καλωδίων δείχνει το δυναμικό: γκρι κοντά στα 0 V, κόκκινο κοντά στη μέγιστη τάση της πηγής.</p>
     <p><b>Αποστολές.</b> Πάνω αριστερά διαλέγετε «✏️ Ελεύθερη σχεδίαση» ή «🎯 Αποστολές» (και «🎓 Εκπαιδευτικού», αν σας έχει στείλει αποστολές ο εκπαιδευτικός)· δίπλα, από τη λίστα, διαλέγετε την αποστολή. Στη λίστα είναι οι καθοδηγούμενες αποστολές και όσες έχει βάλει ο εκπαιδευτικός. Σε μια αποστολή του εκπαιδευτικού είτε τα εξαρτήματα είναι ήδη στον πίνακα και τα συνδέετε εσείς, είτε το κύκλωμα είναι έτοιμο και κάνετε μετρήσεις, είτε ο πίνακας είναι άδειος και φτιάχνετε όλο το κύκλωμα μόνοι σας (με τα εξαρτήματα και τις τιμές που ζητά η αποστολή· τα ονόματα και οι θέσεις δεν παίζουν ρόλο). Απαντάτε στις ερωτήσεις (αριθμός, π.χ. 2,5, στη μονάδα που γράφει δίπλα, ή επιλογή) και πατάτε «✔ Έλεγχος». Ο έλεγχος σύνδεσης δοκιμάζει το κύκλωμά σας σε όλους τους συνδυασμούς των διακοπτών. Αποστολή που σας έστειλε ο εκπαιδευτικός ανοίγει με τον σύνδεσμο ή με το 📂 Άνοιγμα και μένει στο «🎓 Εκπαιδευτικού».</p>
     <p class="adminonly"><b>Για τον εκπαιδευτικό.</b> Με <b>?διαχείριση</b> στο τέλος της διεύθυνσης (…/idou-circuits-analog.html?διαχείριση) εμφανίζονται τέσσερα κουμπιά που οι μαθητές δεν βλέπουν. <b>🎓 Νέα αποστολή</b>: σχεδιάστε τη λύση και διαλέξτε αν ο μαθητής παίρνει τα εξαρτήματα χωρίς καλώδια, το έτοιμο κύκλωμα ή κενό πίνακα (φτιάχνει μόνος του όλο το κύκλωμα). Προσθέστε ερωτήσεις: αριθμητικές, όπου η σωστή τιμή βγαίνει από το κύκλωμά σας όπως είναι εκείνη τη στιγμή (στοιχείο, μέγεθος, μονάδα, ανοχή), ή πολλαπλής επιλογής. Μετά πάρτε σύνδεσμο, αρχείο αποστολής, «Ενσωμάτωση ως άσκηση» (iframe για τη σελίδα δραστηριοτήτων, με το αρχείο στον φάκελο missions του GitHub) ή «Στη λίστα αποστολών». <b>🔗 Ενσωμάτωση</b>: κώδικας iframe για να μπει το κύκλωμα ως προσομοίωση στην ιστοσελίδα (με τα όργανα, τον πίνακα τιμών, αλλαγή τιμών ή κυκλώματος, αν θέλετε)· το κύκλωμα μπαίνει μέσα στον σύνδεσμο ή ως αρχείο στον φάκελο circuits. <b>✎ Κείμενα</b>: αλλάζετε την εκφώνηση, τις ερωτήσεις και τις απαντήσεις της υπόθεσης στις δύο καθοδηγούμενες αποστολές (αντιστάτης, δίοδος)· οι αλλαγές ισχύουν για όλους όταν ανεβάσετε το mission-texts.json δίπλα στη σελίδα. <b>⚙ Λίστα</b>: σειρά και αφαίρεση αποστολών· οι αλλαγές ισχύουν για όλους όταν ανεβάσετε το missions.json στο repository analogelectronics, δίπλα στο idou-circuits-analog.html.</p>
+    <p><b>Γνωριμία (🧭).</b> Το κουμπί 🧭 ξεκινά μια σύντομη καθοδηγούμενη ξενάγηση για αρχάριους: βήμα βήμα στήνετε ένα κύκλωμα με πηγή, διακόπτη και λαμπτήρα και το μετράτε με αμπερόμετρο και βολτόμετρο. Το κύκλωμα που είχατε επανέρχεται στο τέλος. Για να ανοίγει απευθείας, προσθέστε <code>?tour</code> στη διεύθυνση.</p>
     <p><b>Τιμές.</b> Η επιλογή «Εμφάνιση των τιμών όλων των στοιχείων» δείχνει τάση, ρεύμα και ισχύ κάθε στοιχείου — χρήσιμη για έλεγχο του νόμου του Ohm.</p>
     </div>
   </details>
@@ -807,7 +826,7 @@ function renderProps(){
 }
 // turn a diode the other way round: the body turns 180° and each wire stays where it was, now on the other terminal
 function flipDiode(c){ c.r=((c.r||0)+2)%4; wires.forEach(w=>{ ['a','b'].forEach(e=>{ if(w[e].c===c.id) w[e].k=1-w[e].k; }); }); }
-function rotateSel(){ const c=sel&&sel.type==='comp'?byId(sel.id):null; if(!c||c.type==='NODE'||!canEdit()) return; c.r=((c.r||0)+1)%4; wires.forEach(w=>{ if(w.a.c===c.id||w.b.c===c.id) delete w.mo; }); redraw(); }
+function rotateSel(){ const c=sel&&sel.type==='comp'?byId(sel.id):null; if(!c||c.type==='NODE'||!canEdit()) return; c.r=((c.r||0)+1)%4; if(tour) tour.seen.rot=1; wires.forEach(w=>{ if(w.a.c===c.id||w.b.c===c.id) delete w.mo; }); redraw(); }
 $('rotBtn').onclick=rotateSel;
 
 // ---------------- undo / redo ----------------
@@ -1983,6 +2002,79 @@ else {
   const mh=location.hash.match(/[#&]m=([\w-]+)/);
   if(mh){ let d=null; try{ d=JSON.parse(b64d(mh[1])); }catch(e){} if(!openMissionLink(d)) flash('Ο σύνδεσμος της αποστολής δεν είναι σωστός.','bad'); try{ history.replaceState(null,'',location.href.split('#')[0]); }catch(e){} }
   else { const mq=QS.get('mission'); if(mq==='diode') startMission('diode'); else if(mq==='resistor') startMission('res'); } }
+const TCFG={key:'idouAnalogTour',
+  toFree(){ if(mission) exitMission(); else if(cmis) exitCM(); },
+  cleared(){ sel=null; msel.clear(); propsKey=''; redraw(); autosave(); hist=[stateStr()]; hpos=0; },
+  watch(S){ const R=lastSol&&lastSol.res; if(!R) return; const lm=comps.filter(c=>c.type==='LAMP'), sw=comps.filter(c=>c.type==='SW');
+    const lit=lm.some(c=>R[c.id]&&Math.abs(R[c.id].i)>0.02); if(lit) S.lit=1; if(S.lit&&!lit&&sw.some(c=>!c.on)) S.off=1; if(lit&&S.off) S.on2=1;
+    const vs=comps.find(c=>c.type==='VS'); if(vs){ if(S.v0===undefined) S.v0=vs.v; else if(vs.v!==S.v0) S.vch=1; }
+    const am=comps.find(c=>c.type==='AM'&&R[c.id]&&Math.abs(R[c.id].i)>0.001); if(am) S.am=1;
+    const vm=comps.find(c=>c.type==='VM'&&R[c.id]&&Math.abs(R[c.id].v)>0.1); if(vm) S.vm=1; }};
+const nT=t=>comps.filter(c=>c.type===t).length;
+const TSTEPS=[
+ {t:'Καλώς ήρθατε!',x:`<p>Σε αυτή τη σύντομη ξενάγηση θα στήσετε το πρώτο σας ηλεκτρικό κύκλωμα και θα το μετρήσετε. Η οθόνη έχει τέσσερα μέρη:</p>
+  <ul><li><b>Παλέτα</b> (αριστερά): τα στοιχεία και τα όργανα μέτρησης.</li><li><b>Χώρος σχεδίασης</b> (κέντρο): εδώ στήνετε το κύκλωμα.</li>
+  <li><b>Όργανα μέτρησης</b> (δεξιά): οι ενδείξεις των οργάνων.</li><li><b>Εργαλειοθήκη</b> (πάνω): αναίρεση, διαγραφή, αποθήκευση, βοήθεια.</li></ul>
+  <p>Ο χώρος σχεδίασης άδειασε· ό,τι είχατε φτιάξει θα επανέλθει στο τέλος.</p>`},
+ {t:'Πηγή και λαμπτήρας',x:`<p>Σύρετε από την παλέτα μια <b>Πηγή</b> και έναν <b>Λαμπτήρα</b> στον χώρο σχεδίασης. Η πηγή δίνει 5 V· ο λαμπτήρας είναι 6 V / 3 W.</p>`,
+  can:()=>nT('VS')>=1&&nT('LAMP')>=1,todo:'Χρειάζονται μια πηγή και ένας λαμπτήρας.'},
+ {t:'Ένας διακόπτης',x:`<p>Σύρετε και έναν <b>Διακόπτη</b>. Θα ανοίγει και θα κλείνει το κύκλωμα.</p>`,
+  can:()=>nT('SW')>=1,todo:'Σύρετε έναν διακόπτη.'},
+ {t:'Κλειστό κύκλωμα',x:`<p>Ενώστε τα τρία στοιχεία σε <b>βρόχο</b>: σύρετε από τον κύκλο ενός ακροδέκτη στον κύκλο ενός άλλου. Πηγή → διακόπτης → λαμπτήρας → πίσω στην πηγή.</p>
+  <p>Κάντε κλικ στον διακόπτη για να κλείσει. Όταν το κύκλωμα είναι κλειστό, ο λαμπτήρας ανάβει και στα καλώδια κινούνται τελίτσες που δείχνουν τη φορά του ρεύματος.</p>`,
+  can:()=>!!tour.seen.lit,todo:'Ο λαμπτήρας πρέπει να ανάψει.'},
+ {t:'Άνοιγμα και κλείσιμο',x:`<p>Κάντε κλικ στον διακόπτη για να <b>ανοίξει</b> (ο λαμπτήρας σβήνει) και ξανά για να <b>κλείσει</b>.</p><p>Με ανοιχτό διακόπτη το κύκλωμα διακόπτεται και δεν περνά ρεύμα.</p>`,
+  can:()=>!!tour.seen.on2,todo:'Σβήστε τον λαμπτήρα με τον διακόπτη και ανάψτε τον ξανά.'},
+ {t:'Ρυθμίσεις ενός στοιχείου',x:`<p>Κάντε <b>κλικ στην πηγή</b>: κάτω αριστερά εμφανίζονται οι ρυθμίσεις της. Αλλάξτε την τάση της, π.χ. σε 3 V ή σε 6 V. Τι κάνει η φωτεινότητα του λαμπτήρα;</p>
+  <p>⚠️ Με πολύ μεγάλη τάση ο λαμπτήρας <b>καίγεται</b>, όπως και στην πραγματικότητα· τότε τον αλλάζετε με «🔄 Νέος λαμπτήρας».</p>`,
+  can:()=>!!tour.seen.vch,todo:'Αλλάξτε την τάση της πηγής.'},
+ {t:'Περιστροφή',x:`<p>Κάθε στοιχείο στρίβει κατά 90°. Επιλέξτε ένα στοιχείο (π.χ. τον λαμπτήρα ή τον διακόπτη) και πατήστε <kbd>R</kbd> ή το κουμπί <b>↻</b> στην εργαλειοθήκη, ώστε να γίνει κάθετο.</p>`,
+  can:()=>!!tour.seen.rot,todo:'Περιστρέψτε τον λαμπτήρα ή τον διακόπτη.'},
+ {t:'Αμπερόμετρο σε σειρά',x:`<p>Το <b>αμπερόμετρο</b> μετρά το ρεύμα και συνδέεται <b>σε σειρά</b>: το ρεύμα πρέπει να περνά μέσα από αυτό.</p>
+  <p>Κάντε κλικ σε ένα καλώδιο του βρόχου και διαγράψτε το (<kbd>Delete</kbd>). Σύρετε ένα αμπερόμετρο και συνδέστε το στη θέση του καλωδίου. Η ένδειξη φαίνεται δεξιά.</p>`,
+  can:()=>!!tour.seen.am,todo:'Το αμπερόμετρο πρέπει να δείχνει ρεύμα.'},
+ {t:'Βολτόμετρο παράλληλα',x:`<p>Το <b>βολτόμετρο</b> μετρά την τάση και συνδέεται <b>παράλληλα</b>, στα δύο άκρα του στοιχείου.</p>
+  <p>Σύρετε ένα βολτόμετρο και ενώστε τους δύο ακροδέκτες του με τους δύο ακροδέκτες του λαμπτήρα. Το + προς την πλευρά της πηγής που έχει το +.</p>`,
+  can:()=>!!tour.seen.vm,todo:'Το βολτόμετρο πρέπει να δείχνει τάση.'},
+ {t:'Χρήσιμα εργαλεία',x:`<ul><li><b>Εμφάνιση των τιμών όλων των στοιχείων</b> (δεξιά): γράφει τάση, ρεύμα και ισχύ δίπλα σε κάθε στοιχείο.</li>
+  <li>💡 <b>Παράδειγμα:</b> φορτώνει ένα έτοιμο κύκλωμα με LED.</li><li>↶ ↷ <b>Αναίρεση</b> και επανάληψη, 🗑 <b>διαγραφή</b>.</li>
+  <li>Στην παλέτα υπάρχουν ακόμα <b>αντίσταση, LED, δίοδος, γείωση</b> και <b>κόμβος</b> (σημείο σύνδεσης πολλών καλωδίων).</li></ul><p>Δοκιμάστε τα ελεύθερα.</p>`},
+ {t:'Αποστολές',x:`<p>Είστε έτοιμοι! Στις <b>🎯 Αποστολές</b> υπάρχουν καθοδηγούμενες εργαστηριακές ασκήσεις, π.χ. «Ο αντιστάτης» και «Η δίοδος»: μετράτε, καταγράφετε σε πίνακα και σχεδιάζετε τη χαρακτηριστική.</p>
+  <ul><li>💾 <b>Αποθήκευση</b> και 📂 <b>Άνοιγμα</b> αρχείου κυκλώματος, 🖼 <b>εικόνα</b> για το φύλλο εργασίας, ❓ <b>βοήθεια</b>.</li></ul>
+  <p>Πατήστε <b>✔ Τέλος</b> για να κλείσει η ξενάγηση. Θα επανέλθει το κύκλωμα που είχατε πριν (αν υπήρχε).</p>`}];
+// ---------------- guided tour «Γνωριμία με το εργαλείο» ----------------
+// a small card over the drawing area; each step has a task that is checked automatically (can) and turns green.
+// The tour starts on an empty drawing area; the student's previous circuit is kept and comes back at the end.
+let tour=null; // {k, seen:{}, min}
+function tourSave(){ store.set(TCFG.key,tour?JSON.stringify(tour):''); }
+function tourStart(){ if(tour){ tour.min=false; tourUpd(); return; }
+  TCFG.toFree(); const had=comps.length>0; store.set(TCFG.key+'Bk',had?snapshot():'');
+  comps=[]; wires=[]; sel=null; title=''; $('titleIn').value=''; TCFG.cleared();
+  tour={k:0,seen:{},min:false}; tourSave(); tourUpd(); }
+function tourEnd(){ const bk=store.get(TCFG.key+'Bk'); tour=null; tourSave(); store.set(TCFG.key+'Bk','');
+  if(bk&&load(bk)) TCFG.cleared(); $('tourBox').style.display='none'; }
+function tourDone(k){ const st=TSTEPS[k]; return !st.can||!!tour.seen['ok'+k]||st.can(); }
+function tourUpd(){ const B=$('tourBox'); if(!tour){ B.style.display='none'; return; }
+  const N=TSTEPS.length, k=tour.k, st=TSTEPS[k], ok=tourDone(k); if(ok&&st.can) tour.seen['ok'+k]=1;
+  B.style.display='block'; B.classList.toggle('min',!!tour.min);
+  const sig=[k,ok,tour.min].join('|'); if(B.dataset.sig===sig) { tourPos(); return; } B.dataset.sig=sig;
+  B.innerHTML=`<div class="th"><b>🧭 Γνωριμία</b><span class="ts">Βήμα ${k+1} από ${N}</span><button id="tMin" title="${tour.min?'Άνοιγμα':'Σμίκρυνση'}">${tour.min?'▢':'—'}</button><button id="tX" title="Τέλος της γνωριμίας">✕</button></div>
+    <div class="tb"><div class="tt">${st.t}${st.can&&ok?' <span class="tok">✔</span>':''}</div><div class="tx">${st.x}</div>
+    ${st.can?`<div class="tstat ${ok?'ok':''}">${ok?'✔ '+(st.okT||'Μπράβο! Συνεχίστε στο επόμενο βήμα.'):'👉 '+(st.todo||'Κάντε την ενέργεια που περιγράφεται.')}</div>`:''}
+    <div class="tbtn">${k>0?'<button id="tPrev">◀ Πίσω</button>':''}<span style="flex:1"></span>${!ok?'<button id="tSkip" class="lnk">παράλειψη</button>':''}${k<N-1?`<button id="tNext" class="pri" ${ok?'':'disabled'}>Επόμενο ▶</button>`:'<button id="tFin" class="pri">✔ Τέλος</button>'}</div></div>`;
+  const on=(id,f)=>{ const e=B.querySelector('#'+id); if(e) e.onclick=f; };
+  on('tMin',()=>{ tour.min=!tour.min; tourSave(); tourUpd(); });
+  on('tX',()=>tourEnd()); on('tFin',()=>tourEnd());
+  on('tPrev',()=>{ tour.k--; tourSave(); tourUpd(); }); on('tNext',()=>{ tour.k++; tourSave(); tourUpd(); });
+  on('tSkip',()=>{ tour.k=Math.min(N-1,k+1); tourSave(); tourUpd(); });
+  tourPos(); }
+function tourPos(){ const B=$('tourBox'), r=$('cv').getBoundingClientRect(); B.style.top=(r.top+10)+'px'; B.style.left=(r.right-B.offsetWidth-10)+'px'; B.style.maxHeight=(r.height-20)+'px'; }
+function tourTick(){ if(!tour) return; try{ TCFG.watch(tour.seen); }catch(e){} tourUpd(); }
+setInterval(tourTick,350); window.addEventListener('resize',()=>{ if(tour) tourPos(); });
+$('tourBtn').onclick=tourStart;
+(()=>{ try{ const t=JSON.parse(store.get(TCFG.key)||'null'); if(t&&typeof t.k==='number'&&t.k>=0&&t.k<TSTEPS.length){ tour={k:t.k,seen:t.seen||{},min:!!t.min}; TCFG.toFree(); setTimeout(tourUpd,300); } }catch(e){}
+  const q=new URLSearchParams(location.search); if(!tour&&(q.has('tour')||q.has('γνωριμία'))) setTimeout(tourStart,300); })();
 </script>
+<div id="tourBox"></div>
 </body>
 </html>
