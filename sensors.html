@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Αισθητήρια – θερμοκρασία, φως και στάθμη</title>
+<style>
+:root{--bg:#f3f5f9;--panel:#ffffff;--ink:#1d2433;--muted:#5b6475;--line:#d5dae3;--wire:#1d2433;--accent:#1f6feb;--hot:#e8411f;--cold:#8a94a6;--flow:#1f6feb;--grid:#e6e9ef;--good:#1a7f37;--warn:#c4410c;--soft:#eef2f8}
+body.dark{--bg:#12161f;--panel:#1b2130;--ink:#e6e9ef;--muted:#9aa3b5;--line:#2f3747;--wire:#d6dbe5;--accent:#58a6ff;--grid:#283042;--flow:#58a6ff;--good:#3fb950;--warn:#ff8a4c;--soft:#232b3b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Calibri,"Segoe UI",Carlito,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;display:flex;flex-direction:column;padding:8px 14px 6px}
+header{display:flex;align-items:center;gap:14px;flex:0 0 auto}
+header .ttl{flex:1;min-width:0}
+h1{font-size:22px;margin:0;line-height:1.15}
+.sub{color:var(--muted);font-size:14px;margin-top:1px}
+#back{color:var(--accent);text-decoration:none;font-size:14px;white-space:nowrap}
+button,select{font-family:inherit;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#themeBtn{min-width:150px}
+main{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:8px;align-items:stretch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;min-height:0}
+.panel h2{font-size:15px;margin:0 0 4px;color:var(--muted);font-weight:600}
+.col{display:flex;flex-direction:column;gap:10px;min-height:0}
+.svgbox{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+.svgbox svg{width:100%;height:100%;max-height:100%}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 14px;margin-top:4px}
+.ctrl{display:flex;flex-direction:column;font-size:14px}
+.ctrl .lab{display:flex;justify-content:space-between}
+.ctrl .lab{align-items:center;cursor:default}
+.ctrl .lab b{color:var(--accent);font-weight:700;background:var(--soft);border-radius:10px;padding:0 8px;min-width:64px;text-align:center}
+.srow{display:flex;align-items:center;gap:6px}
+.sbtn{width:24px;height:24px;padding:0;border-radius:50%;font-size:16px;line-height:20px;font-weight:700;flex:0 0 auto;color:var(--accent)}
+.sbtn:active{background:var(--accent);color:#fff}
+.ctrl input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:60px;height:24px;background:transparent;margin:0;cursor:pointer}
+.ctrl input[type=range]:focus{outline:none}
+.ctrl input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:4px;background:linear-gradient(to right,var(--accent) 0 var(--p,50%),var(--line) var(--p,50%) 100%)}
+.ctrl input[type=range]::-moz-range-track{height:7px;border-radius:4px;background:var(--line)}
+.ctrl input[type=range]::-moz-range-progress{height:7px;border-radius:4px;background:var(--accent)}
+.ctrl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--panel);border:3px solid var(--accent);margin-top:-6.5px;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .1s}
+.ctrl input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--panel);border:3px solid var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.ctrl input[type=range]:hover::-webkit-slider-thumb,.ctrl input[type=range]:focus-visible::-webkit-slider-thumb{transform:scale(1.15)}
+.ctrl input[type=range]:focus-visible{box-shadow:0 0 0 2px var(--accent);border-radius:6px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.plotbox{flex:1 1 auto;min-height:120px;position:relative}
+.plotbox canvas{position:absolute;inset:0;width:100%;height:100%}
+table.ro{border-collapse:collapse;width:100%;font-size:14.5px}
+table.ro td{padding:2px 6px;border-bottom:1px solid var(--line)}
+table.ro td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.status{margin-top:6px;padding:5px 8px;border-radius:6px;background:var(--soft);font-size:15px}
+.status.good{border-left:4px solid var(--good)}.status.warn{border-left:4px solid var(--warn)}
+details{flex:0 0 auto;margin-top:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 12px}
+details summary{cursor:pointer;font-weight:700}
+details p{margin:6px 0;line-height:1.35}
+svg .w{stroke:var(--wire);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+svg .wf{fill:var(--wire)}
+svg .comp{stroke:var(--wire);fill:none;stroke-width:2.4;stroke-linejoin:round}
+svg .compf{fill:var(--panel);stroke:var(--wire);stroke-width:2.4}
+svg .t{fill:var(--ink);font-family:Calibri,Carlito,Arial,sans-serif}
+svg .tm{fill:var(--muted);font-family:Calibri,Carlito,Arial,sans-serif}
+svg .ta{fill:var(--accent);font-family:Calibri,Carlito,Arial,sans-serif;font-weight:700}
+svg .flow{stroke:var(--flow);stroke-width:4;fill:none;stroke-dasharray:3 15;stroke-linecap:round}
+svg .on{stroke:var(--hot)!important}
+svg .onf{fill:var(--hot)!important}
+@media (max-width:1000px){main{grid-template-columns:1fr}body{height:auto}.svgbox{height:380px}.plotbox{height:300px}}
+svg .sw{stroke:var(--wire);stroke-width:2.6;stroke-linecap:round;fill:none;transition:all .12s}
+svg .term{fill:var(--panel);stroke:var(--wire);stroke-width:2}
+svg .tl{fill:var(--muted);font-family:Calibri,Carlito,Arial,sans-serif;font-weight:700}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-width:150px}
+body.only .tabs{display:none}
+header label{display:none}
+</style>
+</head>
+<body>
+<header>
+  <a id="back" href="theory_index.html">← Όλες οι προσομοιώσεις</a>
+  <div class="ttl"><h1>Αισθητήρια – θερμοκρασία, φως και στάθμη</h1><div class="sub">Το αισθητήριο μετατρέπει ένα φυσικό μέγεθος σε τάση. Άλλαξε το μέγεθος και δες αν η έξοδος αλλάζει γραμμικά.</div></div>
+  <label style="font-size:14px"><input type="checkbox" id="flowChk" checked> Εμφάνιση ροής ρεύματος</label>
+  <button id="themeBtn">🌙 Σκούρο θέμα</button>
+</header>
+<main>
+ <div class="panel"><h2>Κύκλωμα</h2>
+  <div class="row tabs"><button id="t0" class="on">🌡️ Θερμοκρασία</button><button id="t1">🔆 Φως</button><button id="t2">🛢️ Στάθμη με φλοτέρ</button></div>
+  <div class="svgbox"><svg id="sv" viewBox="0 0 700 330"></svg></div>
+  <div class="row" id="btns"></div>
+  <div class="ctrls" id="ctl"></div>
+ </div>
+ <div class="col">
+  <div class="panel" style="flex:1"><h2 id="ptitle">Χαρακτηριστική</h2><div class="plotbox"><canvas id="cv"></canvas></div></div>
+  <div class="panel"><table class="ro" id="ro"></table><div class="status" id="st"></div></div>
+ </div>
+</main>
+<details><summary>Πώς λειτουργεί</summary>
+<p><b>Θερμοκρασία (2.4):</b> το θερμίστορ R<sub>T</sub> και η σταθερή αντίσταση R σχηματίζουν διαιρέτη τάσης (σχ. 2.4.11): V<sub>o</sub> = R / (R + R<sub>T</sub>) · V<sub>CC</sub>. Στο NTC η αντίσταση μειώνεται με τη θερμοκρασία, στο PTC αυξάνεται. Η RTD (Pt100) αλλάζει λίγο αλλά σχεδόν γραμμικά. Το LM35 είναι ολοκληρωμένο αισθητήριο (δεν περιγράφεται στο βιβλίο) με έξοδο 10 mV/°C, κοντά στο ιδανικό y = S·x (σχέση 2.3.1).</p>
+<p><b>Φως (2.7):</b> η φωτοαντίσταση (φωτοαγώγιμος αισθητήρας, θειούχο κάδμιο) μειώνει την αντίστασή της με το φως. Η φωτοδίοδος (φωτοβολταϊκός αισθητήρας) δίνει φωτόρευμα i<sub>p</sub> ανάλογο της ισχύος του φωτός.</p>
+<p><b>Στάθμη (2.5, 2.6):</b> το φλοτέρ ανεβαίνει με το υγρό και μετακινεί τον δρομέα ενός ποτενσιομέτρου, όπως στον δείκτη καυσίμου του αυτοκινήτου. Η τάση του δρομέα είναι ανάλογη της στάθμης: γραμμικό αισθητήριο.</p>
+<p><b>Όριο ελέγχου:</b> ένα κύκλωμα ελέγχου συγκρίνει την V<sub>o</sub> με μια τάση αναφοράς και ενεργοποιεί ανεμιστήρα, φως ή αντλία, όπως στην εργαστηριακή άσκηση «κύκλωμα ελέγχου με αισθητήριο θερμοκρασίας 0–100 °C».</p>
+</details>
+<script>
+// ---------- κοινά εργαλεία της σειράς ----------
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+function fmt(x,d=2){if(!isFinite(x))return '∞';return x.toFixed(d).replace('.',',').replace('-','−');}
+function fmtU(x,unit,d=2){ // αυτόματα προθέματα
+  const a=Math.abs(x);let p='',k=1;
+  if(a>=1e6){p='M';k=1e-6}else if(a>=1e3&&unit==='Ω'){p='k';k=1e-3}else if(a<1e-3&&a>=1e-6){p='μ';k=1e6}else if(a<1&&a>=1e-3){p='m';k=1e3}else if(a<1e-6&&a>0){p='n';k=1e9}
+  return fmt(x*k,d)+' '+p+unit;}
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function txt(parent,x,y,s,size=18,cls='t',anchor='middle',extra={}){const t=el('text',Object.assign({x,y,'font-size':size,class:cls,'text-anchor':anchor,'dominant-baseline':'middle'},extra),parent);t.innerHTML=s;return t;}
+// στοιχεία κυκλώματος (οριζόντια/κατακόρυφα), επιστρέφουν <g>
+function wire(p,pts,id){const d='M'+pts.map(q=>q.join(' ')).join(' L');return el('path',{d,class:'w',id:id||''},p);}
+function resistor(p,x1,y1,x2,y2,label,lx,ly,size=18){const g=el('g',{},p);const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,nx=-uy,ny=ux;const a=L/2-26,b=L/2+26;
+ let d=`M${x1} ${y1} L${x1+ux*a} ${y1+uy*a}`;const n=6;for(let i=0;i<=n;i++){const s=a+(b-a)*i/n;const o=(i===0||i===n)?0:(i%2?9:-9);d+=` L${x1+ux*s+nx*o} ${y1+uy*s+ny*o}`;}d+=` L${x2} ${y2}`;
+ el('path',{d,class:'comp'},g);if(label)txt(g,lx,ly,label,size);return g;}
+function diode(p,x1,y1,x2,y2,opts={}){ // άνοδος (x1,y1) → κάθοδος (x2,y2)
+ const g=el('g',{},p);const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,nx=-uy,ny=ux,c=[(x1+x2)/2,(y1+y2)/2],h=14;
+ const A=[c[0]-ux*h,c[1]-uy*h],K=[c[0]+ux*h,c[1]+uy*h];
+ el('path',{d:`M${x1} ${y1} L${A[0]} ${A[1]} M${K[0]} ${K[1]} L${x2} ${y2}`,class:'w'},g);
+ const tri=el('path',{d:`M${A[0]+nx*h} ${A[1]+ny*h} L${A[0]-nx*h} ${A[1]-ny*h} L${K[0]} ${K[1]} Z`,class:'compf'},g);
+ let bar=`M${K[0]+nx*h} ${K[1]+ny*h} L${K[0]-nx*h} ${K[1]-ny*h}`;
+ if(opts.zener)bar=`M${K[0]+nx*h-ux*6} ${K[1]+ny*h-uy*6} L${K[0]+nx*h} ${K[1]+ny*h} L${K[0]-nx*h} ${K[1]-ny*h} L${K[0]-nx*h+ux*6} ${K[1]-ny*h+uy*6}`;
+ const b=el('path',{d:bar,class:'comp'},g);
+ if(opts.gate){el('path',{d:`M${K[0]} ${K[1]} L${K[0]+nx*opts.gate} ${K[1]+ny*opts.gate+(opts.gdy||0)}`,class:'w'},g);}
+ if(opts.label)txt(g,opts.lx,opts.ly,opts.label,opts.size||18);
+ g.tri=tri;g.bar=b;return g;}
+function cap(p,x1,y1,x2,y2,label,lx,ly,pol){const g=el('g',{},p);const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,nx=-uy,ny=ux,c=[(x1+x2)/2,(y1+y2)/2],gap=5,h=16;
+ el('path',{d:`M${x1} ${y1} L${c[0]-ux*gap} ${c[1]-uy*gap} M${c[0]+ux*gap} ${c[1]+uy*gap} L${x2} ${y2}`,class:'w'},g);
+ el('path',{d:`M${c[0]-ux*gap+nx*h} ${c[1]-uy*gap+ny*h} L${c[0]-ux*gap-nx*h} ${c[1]-uy*gap-ny*h} M${c[0]+ux*gap+nx*h} ${c[1]+uy*gap+ny*h} L${c[0]+ux*gap-nx*h} ${c[1]+uy*gap-ny*h}`,class:'comp','stroke-width':3.2},g);
+ if(pol)txt(g,c[0]-ux*14+nx*20,c[1]-uy*14+ny*20,'+',16);
+ if(label)txt(g,lx,ly,label,18);return g;}
+function ground(p,x,y){const g=el('g',{},p);el('path',{d:`M${x} ${y} L${x} ${y+10} M${x-14} ${y+10} L${x+14} ${y+10} M${x-9} ${y+16} L${x+9} ${y+16} M${x-4} ${y+22} L${x+4} ${y+22}`,class:'comp'},g);return g;}
+function battery(p,x,y1,y2,label,lx){ // κατακόρυφη, + πάνω
+ const g=el('g',{},p);const c=(y1+y2)/2;el('path',{d:`M${x} ${y1} L${x} ${c-5} M${x} ${c+5} L${x} ${y2}`,class:'w'},g);
+ el('path',{d:`M${x-18} ${c-5} L${x+18} ${c-5}`,class:'comp','stroke-width':3},g);el('path',{d:`M${x-9} ${c+5} L${x+9} ${c+5}`,class:'comp','stroke-width':5},g);
+ txt(g,x+24,c-14,'+',18);if(label)txt(g,lx===undefined?x-30:lx,c,label,18,'t','end');return g;}
+function acsrc(p,x,y1,y2,label,lx){const g=el('g',{},p);const c=(y1+y2)/2;el('path',{d:`M${x} ${y1} L${x} ${c-22} M${x} ${c+22} L${x} ${y2}`,class:'w'},g);el('circle',{cx:x,cy:c,r:22,class:'compf'},g);
+ el('path',{d:`M${x-13} ${c} q6.5 -14 13 0 t13 0`,class:'comp','stroke-width':2.2},g);if(label)txt(g,lx===undefined?x-30:lx,c,label,18,'t','end');return g;}
+function dot(p,x,y){return el('circle',{cx:x,cy:y,r:4.5,class:'wf'},p);}
+function lamp(p,x,y,r=18){const g=el('g',{},p);const glow=el('circle',{cx:x,cy:y,r:r+10,fill:'#ffd54a',opacity:0},g);const c=el('circle',{cx:x,cy:y,r,class:'compf'},g);
+ el('path',{d:`M${x-r*0.7} ${y-r*0.7} L${x+r*0.7} ${y+r*0.7} M${x+r*0.7} ${y-r*0.7} L${x-r*0.7} ${y+r*0.7}`,class:'comp'},g);g.set=b=>{glow.setAttribute('opacity',(0.85*b).toFixed(2));c.style.fill=b>0.02?`rgba(255,213,74,${0.3+0.7*b})`:'';};return g;}
+// ροή ρεύματος: κινούμενες κουκκίδες πάνω σε διαδρομές
+const flows=[];
+function flowPath(p,pts){const d='M'+pts.map(q=>q.join(' ')).join(' L');const e=el('path',{d,class:'flow'},p);const f={e,i:0,off:0};flows.push(f);return f;}
+function setFlow(f,i){f.i=i;}
+let lastT=performance.now();
+function flowLoop(t){const dt=Math.min(0.05,(t-lastT)/1000);lastT=t;const show=$('flowChk').checked;
+ for(const f of flows){const s=Math.sign(f.i)*Math.min(160,30+70*Math.log10(1+Math.abs(f.i)*1000));
+  if(!show||Math.abs(f.i)<1e-6){f.e.style.display='none';continue;}f.e.style.display='';f.off-=s*dt;f.e.style.strokeDashoffset=f.off;}
+ requestAnimationFrame(flowLoop);} requestAnimationFrame(flowLoop);
+// ρυθμιστές
+const sliders=[];
+function slider(parent,id,label,min,max,step,val,show){const d=document.createElement('div');d.className='ctrl';
+ d.innerHTML=`<div class="lab" title="Διπλό κλικ: επαναφορά στην αρχική τιμή"><span>${label}</span><b id="${id}V"></b></div><div class="srow"><button class="sbtn" type="button" aria-label="μείωση">−</button><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><button class="sbtn" type="button" aria-label="αύξηση">+</button></div>`;
+ parent.appendChild(d);const inp=d.querySelector('input');const [bm,bp]=d.querySelectorAll('.sbtn');
+ const upd=()=>{$(id+'V').innerHTML=show(+inp.value);const p=(inp.value-inp.min)/(inp.max-inp.min)*100;inp.style.setProperty('--p',p+'%');inp._last=inp.value+'|'+inp.min+'|'+inp.max;};
+ const set=v=>{inp.value=v;inp.dispatchEvent(new Event('input'));};
+ const nudge=dir=>set(Math.min(+inp.max,Math.max(+inp.min,+inp.value+dir*(+inp.step||1))));
+ // κράτημα πατημένου κουμπιού: επαναλαμβανόμενο βήμα
+ [[bm,-1],[bp,1]].forEach(([b,dir])=>{let t1,t2;const stop=()=>{clearTimeout(t1);clearInterval(t2);};
+  b.addEventListener('pointerdown',e=>{e.preventDefault();nudge(dir);t1=setTimeout(()=>{t2=setInterval(()=>nudge(dir),70);},400);});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,stop));});
+ d.querySelector('.lab').addEventListener('dblclick',()=>set(val));
+ inp.addEventListener('input',()=>{upd();update();});inp._upd=upd;upd();sliders.push(inp);return inp;}
+// συγχρονισμός ενδείξεων όταν η τιμή αλλάζει από τον κώδικα (π.χ. αυτόματη κίνηση, επαναφορά)
+setInterval(()=>{for(const i of sliders){if(!i.isConnected)continue;if(i._last!==i.value+'|'+i.min+'|'+i.max)i._upd();}},100);
+function logMap(v,a,b){return a*Math.pow(b/a,v/100);} // v 0..100
+// γραφήματα (canvas)
+function css(v){return getComputedStyle(document.body).getPropertyValue(v).trim();}
+function plot(cv,cfg){const r=cv.getBoundingClientRect();const dpr=window.devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
+ c.clearRect(0,0,r.width,r.height);const subs=cfg.subs||[cfg];const H=r.height/subs.length;
+ subs.forEach((s,k)=>drawSub(c,s,8,k*H+6,r.width-14,H-8));}
+function niceTicks(a,b,n=6){const span=b-a,step0=span/n,m=Math.pow(10,Math.floor(Math.log10(step0)));const st=[1,2,2.5,5,10].map(v=>v*m).find(v=>span/v<=n)||m*10;const out=[];for(let v=Math.ceil(a/st)*st;v<=b+1e-9;v+=st)out.push(+v.toFixed(10));return {t:out,st};}
+function stext(c,str,x,y,align){str=String(str);const parts=[];const re=/_([A-Za-zΑ-Ωα-ω0-9]+)|_\{([^}]*)\}/g;let i=0,m;while((m=re.exec(str))){if(m.index>i)parts.push([str.slice(i,m.index),0]);parts.push([m[1]||m[2],1]);i=re.lastIndex;}if(i<str.length)parts.push([str.slice(i),0]);
+ const f=c.font,sz=parseFloat(f.match(/(\d+(\.\d+)?)px/)[1]),fs=f.replace(/\d+(\.\d+)?px/,(sz*0.75).toFixed(1)+'px');let w=0;parts.forEach(p=>{c.font=p[1]?fs:f;w+=c.measureText(p[0]).width;});
+ let x0=align==='center'?x-w/2:align==='right'?x-w:x;const ta=c.textAlign;c.textAlign='left';parts.forEach(p=>{c.font=p[1]?fs:f;c.fillText(p[0],x0,y+(p[1]?sz*0.3:0));x0+=c.measureText(p[0]).width;});c.font=f;c.textAlign=ta;return w;}
+function drawSub(c,s,X,Y,W,H){const L=X+52,T=Y+(s.title?20:6),R=X+W-(s.y2?52:10),B=Y+H-34;const ink=css('--ink'),mut=css('--muted'),grid=css('--grid');
+ const sx=x=>L+(x-s.xmin)/(s.xmax-s.xmin)*(R-L),sy=y=>B-(y-s.ymin)/(s.ymax-s.ymin)*(B-T);
+ c.font='13px Calibri,Carlito,Arial';c.lineWidth=1;
+ if(s.title){c.fillStyle=ink;c.textAlign='left';c.font='bold 14px Calibri,Carlito,Arial';stext(c,s.title,L,Y+12,'left');c.font='13px Calibri,Carlito,Arial';}
+ const xt=s.xticks||niceTicks(s.xmin,s.xmax,7).t, yt=s.yticks||niceTicks(s.ymin,s.ymax,5).t;
+ c.strokeStyle=grid;c.fillStyle=mut;
+ xt.forEach(v=>{const vv=typeof v==='object'?v.v:v,lab=typeof v==='object'?v.l:fmt(vv,Math.abs(vv)<10&&vv%1?1:0);c.beginPath();c.moveTo(sx(vv),T);c.lineTo(sx(vv),B);c.stroke();c.textAlign='center';c.fillText(lab,sx(vv),B+14);});
+ yt.forEach(v=>{const vv=typeof v==='object'?v.v:v,lab=typeof v==='object'?v.l:fmt(vv,Math.abs(vv)<10&&vv%1?1:0);c.beginPath();c.moveTo(L,sy(vv));c.lineTo(R,sy(vv));c.stroke();c.textAlign='right';c.fillText(lab,L-5,sy(vv)+4);});
+ c.strokeStyle=mut;c.lineWidth=1.3;c.beginPath();c.moveTo(L,T);c.lineTo(L,B);c.lineTo(R,B);c.stroke();
+ if(s.xmin<0&&s.xmax>0){c.beginPath();c.moveTo(sx(0),T);c.lineTo(sx(0),B);c.stroke();}
+ if(s.ymin<0&&s.ymax>0){c.beginPath();c.moveTo(L,sy(0));c.lineTo(R,sy(0));c.stroke();}
+ c.fillStyle=ink;stext(c,s.xlabel||'',R,B+28,'right');c.save();c.translate(X+12,(T+B)/2);c.rotate(-Math.PI/2);stext(c,s.ylabel||'',0,0,'center');c.restore();
+ c.save();c.beginPath();c.rect(L,T-2,R-L,B-T+4);c.clip();
+ (s.series||[]).forEach(se=>{c.strokeStyle=se.color||ink;c.lineWidth=se.w||2;c.setLineDash(se.dash||[]);c.beginPath();let first=true;
+  se.pts.forEach(([x,y])=>{if(!isFinite(y)){first=true;return;}const px=sx(x),py=sy(Math.max(s.ymin-(s.ymax-s.ymin),Math.min(s.ymax+(s.ymax-s.ymin),y)));if(first){c.moveTo(px,py);first=false;}else c.lineTo(px,py);});c.stroke();c.setLineDash([]);
+  if(se.label){c.fillStyle=se.color||ink;c.textAlign=se.la||'left';const p=se.lp||se.pts[se.pts.length-1];stext(c,se.label,sx(p[0])+(se.dx||4),sy(p[1])+(se.dy||-6),se.la||'left');}});
+ (s.bars||[]).forEach(b=>{c.fillStyle=b.color;c.fillRect(sx(b.x0),sy(b.y),sx(b.x1)-sx(b.x0),sy(s.ymin)-sy(b.y));});
+ (s.points||[]).forEach(p=>{c.fillStyle=p.color||css('--hot');c.beginPath();c.arc(sx(p.x),sy(p.y),p.r||6,0,7);c.fill();if(p.label){c.fillStyle=ink;c.font='bold 14px Calibri,Carlito,Arial';c.textAlign='left';stext(c,p.label,sx(p.x)+9,sy(p.y)-8,'left');c.font='13px Calibri,Carlito,Arial';}});
+ (s.vlines||[]).forEach(v=>{c.strokeStyle=v.color||mut;c.setLineDash(v.dash||[4,4]);c.beginPath();c.moveTo(sx(v.x),T);c.lineTo(sx(v.x),B);c.stroke();c.setLineDash([]);});
+ (s.hlines||[]).forEach(v=>{c.strokeStyle=v.color||mut;c.setLineDash(v.dash||[4,4]);c.beginPath();c.moveTo(L,sy(v.y));c.lineTo(R,sy(v.y));c.stroke();c.setLineDash([]);if(v.label){c.fillStyle=v.color||mut;c.textAlign='left';stext(c,v.label,L+4,sy(v.y)-4,'left');}});
+ c.restore();
+ if(s.legend){let tot=0;s.legend.forEach(l=>tot+=c.measureText(l.t).width+46);let lx=Math.max(L+8,R-tot),ly=T+12;c.fillStyle=css('--panel');c.globalAlpha=0.85;c.fillRect(lx-4,ly-10,tot,20);c.globalAlpha=1;c.textAlign='left';s.legend.forEach(l=>{c.strokeStyle=l.color;c.lineWidth=2.5;c.setLineDash(l.dash||[]);c.beginPath();c.moveTo(lx,ly);c.lineTo(lx+22,ly);c.stroke();c.setLineDash([]);c.fillStyle=ink;stext(c,l.t,lx+27,ly+4,'left');lx+=c.measureText(l.t).width+46;});}
+}
+// θέμα (κοινό για όλη τη σειρά)
+function setTheme(d){document.body.classList.toggle('dark',d);$('themeBtn').textContent=d?'☀️ Φωτεινό θέμα':'🌙 Σκούρο θέμα';try{localStorage.setItem('gateSimTheme',d?'dark':'light');}catch(e){}
+ const b=$('back');b.href='theory_index.html'+(d?'#dark':'#light');if(typeof redraw==='function')redraw();}
+(function(){let d=false;try{d=localStorage.getItem('gateSimTheme')==='dark';}catch(e){}if(location.hash==='#dark')d=true;if(location.hash==='#light')d=false;
+ if(window.self!==window.top)$('back').style.display='none';setTheme(d);$('themeBtn').onclick=()=>setTheme(!document.body.classList.contains('dark'));})();
+const C={hot:()=>css('--hot'),acc:()=>css('--accent'),ink:()=>css('--ink'),mut:()=>css('--muted'),good:()=>css('--good'),warn:()=>css('--warn')};
+</script>
+<script>
+const sv=$('sv');let tab=0;const g=el('g',{},sv);const N=3;
+const qs=new URLSearchParams(location.search);
+function tabs(i){tab=i;for(let j=0;j<N;j++)$('t'+j).classList.toggle('on',j===i);build();}
+for(let j=0;j<N;j++)$('t'+j).onclick=()=>tabs(j);
+if(qs.get('only')==='1')document.body.classList.add('only');
+const VCC=5;
+const E12=[1,1.2,1.5,1.8,2.2,2.7,3.3,3.9,4.7,5.6,6.8,8.2];const RV=[];for(const d of [10,100,1e3,1e4,1e5])for(const m of E12)RV.push(Math.round(m*d*10)/10);RV.push(1e6);
+const ri=v=>{let b=0;RV.forEach((x,i)=>{if(Math.abs(Math.log(x/v))<Math.abs(Math.log(RV[b]/v)))b=i;});return b;};
+// ---------- αισθητήρια ----------
+const TS=[{n:'NTC',R0:10e3,f:T=>10e3*Math.exp(3950*(1/(T+273.15)-1/298.15))},{n:'PTC',R0:1e3,f:T=>1e3*(0.9+0.1*Math.exp((T-50)/10))},{n:'RTD Pt100',R0:100,f:T=>100*(1+0.00385*T)},{n:'LM35',R0:0,f:null}];
+function vT(k,T,R){const s=TS[k];if(!s.f)return Math.max(0,0.01*T);const RT=s.f(T);return R/(R+RT)*VCC;}
+const luxOf=v=>Math.pow(10,-1+v*5/100);
+function rLDR(E){return Math.min(1e6,500e3*Math.pow(Math.max(E,1e-3),-0.7));}
+function vL(k,E,R){return k===0?VCC*R/(R+rLDR(E)):Math.min((2e-9+0.07e-6*E)*R,VCC*0.98);}
+// ---------- σύμβολα ----------
+function thermistor(p,x,y1,y2){const gg=el('g',{},p);resistor(gg,x,y1,x,y2,'',0,0);const c=(y1+y2)/2;el('path',{d:`M${x-26} ${c+26} L${x+22} ${c-22} L${x+34} ${c-22}`,class:'comp','stroke-width':2},gg);txt(gg,x+38,c-34,'t°',15,'t','start');return gg;}
+function ldr(p,x,y1,y2){const gg=el('g',{},p);resistor(gg,x,y1,x,y2,'',0,0);const c=(y1+y2)/2;el('circle',{cx:x,cy:c,r:34,class:'comp','stroke-width':2},gg);
+ for(const o of [0,16]){el('path',{d:`M${x+56} ${c-30+o} L${x+30} ${c-10+o}`,class:'w','stroke-width':2},gg);el('path',{d:`M${x+28} ${c-8+o} l10 -1 l-5 -8 z`,class:'wf'},gg);}return gg;}
+function pdiode(p,x,y1,y2){const d=diode(p,x,y2,x,y1);const c=(y1+y2)/2;for(const o of [0,16]){el('path',{d:`M${x+50} ${c-30+o} L${x+24} ${c-10+o}`,class:'w','stroke-width':2},p);el('path',{d:`M${x+22} ${c-8+o} l10 -1 l-5 -8 z`,class:'wf'},p);}return d;}
+function meter(p,x,y,lab){el('rect',{x:x,y:y,width:120,height:60,rx:8,class:'compf'},p);txt(p,x+60,y-14,lab,15,'t');return txt(p,x+60,y+31,'',19,'ta');}
+function indicator(p,x,y,lab){const c=el('circle',{cx:x,cy:y,r:13,class:'compf'},p);txt(p,x+20,y+1,lab,14,'t','start');return c;}
+function thermo(p,x){const gg=el('g',{},p);el('rect',{x:x-9,y:40,width:18,height:200,rx:9,class:'compf'},gg);el('circle',{cx:x,cy:255,r:20,fill:'#e8411f'},gg);
+ gg.bar=el('rect',{x:x-5,y:100,width:10,height:150,fill:'#e8411f'},gg);for(let t=0;t<=100;t+=20){const y=230-t*1.8;el('path',{d:`M${x+10} ${y} L${x+18} ${y}`,class:'w','stroke-width':1.5},gg);txt(gg,x+22,y,t+'°',12,'tm','start');}
+ gg.set=T=>{const y=230-Math.max(-5,Math.min(105,T))*1.8;gg.bar.setAttribute('y',y);gg.bar.setAttribute('height',250-y);};return gg;}
+// ---------- κατάσταση ----------
+let S={};
+function clearCtl(){$('ctl').innerHTML='';$('btns').innerHTML='';}
+function btn(t,f,on){const b=document.createElement('button');b.innerHTML=t;if(on)b.className='on';$('btns').appendChild(b);b.onclick=f;return b;}
+function setS(s,v){s.value=v;s.dispatchEvent(new Event('input'));}
+function build(){g.innerHTML='';flows.length=0;sliders.length=0;clearCtl();S={};
+ if(tab===0){$('ptitle').textContent='Τάση εξόδου V_o συναρτήσει της θερμοκρασίας';S.k=0;
+  S.kb=TS.map((s,k)=>btn(s.n,()=>{S.k=k;S.kb.forEach((b,j)=>b.classList.toggle('on',j===k));if(s.R0)setS(S.sR,ri(s.R0));drawT();update();},k===0));
+  S.sT=slider($('ctl'),'t','Θερμοκρασία',0,100,1,25,v=>fmt(v,0)+' °C');
+  S.sR=slider($('ctl'),'r','Αντίσταση R',0,RV.length-1,1,ri(10e3),x=>fmtU(RV[x],'Ω',RV[x]<1000?0:1));
+  S.sL=slider($('ctl'),'lim','Όριο ανεμιστήρα',20,90,1,40,v=>fmt(v,0)+' °C');drawT();}
+ if(tab===1){$('ptitle').textContent='Τάση εξόδου V_o συναρτήσει του φωτισμού';S.k=0;
+  S.kb=['Φωτοαντίσταση (LDR)','Φωτοδίοδος'].map((n,k)=>btn(n,()=>{S.k=k;S.kb.forEach((b,j)=>b.classList.toggle('on',j===k));setS(S.sR,ri(k?100e3:10e3));drawL();update();},k===0));
+  S.sE=slider($('ctl'),'e','Φωτισμός E',0,100,1,50,v=>{const E=luxOf(v);return (E<10?fmt(E,1):fmt(E,0))+' lux';});
+  S.sR=slider($('ctl'),'r','Αντίσταση R',0,RV.length-1,1,ri(10e3),x=>fmtU(RV[x],'Ω',RV[x]<1000?0:1));
+  S.sL=slider($('ctl'),'lim','Τα φώτα ανάβουν κάτω από',1,200,1,20,v=>fmt(v,0)+' lux');drawL();}
+ if(tab===2){$('ptitle').textContent='Τάση δρομέα V_o συναρτήσει της στάθμης';
+  S.sH=slider($('ctl'),'h','Στάθμη υγρού',0,100,1,60,v=>fmt(v,0)+' %');S.sL=slider($('ctl'),'lim','Η αντλία ξεκινά κάτω από',5,60,1,20,v=>fmt(v,0)+' %');
+  btn('▶ Κατανάλωση και γέμισμα',()=>{S.auto=!S.auto;S.ab.classList.toggle('on',S.auto);});S.ab=$('btns').lastChild;S.dir=-1;drawH();}
+ update();}
+function drawT(){g.innerHTML='';const k=S.k;
+ battery(g,90,110,250,'');txt(g,62,180,'V<tspan font-size="12" dy="5">CC</tspan><tspan dy="-5"> = 5 V</tspan>',16,'t','end');wire(g,[[90,110],[90,40],[300,40],[300,60]]);
+ if(TS[k].f){thermistor(g,300,60,150);txt(g,280,92,'R<tspan font-size="12" dy="5">T</tspan>',17,'t','end');S.lRT=txt(g,250,122,'',14,'tm','end');wire(g,[[300,150],[300,180]]);dot(g,300,165);resistor(g,300,180,300,270,'',0,0);txt(g,280,225,'R',17,'t','end');wire(g,[[300,270],[300,290]]);}
+ else{el('rect',{x:262,y:70,width:76,height:80,rx:6,class:'compf'},g);txt(g,300,104,'LM35',16,'t');txt(g,300,126,'10 mV/°C',12,'tm');wire(g,[[300,60],[300,70]]);txt(g,312,62,'+V<tspan font-size="10" dy="4">s</tspan>',12,'tl','start');wire(g,[[300,150],[300,290]]);txt(g,312,160,'GND',12,'tl','start');wire(g,[[338,110],[360,110],[360,165],[300,165]]);txt(g,342,100,'V<tspan font-size="10" dy="4">out</tspan>',12,'tl','start');S.lRT=null;}
+ wire(g,[[300,290],[90,290],[90,250]]);ground(g,190,290);
+ if(TS[k].f){wire(g,[[300,165],[400,165]]);}else{wire(g,[[360,165],[400,165]]);}
+ wire(g,[[400,165],[440,165],[440,150]]);S.lV=meter(g,380,90,'V<tspan font-size="12" dy="5">o</tspan>');wire(g,[[300,290],[460,290],[460,150]]);dot(g,300,290);
+ S.th=thermo(g,600);S.fan=indicator(g,410,240,'ανεμιστήρας');
+ S.f=TS[k].f?flowPath(g,[[90,100],[90,40],[300,40],[300,290],[90,290],[90,252]]):null;}
+function drawL(){g.innerHTML='';const k=S.k;
+ battery(g,90,110,250,'');txt(g,62,180,'V<tspan font-size="12" dy="5">CC</tspan><tspan dy="-5"> = 5 V</tspan>',16,'t','end');wire(g,[[90,110],[90,40],[300,40],[300,60]]);
+ if(k===0)ldr(g,300,60,150);else{pdiode(g,300,60,150);txt(g,284,70,'K',13,'tl','end');txt(g,284,146,'A',13,'tl','end');}
+ S.lRT=txt(g,252,105,'',14,'tm','end');wire(g,[[300,150],[300,180]]);dot(g,300,165);resistor(g,300,180,300,270,'',0,0);txt(g,280,225,'R',17,'t','end');wire(g,[[300,270],[300,290],[90,290],[90,250]]);ground(g,190,290);
+ wire(g,[[300,165],[440,165],[440,150]]);S.lV=meter(g,380,90,'V<tspan font-size="12" dy="5">o</tspan>');wire(g,[[300,290],[460,290],[460,150]]);dot(g,300,290);
+ S.sun=el('circle',{cx:600,cy:90,r:26,fill:'#ffd54a',stroke:'#c79a00','stroke-width':2},g);S.lE=txt(g,600,140,'',14,'tm');S.lamp=lamp(g,600,230,22);txt(g,600,272,'φως δρόμου',14,'tm');
+ S.f=flowPath(g,[[90,100],[90,40],[300,40],[300,290],[90,290],[90,252]]);}
+function drawH(){g.innerHTML='';
+ el('path',{d:'M80 60 L80 290 L300 290 L300 60',class:'w','stroke-width':3},g);S.water=el('rect',{x:82,y:200,width:216,height:88,fill:'#4aa3ff',opacity:0.45},g);
+ S.arm=el('path',{stroke:'var(--muted)','stroke-width':4,fill:'none','stroke-linecap':'round'},g);S.link=el('path',{stroke:'var(--muted)','stroke-width':2,'stroke-dasharray':'5 4',fill:'none'},g);
+ S.float=el('g',{},g);el('ellipse',{cx:0,cy:0,rx:22,ry:12,fill:'#ff9f1a',stroke:'var(--wire)','stroke-width':2},S.float);el('circle',{cx:350,cy:60,r:5,fill:'var(--muted)'},g);txt(g,350,36,'μηχανική σύνδεση',12,'tm');
+ {let d='M440 70 L440 88';for(let i=1;i<=14;i++)d+=` L${440+(i%2?9:-9)} ${88+i*10.3}`;d+=' L440 232 L440 250';el('path',{d,class:'comp'},g);}txt(g,420,160,'P',17,'t','end');S.wiper=el('path',{class:'wf'},g);S.ww=el('path',{class:'w'},g);
+ wire(g,[[440,70],[440,40],[650,40],[650,110]]);battery(g,650,110,230,'');txt(g,672,176,'5 V',15,'t','start');wire(g,[[650,230],[650,300],[440,300],[440,250]]);ground(g,600,300);
+ S.lV=meter(g,520,150,'V<tspan font-size="12" dy="5">o</tspan>');wire(g,[[580,210],[580,300]]);dot(g,580,300);
+ S.pump=indicator(g,120,314,'αντλία');}
+function update(){const rows=[];let st='',ok=true;
+ if(tab===0){const k=S.k,T=+S.sT.value,R=RV[+S.sR.value],s=TS[k];const V=vT(k,T,R),S1=(vT(k,T+0.5,R)-vT(k,T-0.5,R));const Vlim=vT(k,+S.sL.value,R);const up=vT(k,60,R)>vT(k,20,R);const on=up?V>=Vlim:V<=Vlim;
+  Object.assign(S,{T,R,V,Vlim});S.th.set(T);S.lV.innerHTML=fmt(V,3)+' V';S.fan.style.fill=on?'#3fb950':'';
+  if(S.lRT)S.lRT.innerHTML=fmtU(s.f(T),'Ω',1);if(S.f)setFlow(S.f,VCC/(R+s.f(T)));
+  if(s.f)rows.push(['Αντίσταση αισθητηρίου R<sub>T</sub>',fmtU(s.f(T),'Ω',2)],['V<sub>o</sub> = R / (R + R<sub>T</sub>) · V<sub>CC</sub>',fmt(V,3)+' V']);else rows.push(['V<sub>o</sub> = 10 mV/°C · T',fmt(V,3)+' V']);
+  rows.push(['Ευαισθησία S = ΔV<sub>o</sub>/ΔT εδώ',(S1>=0?'':'−')+fmt(Math.abs(S1)*1000,1)+' mV/°C'],['Ανεμιστήρας (όριο '+S.sL.value+' °C)',on?'ON':'OFF']);
+  const s0=Math.abs(vT(k,10.5,R)-vT(k,9.5,R)),s9=Math.abs(vT(k,90.5,R)-vT(k,89.5,R));const lin=Math.max(s0,s9)/Math.max(1e-9,Math.min(s0,s9));
+  st=k===3?'Το LM35 είναι σχεδόν <b>ιδανικό</b> αισθητήριο: η έξοδος είναι ανάλογη της θερμοκρασίας (y = S·x) με σταθερή ευαισθησία 10 mV/°C.':
+   k===2?'Η RTD αλλάζει λίγο (0,385 Ω/°C) αλλά γραμμικά. Η ευαισθησία είναι μικρή: για μέτρηση χρειάζεται γέφυρα Wheatstone και ενισχυτής.':
+   (k===0?'Το NTC: όσο ζεσταίνεται, η R<sub>T</sub> <b>μειώνεται</b> και η V<sub>o</sub> ανεβαίνει.':'Το PTC: όσο ζεσταίνεται, η R<sub>T</sub> <b>αυξάνεται</b> και η V<sub>o</sub> πέφτει. Η αλλαγή γίνεται απότομη πάνω από τους 50 °C.')+' Η ευαισθησία δεν είναι σταθερή (στους 10 °C και στους 90 °C διαφέρει ×'+fmt(lin,1)+'): <b>μη γραμμικό</b> αισθητήριο.';ok=k>=2||lin<1.5;}
+ if(tab===1){const k=S.k,E=luxOf(+S.sE.value),R=RV[+S.sR.value];const V=vL(k,E,R),Vlim=vL(k,+S.sL.value,R),on=V<=Vlim;Object.assign(S,{E,R,V,Vlim});
+  const lv=(+S.sE.value)/100;S.sun.setAttribute('opacity',(0.2+0.8*lv).toFixed(2));S.lE.innerHTML=(E<10?fmt(E,1):fmt(E,0))+' lux';S.lamp.set(on?1:0);S.lV.innerHTML=fmt(V,3)+' V';
+  S.lRT.innerHTML=k===0?fmtU(rLDR(E),'Ω',1):'';setFlow(S.f,V/R*(k?100:1));
+  if(k===0)rows.push(['Αντίσταση φωτοαντίστασης',fmtU(rLDR(E),'Ω',1)],['V<sub>o</sub> = R / (R + R<sub>LDR</sub>) · V<sub>CC</sub>',fmt(V,3)+' V']);else rows.push(['Φωτόρευμα i<sub>p</sub> (0,07 μA/lux)',fmt(0.07*E,2)+' μA'],['V<sub>o</sub> = i<sub>p</sub> · R',fmt(V,3)+' V']);
+  rows.push(['Φως δρόμου (κάτω από '+S.sL.value+' lux)',on?'ON':'OFF']);
+  st=k===0?'Η φωτοαντίσταση (φωτοαγώγιμος αισθητήρας) αλλάζει πολύ αλλά <b>μη γραμμικά</b>: χρήσιμη για «μέρα ή νύχτα», όχι για ακριβή μέτρηση.':'Η φωτοδίοδος (φωτοβολταϊκός αισθητήρας) δίνει ρεύμα <b>ανάλογο</b> του φωτός: κατάλληλη για μέτρηση. Το ρεύμα είναι όμως μικρό (μA) και θέλει μεγάλη R ή ενισχυτή.';}
+ if(tab===2){const h=+S.sH.value,V=VCC*h/100,on=h<+S.sL.value;Object.assign(S,{h,V});
+  const yw=288-h*2.2;S.water.setAttribute('y',yw);S.water.setAttribute('height',288-yw);S.float.setAttribute('transform',`translate(190 ${yw-4})`);
+  const yp=230-h*1.4;S.arm.setAttribute('d',`M190 ${yw-4} L350 60`);S.link.setAttribute('d',`M350 60 L490 60 L490 ${yp}`);S.wiper.setAttribute('d',`M452 ${yp} l12 -6 l0 12 z`);S.ww.setAttribute('d',`M462 ${yp} L505 ${yp} L505 180 L520 180`);
+  S.lV.innerHTML=fmt(V,2)+' V';S.pump.style.fill=on?'#3fb950':'';
+  rows.push(['Στάθμη',h+' %'],['V<sub>o</sub> = 5 V · στάθμη / 100 %',fmt(V,2)+' V'],['Ευαισθησία S','50 mV / %'],['Αντλία (κάτω από '+S.sL.value+' %)',on?'ON':'OFF']);
+  st='Το φλοτέρ με το ποτενσιόμετρο είναι <b>γραμμικό</b> αισθητήριο: ίση αλλαγή στάθμης δίνει ίση αλλαγή τάσης. '+(on?'Η στάθμη έπεσε κάτω από το όριο: η αντλία γεμίζει τη δεξαμενή.':'');}
+ $('ro').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');const s=$('st');s.className='status '+(ok?'good':'warn');s.innerHTML=st;redraw();}
+function redraw(){
+ if(tab===0&&S.T!==undefined){const cols=[C.warn(),C.good(),C.acc(),C.hot()];const ser=[];for(let k=0;k<4;k++){const R=k===S.k?S.R:RV[ri(TS[k].R0||1e3)];const pts=[];for(let T=0;T<=100;T+=2)pts.push([T,vT(k,T,R)]);ser.push({pts,color:cols[k],w:k===S.k?3.2:1.3,dash:k===S.k?[]:[5,4]});}
+  plot($('cv'),{xmin:0,xmax:100,ymin:0,ymax:5,xlabel:'θερμοκρασία T (°C)',ylabel:'V_o (V)',series:ser,points:[{x:S.T,y:S.V,color:cols[S.k]}],vlines:[{x:+S.sL.value}],hlines:[{y:S.Vlim,label:'όριο ανεμιστήρα'}],legend:TS.map((s,k)=>({t:s.n,color:cols[k],dash:k===S.k?[]:[5,4]}))});}
+ if(tab===1&&S.E){const cols=[C.good(),C.acc()];const ser=[0,1].map(k=>{const R=k===S.k?S.R:RV[ri(k?100e3:10e3)];const pts=[];for(let i=0;i<=100;i++){const x=-1+5*i/100;pts.push([x,vL(k,Math.pow(10,x),R)]);}return {pts,color:cols[k],w:k===S.k?3.2:1.3,dash:k===S.k?[]:[5,4]};});
+  plot($('cv'),{xmin:-1,xmax:4,ymin:0,ymax:5,xlabel:'φωτισμός E (lux, λογαριθμική κλίμακα)',ylabel:'V_o (V)',xticks:[{v:-1,l:'0,1'},{v:0,l:'1'},{v:1,l:'10'},{v:2,l:'100'},{v:3,l:'1000'},{v:4,l:'10000'}],series:ser,points:[{x:Math.log10(S.E),y:S.V,color:cols[S.k]}],vlines:[{x:Math.log10(+S.sL.value)}],legend:[{t:'LDR',color:cols[0],dash:S.k===0?[]:[5,4]},{t:'φωτοδίοδος',color:cols[1],dash:S.k===1?[]:[5,4]}]});}
+ if(tab===2&&S.h!==undefined){plot($('cv'),{xmin:0,xmax:100,ymin:0,ymax:5,xlabel:'στάθμη (%)',ylabel:'V_o (V)',series:[{pts:[[0,0],[100,5]],color:C.acc(),w:3}],points:[{x:S.h,y:S.V}],vlines:[{x:+S.sL.value}]});}}
+new ResizeObserver(redraw).observe($('cv'));
+let lt=performance.now(),acc=0;function loop(t){const dt=Math.min(0.05,(t-lt)/1000);lt=t;
+ if(tab===2&&S.auto){acc+=dt;if(acc>0.12){acc=0;let h=+S.sH.value;if(h<+S.sL.value)S.dir=1;if(h>=95)S.dir=-1;setS(S.sH,Math.max(0,Math.min(100,h+S.dir)));}}
+ requestAnimationFrame(loop);}requestAnimationFrame(loop);
+tabs(Math.min(N-1,Math.max(0,+(qs.get('t')||0))));
+</script>
+</body>
+</html>
