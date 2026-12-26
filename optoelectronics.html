@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Οπτοηλεκτρονική – LED, φωτοφωρατές και οπτικός συζεύκτης</title>
+<style>
+:root{--bg:#f3f5f9;--panel:#ffffff;--ink:#1d2433;--muted:#5b6475;--line:#d5dae3;--wire:#1d2433;--accent:#1f6feb;--hot:#e8411f;--cold:#8a94a6;--flow:#1f6feb;--grid:#e6e9ef;--good:#1a7f37;--warn:#c4410c;--soft:#eef2f8}
+body.dark{--bg:#12161f;--panel:#1b2130;--ink:#e6e9ef;--muted:#9aa3b5;--line:#2f3747;--wire:#d6dbe5;--accent:#58a6ff;--grid:#283042;--flow:#58a6ff;--good:#3fb950;--warn:#ff8a4c;--soft:#232b3b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Calibri,"Segoe UI",Carlito,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;display:flex;flex-direction:column;padding:8px 14px 6px}
+header{display:flex;align-items:center;gap:14px;flex:0 0 auto}
+header .ttl{flex:1;min-width:0}
+h1{font-size:22px;margin:0;line-height:1.15}
+.sub{color:var(--muted);font-size:14px;margin-top:1px}
+#back{color:var(--accent);text-decoration:none;font-size:14px;white-space:nowrap}
+button,select{font-family:inherit;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#themeBtn{min-width:150px}
+main{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:8px;align-items:stretch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;min-height:0}
+.panel h2{font-size:15px;margin:0 0 4px;color:var(--muted);font-weight:600}
+.col{display:flex;flex-direction:column;gap:10px;min-height:0}
+.svgbox{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+.svgbox svg{width:100%;height:100%;max-height:100%}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 14px;margin-top:4px}
+.ctrl{display:flex;flex-direction:column;font-size:14px}
+.ctrl .lab{display:flex;justify-content:space-between}
+.ctrl .lab{align-items:center;cursor:default}
+.ctrl .lab b{color:var(--accent);font-weight:700;background:var(--soft);border-radius:10px;padding:0 8px;min-width:64px;text-align:center}
+.srow{display:flex;align-items:center;gap:6px}
+.sbtn{width:24px;height:24px;padding:0;border-radius:50%;font-size:16px;line-height:20px;font-weight:700;flex:0 0 auto;color:var(--accent)}
+.sbtn:active{background:var(--accent);color:#fff}
+.ctrl input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:60px;height:24px;background:transparent;margin:0;cursor:pointer}
+.ctrl input[type=range]:focus{outline:none}
+.ctrl input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:4px;background:linear-gradient(to right,var(--accent) 0 var(--p,50%),var(--line) var(--p,50%) 100%)}
+.ctrl input[type=range]::-moz-range-track{height:7px;border-radius:4px;background:var(--line)}
+.ctrl input[type=range]::-moz-range-progress{height:7px;border-radius:4px;background:var(--accent)}
+.ctrl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--panel);border:3px solid var(--accent);margin-top:-6.5px;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .1s}
+.ctrl input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--panel);border:3px solid var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.ctrl input[type=range]:hover::-webkit-slider-thumb,.ctrl input[type=range]:focus-visible::-webkit-slider-thumb{transform:scale(1.15)}
+.ctrl input[type=range]:focus-visible{box-shadow:0 0 0 2px var(--accent);border-radius:6px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.plotbox{flex:1 1 auto;min-height:120px;position:relative}
+.plotbox canvas{position:absolute;inset:0;width:100%;height:100%}
+table.ro{border-collapse:collapse;width:100%;font-size:14.5px}
+table.ro td{padding:2px 6px;border-bottom:1px solid var(--line)}
+table.ro td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.status{margin-top:6px;padding:5px 8px;border-radius:6px;background:var(--soft);font-size:15px}
+.status.good{border-left:4px solid var(--good)}.status.warn{border-left:4px solid var(--warn)}
+details{flex:0 0 auto;margin-top:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 12px}
+details summary{cursor:pointer;font-weight:700}
+details p{margin:6px 0;line-height:1.35}
+svg .w{stroke:var(--wire);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+svg .wf{fill:var(--wire)}
+svg .comp{stroke:var(--wire);fill:none;stroke-width:2.4;stroke-linejoin:round}
+svg .compf{fill:var(--panel);stroke:var(--wire);stroke-width:2.4}
+svg .t{fill:var(--ink);font-family:Calibri,Carlito,Arial,sans-serif}
+svg .tm{fill:var(--muted);font-family:Calibri,Carlito,Arial,sans-serif}
+svg .ta{fill:var(--accent);font-family:Calibri,Carlito,Arial,sans-serif;font-weight:700}
+svg .flow{stroke:var(--flow);stroke-width:4;fill:none;stroke-dasharray:3 15;stroke-linecap:round}
+svg .on{stroke:var(--hot)!important}
+svg .onf{fill:var(--hot)!important}
+@media (max-width:1000px){main{grid-template-columns:1fr}body{height:auto}.svgbox{height:380px}.plotbox{height:300px}}
+svg .sw{stroke:var(--wire);stroke-width:2.6;stroke-linecap:round;fill:none;transition:all .12s}
+svg .term{fill:var(--panel);stroke:var(--wire);stroke-width:2}
+svg .tl{fill:var(--muted);font-family:Calibri,Carlito,Arial,sans-serif;font-weight:700}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-width:150px}
+body.only .tabs{display:none}
+.colbtn{min-width:0!important;padding:3px 8px}
+.colbtn i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:-1px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <a id="back" href="theory_index.html">← Όλες οι προσομοιώσεις</a>
+  <div class="ttl"><h1>Οπτοηλεκτρονική – LED, φωτοφωρατές και οπτικός συζεύκτης</h1><div class="sub">Κεφ. 6: το LED μετατρέπει ρεύμα σε φως, οι φωτοφωρατές φως σε ρεύμα, ο οπτικός συζεύκτης μεταφέρει σήμα μόνο με φως.</div></div>
+  <label style="font-size:14px"><input type="checkbox" id="flowChk" checked> Εμφάνιση ροής ρεύματος</label>
+  <button id="themeBtn">🌙 Σκούρο θέμα</button>
+</header>
+<main>
+ <div class="panel"><h2>Κύκλωμα</h2>
+  <div class="row tabs"><button id="t0" class="on">💡 Δίοδος LED</button><button id="t1">🔆 Φωτοφωρατές</button><button id="t2">🔗 Οπτικός συζεύκτης</button></div>
+  <div class="svgbox"><svg id="sv" viewBox="0 0 700 340"></svg></div>
+  <div class="row" id="btns"></div>
+  <div class="ctrls" id="ctl"></div>
+ </div>
+ <div class="col">
+  <div class="panel" style="flex:1"><h2 id="ptitle">Χαρακτηριστική</h2><div class="plotbox"><canvas id="cv"></canvas></div></div>
+  <div class="panel"><table class="ro" id="ro"></table><div class="status" id="st"></div></div>
+ </div>
+</main>
+<details><summary>Πώς λειτουργεί</summary>
+<p><b>Δίοδος LED (6.1.2):</b> όταν το LED πολωθεί ορθά, η επανασύνδεση οπών και ηλεκτρονίων εκλύει ενέργεια με μορφή φωτός. Η ένταση του φωτός είναι ανάλογη του ρεύματος ορθής φοράς I<sub>F</sub>. Η αντίσταση R σε σειρά περιορίζει το ρεύμα: I<sub>F</sub> = (V<sub>i</sub> − V<sub>F</sub>) / R (σχέση 6.1.3). Κανονικό ρεύμα 10–20 mA, μέγιστο I<sub>Fmax</sub> ≈ 50 mA. Η τάση V<sub>F</sub> αυξάνεται από το υπέρυθρο (1,5 V) προς το μπλε (3,7 V). Η ενέργεια του φωτονίου είναι E<sub>φ</sub> = h·f με f = c/λ.</p>
+<p><b>Φωτοφωρατές (6.3):</b> η φωτοαντίσταση (LDR) μειώνει την αντίστασή της όταν φωτίζεται. Η φωτοδίοδος πολώνεται ανάστροφα: στο σκοτάδι περνά μόνο το ρεύμα σκότους I<sub>D</sub>, με φως προστίθεται το φωτόρευμα I<sub>P</sub>, ανάλογο του φωτισμού. Το φωτοτρανζίστορ (χωρίς πόλωση βάσης) ενισχύει το φωτόρευμα: I<sub>C</sub> = (β + 1)(I<sub>CBO</sub> + I<sub>P</sub>). Η τάση εξόδου V<sub>out</sub> μετριέται πάνω στην αντίσταση R.</p>
+<p><b>Οπτικός συζεύκτης 4N25 (6.4):</b> μέσα στο ίδιο ολοκληρωμένο υπάρχουν ένα υπέρυθρο LED (ακροδέκτες 1, 2) και ένα φωτοτρανζίστορ (4 εκπομπός, 5 συλλέκτης, 6 βάση). Η είσοδος και η έξοδος δεν έχουν ηλεκτρική σύνδεση, ούτε κοινή γείωση: το σήμα περνά μόνο με φως. Λόγος μεταφοράς ρεύματος CTR = I<sub>C</sub> / I<sub>F</sub>.</p>
+</details>
+<script>
+// ---------- κοινά εργαλεία της σειράς ----------
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+function fmt(x,d=2){if(!isFinite(x))return '∞';return x.toFixed(d).replace('.',',').replace('-','−');}
+function fmtU(x,unit,d=2){ // αυτόματα προθέματα
+  const a=Math.abs(x);let p='',k=1;
+  if(a>=1e6){p='M';k=1e-6}else if(a>=1e3&&unit==='Ω'){p='k';k=1e-3}else if(a<1e-3&&a>=1e-6){p='μ';k=1e6}else if(a<1&&a>=1e-3){p='m';k=1e3}else if(a<1e-6&&a>0){p='n';k=1e9}
+  return fmt(x*k,d)+' '+p+unit;}
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function txt(parent,x,y,s,size=18,cls='t',anchor='middle',extra={}){const t=el('text',Object.assign({x,y,'font-size':size,class:cls,'text-anchor':anchor,'dominant-baseline':'middle'},extra),parent);t.innerHTML=s;return t;}
+// στοιχεία κυκλώματος (οριζόντια/κατακόρυφα), επιστρέφουν <g>
+function wire(p,pts,id){const d='M'+pts.map(q=>q.join(' ')).join(' L');return el('path',{d,class:'w',id:id||''},p);}
+function resistor(p,x1,y1,x2,y2,label,lx,ly,size=18){const g=el('g',{},p);const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,nx=-uy,ny=ux;const a=L/2-26,b=L/2+26;
+ let d=`M${x1} ${y1} L${x1+ux*a} ${y1+uy*a}`;const n=6;for(let i=0;i<=n;i++){const s=a+(b-a)*i/n;const o=(i===0||i===n)?0:(i%2?9:-9);d+=` L${x1+ux*s+nx*o} ${y1+uy*s+ny*o}`;}d+=` L${x2} ${y2}`;
+ el('path',{d,class:'comp'},g);if(label)txt(g,lx,ly,label,size);return g;}
+function diode(p,x1,y1,x2,y2,opts={}){ // άνοδος (x1,y1) → κάθοδος (x2,y2)
+ const g=el('g',{},p);const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,nx=-uy,ny=ux,c=[(x1+x2)/2,(y1+y2)/2],h=14;
+ const A=[c[0]-ux*h,c[1]-uy*h],K=[c[0]+ux*h,c[1]+uy*h];
+ el('path',{d:`M${x1} ${y1} L${A[0]} ${A[1]} M${K[0]} ${K[1]} L${x2} ${y2}`,class:'w'},g);
+ const tri=el('path',{d:`M${A[0]+nx*h} ${A[1]+ny*h} L${A[0]-nx*h} ${A[1]-ny*h} L${K[0]} ${K[1]} Z`,class:'compf'},g);
+ let bar=`M${K[0]+nx*h} ${K[1]+ny*h} L${K[0]-nx*h} ${K[1]-ny*h}`;
+ if(opts.zener)bar=`M${K[0]+nx*h-ux*6} ${K[1]+ny*h-uy*6} L${K[0]+nx*h} ${K[1]+ny*h} L${K[0]-nx*h} ${K[1]-ny*h} L${K[0]-nx*h+ux*6} ${K[1]-ny*h+uy*6}`;
+ const b=el('path',{d:bar,class:'comp'},g);
+ if(opts.gate){el('path',{d:`M${K[0]} ${K[1]} L${K[0]+nx*opts.gate} ${K[1]+ny*opts.gate+(opts.gdy||0)}`,class:'w'},g);}
+ if(opts.label)txt(g,opts.lx,opts.ly,opts.label,opts.size||18);
+ g.tri=tri;g.bar=b;return g;}
+function cap(p,x1,y1,x2,y2,label,lx,ly,pol){const g=el('g',{},p);const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,nx=-uy,ny=ux,c=[(x1+x2)/2,(y1+y2)/2],gap=5,h=16;
+ el('path',{d:`M${x1} ${y1} L${c[0]-ux*gap} ${c[1]-uy*gap} M${c[0]+ux*gap} ${c[1]+uy*gap} L${x2} ${y2}`,class:'w'},g);
+ el('path',{d:`M${c[0]-ux*gap+nx*h} ${c[1]-uy*gap+ny*h} L${c[0]-ux*gap-nx*h} ${c[1]-uy*gap-ny*h} M${c[0]+ux*gap+nx*h} ${c[1]+uy*gap+ny*h} L${c[0]+ux*gap-nx*h} ${c[1]+uy*gap-ny*h}`,class:'comp','stroke-width':3.2},g);
+ if(pol)txt(g,c[0]-ux*14+nx*20,c[1]-uy*14+ny*20,'+',16);
+ if(label)txt(g,lx,ly,label,18);return g;}
+function ground(p,x,y){const g=el('g',{},p);el('path',{d:`M${x} ${y} L${x} ${y+10} M${x-14} ${y+10} L${x+14} ${y+10} M${x-9} ${y+16} L${x+9} ${y+16} M${x-4} ${y+22} L${x+4} ${y+22}`,class:'comp'},g);return g;}
+function battery(p,x,y1,y2,label,lx){ // κατακόρυφη, + πάνω
+ const g=el('g',{},p);const c=(y1+y2)/2;el('path',{d:`M${x} ${y1} L${x} ${c-5} M${x} ${c+5} L${x} ${y2}`,class:'w'},g);
+ el('path',{d:`M${x-18} ${c-5} L${x+18} ${c-5}`,class:'comp','stroke-width':3},g);el('path',{d:`M${x-9} ${c+5} L${x+9} ${c+5}`,class:'comp','stroke-width':5},g);
+ txt(g,x+24,c-14,'+',18);if(label)txt(g,lx===undefined?x-30:lx,c,label,18,'t','end');return g;}
+function acsrc(p,x,y1,y2,label,lx){const g=el('g',{},p);const c=(y1+y2)/2;el('path',{d:`M${x} ${y1} L${x} ${c-22} M${x} ${c+22} L${x} ${y2}`,class:'w'},g);el('circle',{cx:x,cy:c,r:22,class:'compf'},g);
+ el('path',{d:`M${x-13} ${c} q6.5 -14 13 0 t13 0`,class:'comp','stroke-width':2.2},g);if(label)txt(g,lx===undefined?x-30:lx,c,label,18,'t','end');return g;}
+function dot(p,x,y){return el('circle',{cx:x,cy:y,r:4.5,class:'wf'},p);}
+function lamp(p,x,y,r=18){const g=el('g',{},p);const glow=el('circle',{cx:x,cy:y,r:r+10,fill:'#ffd54a',opacity:0},g);const c=el('circle',{cx:x,cy:y,r,class:'compf'},g);
+ el('path',{d:`M${x-r*0.7} ${y-r*0.7} L${x+r*0.7} ${y+r*0.7} M${x+r*0.7} ${y-r*0.7} L${x-r*0.7} ${y+r*0.7}`,class:'comp'},g);g.set=b=>{glow.setAttribute('opacity',(0.85*b).toFixed(2));c.style.fill=b>0.02?`rgba(255,213,74,${0.3+0.7*b})`:'';};return g;}
+// ροή ρεύματος: κινούμενες κουκκίδες πάνω σε διαδρομές
+const flows=[];
+function flowPath(p,pts){const d='M'+pts.map(q=>q.join(' ')).join(' L');const e=el('path',{d,class:'flow'},p);const f={e,i:0,off:0};flows.push(f);return f;}
+function setFlow(f,i){f.i=i;}
+let lastT=performance.now();
+function flowLoop(t){const dt=Math.min(0.05,(t-lastT)/1000);lastT=t;const show=$('flowChk').checked;
+ for(const f of flows){const s=Math.sign(f.i)*Math.min(160,30+70*Math.log10(1+Math.abs(f.i)*1000));
+  if(!show||Math.abs(f.i)<1e-6){f.e.style.display='none';continue;}f.e.style.display='';f.off-=s*dt;f.e.style.strokeDashoffset=f.off;}
+ requestAnimationFrame(flowLoop);} requestAnimationFrame(flowLoop);
+// ρυθμιστές
+const sliders=[];
+function slider(parent,id,label,min,max,step,val,show){const d=document.createElement('div');d.className='ctrl';
+ d.innerHTML=`<div class="lab" title="Διπλό κλικ: επαναφορά στην αρχική τιμή"><span>${label}</span><b id="${id}V"></b></div><div class="srow"><button class="sbtn" type="button" aria-label="μείωση">−</button><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><button class="sbtn" type="button" aria-label="αύξηση">+</button></div>`;
+ parent.appendChild(d);const inp=d.querySelector('input');const [bm,bp]=d.querySelectorAll('.sbtn');
+ const upd=()=>{$(id+'V').innerHTML=show(+inp.value);const p=(inp.value-inp.min)/(inp.max-inp.min)*100;inp.style.setProperty('--p',p+'%');inp._last=inp.value+'|'+inp.min+'|'+inp.max;};
+ const set=v=>{inp.value=v;inp.dispatchEvent(new Event('input'));};
+ const nudge=dir=>set(Math.min(+inp.max,Math.max(+inp.min,+inp.value+dir*(+inp.step||1))));
+ // κράτημα πατημένου κουμπιού: επαναλαμβανόμενο βήμα
+ [[bm,-1],[bp,1]].forEach(([b,dir])=>{let t1,t2;const stop=()=>{clearTimeout(t1);clearInterval(t2);};
+  b.addEventListener('pointerdown',e=>{e.preventDefault();nudge(dir);t1=setTimeout(()=>{t2=setInterval(()=>nudge(dir),70);},400);});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,stop));});
+ d.querySelector('.lab').addEventListener('dblclick',()=>set(val));
+ inp.addEventListener('input',()=>{upd();update();});inp._upd=upd;upd();sliders.push(inp);return inp;}
+// συγχρονισμός ενδείξεων όταν η τιμή αλλάζει από τον κώδικα (π.χ. αυτόματη κίνηση, επαναφορά)
+setInterval(()=>{for(const i of sliders){if(!i.isConnected)continue;if(i._last!==i.value+'|'+i.min+'|'+i.max)i._upd();}},100);
+function logMap(v,a,b){return a*Math.pow(b/a,v/100);} // v 0..100
+// γραφήματα (canvas)
+function css(v){return getComputedStyle(document.body).getPropertyValue(v).trim();}
+function plot(cv,cfg){const r=cv.getBoundingClientRect();const dpr=window.devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
+ c.clearRect(0,0,r.width,r.height);const subs=cfg.subs||[cfg];const H=r.height/subs.length;
+ subs.forEach((s,k)=>drawSub(c,s,8,k*H+6,r.width-14,H-8));}
+function niceTicks(a,b,n=6){const span=b-a,step0=span/n,m=Math.pow(10,Math.floor(Math.log10(step0)));const st=[1,2,2.5,5,10].map(v=>v*m).find(v=>span/v<=n)||m*10;const out=[];for(let v=Math.ceil(a/st)*st;v<=b+1e-9;v+=st)out.push(+v.toFixed(10));return {t:out,st};}
+function stext(c,str,x,y,align){str=String(str);const parts=[];const re=/_([A-Za-zΑ-Ωα-ω0-9]+)|_\{([^}]*)\}/g;let i=0,m;while((m=re.exec(str))){if(m.index>i)parts.push([str.slice(i,m.index),0]);parts.push([m[1]||m[2],1]);i=re.lastIndex;}if(i<str.length)parts.push([str.slice(i),0]);
+ const f=c.font,sz=parseFloat(f.match(/(\d+(\.\d+)?)px/)[1]),fs=f.replace(/\d+(\.\d+)?px/,(sz*0.75).toFixed(1)+'px');let w=0;parts.forEach(p=>{c.font=p[1]?fs:f;w+=c.measureText(p[0]).width;});
+ let x0=align==='center'?x-w/2:align==='right'?x-w:x;const ta=c.textAlign;c.textAlign='left';parts.forEach(p=>{c.font=p[1]?fs:f;c.fillText(p[0],x0,y+(p[1]?sz*0.3:0));x0+=c.measureText(p[0]).width;});c.font=f;c.textAlign=ta;return w;}
+function drawSub(c,s,X,Y,W,H){const L=X+52,T=Y+(s.title?20:6),R=X+W-(s.y2?52:10),B=Y+H-34;const ink=css('--ink'),mut=css('--muted'),grid=css('--grid');
+ const sx=x=>L+(x-s.xmin)/(s.xmax-s.xmin)*(R-L),sy=y=>B-(y-s.ymin)/(s.ymax-s.ymin)*(B-T);
+ c.font='13px Calibri,Carlito,Arial';c.lineWidth=1;
+ if(s.title){c.fillStyle=ink;c.textAlign='left';c.font='bold 14px Calibri,Carlito,Arial';stext(c,s.title,L,Y+12,'left');c.font='13px Calibri,Carlito,Arial';}
+ const xt=s.xticks||niceTicks(s.xmin,s.xmax,7).t, yt=s.yticks||niceTicks(s.ymin,s.ymax,5).t;
+ c.strokeStyle=grid;c.fillStyle=mut;
+ xt.forEach(v=>{const vv=typeof v==='object'?v.v:v,lab=typeof v==='object'?v.l:fmt(vv,Math.abs(vv)<10&&vv%1?1:0);c.beginPath();c.moveTo(sx(vv),T);c.lineTo(sx(vv),B);c.stroke();c.textAlign='center';c.fillText(lab,sx(vv),B+14);});
+ yt.forEach(v=>{const vv=typeof v==='object'?v.v:v,lab=typeof v==='object'?v.l:fmt(vv,Math.abs(vv)<10&&vv%1?1:0);c.beginPath();c.moveTo(L,sy(vv));c.lineTo(R,sy(vv));c.stroke();c.textAlign='right';c.fillText(lab,L-5,sy(vv)+4);});
+ c.strokeStyle=mut;c.lineWidth=1.3;c.beginPath();c.moveTo(L,T);c.lineTo(L,B);c.lineTo(R,B);c.stroke();
+ if(s.xmin<0&&s.xmax>0){c.beginPath();c.moveTo(sx(0),T);c.lineTo(sx(0),B);c.stroke();}
+ if(s.ymin<0&&s.ymax>0){c.beginPath();c.moveTo(L,sy(0));c.lineTo(R,sy(0));c.stroke();}
+ c.fillStyle=ink;stext(c,s.xlabel||'',R,B+28,'right');c.save();c.translate(X+12,(T+B)/2);c.rotate(-Math.PI/2);stext(c,s.ylabel||'',0,0,'center');c.restore();
+ c.save();c.beginPath();c.rect(L,T-2,R-L,B-T+4);c.clip();
+ (s.series||[]).forEach(se=>{c.strokeStyle=se.color||ink;c.lineWidth=se.w||2;c.setLineDash(se.dash||[]);c.beginPath();let first=true;
+  se.pts.forEach(([x,y])=>{if(!isFinite(y)){first=true;return;}const px=sx(x),py=sy(Math.max(s.ymin-(s.ymax-s.ymin),Math.min(s.ymax+(s.ymax-s.ymin),y)));if(first){c.moveTo(px,py);first=false;}else c.lineTo(px,py);});c.stroke();c.setLineDash([]);
+  if(se.label){c.fillStyle=se.color||ink;c.textAlign=se.la||'left';const p=se.lp||se.pts[se.pts.length-1];stext(c,se.label,sx(p[0])+(se.dx||4),sy(p[1])+(se.dy||-6),se.la||'left');}});
+ (s.bars||[]).forEach(b=>{c.fillStyle=b.color;c.fillRect(sx(b.x0),sy(b.y),sx(b.x1)-sx(b.x0),sy(s.ymin)-sy(b.y));});
+ (s.points||[]).forEach(p=>{c.fillStyle=p.color||css('--hot');c.beginPath();c.arc(sx(p.x),sy(p.y),p.r||6,0,7);c.fill();if(p.label){c.fillStyle=ink;c.font='bold 14px Calibri,Carlito,Arial';c.textAlign='left';stext(c,p.label,sx(p.x)+9,sy(p.y)-8,'left');c.font='13px Calibri,Carlito,Arial';}});
+ (s.vlines||[]).forEach(v=>{c.strokeStyle=v.color||mut;c.setLineDash(v.dash||[4,4]);c.beginPath();c.moveTo(sx(v.x),T);c.lineTo(sx(v.x),B);c.stroke();c.setLineDash([]);});
+ (s.hlines||[]).forEach(v=>{c.strokeStyle=v.color||mut;c.setLineDash(v.dash||[4,4]);c.beginPath();c.moveTo(L,sy(v.y));c.lineTo(R,sy(v.y));c.stroke();c.setLineDash([]);if(v.label){c.fillStyle=v.color||mut;c.textAlign='left';stext(c,v.label,L+4,sy(v.y)-4,'left');}});
+ c.restore();
+ if(s.legend){let tot=0;s.legend.forEach(l=>tot+=c.measureText(l.t).width+46);let lx=Math.max(L+8,R-tot),ly=T+12;c.fillStyle=css('--panel');c.globalAlpha=0.85;c.fillRect(lx-4,ly-10,tot,20);c.globalAlpha=1;c.textAlign='left';s.legend.forEach(l=>{c.strokeStyle=l.color;c.lineWidth=2.5;c.setLineDash(l.dash||[]);c.beginPath();c.moveTo(lx,ly);c.lineTo(lx+22,ly);c.stroke();c.setLineDash([]);c.fillStyle=ink;stext(c,l.t,lx+27,ly+4,'left');lx+=c.measureText(l.t).width+46;});}
+}
+// θέμα (κοινό για όλη τη σειρά)
+function setTheme(d){document.body.classList.toggle('dark',d);$('themeBtn').textContent=d?'☀️ Φωτεινό θέμα':'🌙 Σκούρο θέμα';try{localStorage.setItem('gateSimTheme',d?'dark':'light');}catch(e){}
+ const b=$('back');b.href='theory_index.html'+(d?'#dark':'#light');if(typeof redraw==='function')redraw();}
+(function(){let d=false;try{d=localStorage.getItem('gateSimTheme')==='dark';}catch(e){}if(location.hash==='#dark')d=true;if(location.hash==='#light')d=false;
+ if(window.self!==window.top)$('back').style.display='none';setTheme(d);$('themeBtn').onclick=()=>setTheme(!document.body.classList.contains('dark'));})();
+const C={hot:()=>css('--hot'),acc:()=>css('--accent'),ink:()=>css('--ink'),mut:()=>css('--muted'),good:()=>css('--good'),warn:()=>css('--warn')};
+</script>
+<script>
+const sv=$('sv');let tab=0;const g=el('g',{},sv);
+const qs=new URLSearchParams(location.search);
+function tabs(i){tab=i;for(let j=0;j<3;j++)$('t'+j).classList.toggle('on',j===i);build();}
+for(let j=0;j<3;j++)$('t'+j).onclick=()=>tabs(j);
+if(qs.get('only')==='1')document.body.classList.add('only');
+const E12=[1,1.2,1.5,1.8,2.2,2.7,3.3,3.9,4.7,5.6,6.8,8.2];
+function snap(x){const d=Math.pow(10,Math.floor(Math.log10(x)+1e-9));const m=x/d;const e=E12.concat([10]).reduce((a,b)=>Math.abs(b-m)<Math.abs(a-m)?b:a);return e*d;}
+function inv(f,target,lo=0,hi=100){let best=lo,bd=1e99;for(let v=lo;v<=hi;v++){const d=Math.abs(Math.log(f(v))-Math.log(target));if(d<bd){bd=d;best=v;}}return best;}
+function sub(s){return s.replace(/_([A-Za-zΑ-Ωα-ω0-9]+)/g,'<tspan font-size="12" dy="5">$1</tspan><tspan dy="-5">')+'</tspan>'.repeat((s.match(/_/g)||[]).length);}
+// ---------- σύμβολα ----------
+function arrow(p,x1,y1,x2,y2,color){const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;const a=el('path',{d:`M${x1} ${y1} L${x2-ux*6} ${y2-uy*6}`,stroke:color||'var(--wire)','stroke-width':2.2,fill:'none'},p);
+ const h=el('path',{d:`M${x2} ${y2} L${x2-ux*10-uy*5} ${y2-uy*10+ux*5} L${x2-ux*10+uy*5} ${y2-uy*10-ux*5} Z`,fill:color||'var(--wire)'},p);return [a,h];}
+// δύο βέλη: out=true προς τα έξω (εκπομπή), αλλιώς προς τα μέσα (λήψη)
+function arrows(p,x,y,out,dx=1){const gg=el('g',{},p);for(const o of [0,16]){if(out)arrow(gg,x+dx*4,y+o,x+dx*26,y+o-22);else arrow(gg,x+dx*30,y+o-26,x+dx*6,y+o-4);}return gg;}
+function ledV(p,x,ya,yk,label){const d=diode(p,x,ya,x,yk);const c=(ya+yk)/2;d.ar=arrows(p,x+18,c-4,true);if(label)txt(p,x-24,c,label,17,'t','end');return d;}
+function photoDiode(p,x,ya,yk){const d=diode(p,x,ya,x,yk);const c=(ya+yk)/2;d.ar=arrows(p,x+16,c-6,false);return d;}
+function ldr(p,x,y1,y2){const gg=el('g',{},p);resistor(gg,x,y1,x,y2,'',0,0);const c=(y1+y2)/2;el('circle',{cx:x,cy:c,r:34,class:'comp','stroke-width':2},gg);gg.ar=arrows(gg,x+26,c-24,false);return gg;}
+function photoTr(p,cx,yc,yC,yE){const gg=el('g',{},p);const x=cx-30;el('circle',{cx:x+12,cy:yc,r:38,class:'compf'},gg);el('path',{d:`M${x} ${yc-24} L${x} ${yc+24}`,class:'comp','stroke-width':4},gg);
+ el('path',{d:`M${x} ${yc-10} L${cx} ${yc-32} L${cx} ${yC} M${x} ${yc+10} L${cx} ${yc+32} L${cx} ${yE}`,class:'w'},gg);
+ el('path',{d:`M${cx} ${yc+32} L${cx-14} ${yc+29} L${cx-7} ${yc+20} Z`,class:'wf'},gg);gg.ar=arrows(gg,cx+16,yc-34,false);return gg;}
+function tlab(p,x,y,s,anchor='start'){return txt(p,x,y,s,14,'tl',anchor);}
+function pushSw(p,x1,x2,y,label){const gg=el('g',{},p);const a=x1+12,b=x2-12;
+ el('path',{d:`M${x1} ${y} L${a} ${y} M${b} ${y} L${x2} ${y}`,class:'w'},gg);el('circle',{cx:a,cy:y,r:4,class:'term'},gg);el('circle',{cx:b,cy:y,r:4,class:'term'},gg);
+ const bar=el('path',{class:'sw'},gg);const stem=el('path',{class:'sw'},gg);txt(gg,(a+b)/2,y-32,label,16,'t');
+ gg.set=closed=>{const yy=closed?y-5:y-16;bar.setAttribute('d',`M${a-3} ${yy} L${b+3} ${yy}`);stem.setAttribute('d',`M${(a+b)/2} ${yy} L${(a+b)/2} ${yy-11} M${(a+b)/2-7} ${yy-11} L${(a+b)/2+7} ${yy-11}`);};gg.set(false);return gg;}
+// ---------- δεδομένα ----------
+// χρώματα LED (πίνακας 6.1.2 και σχήμα 6.1.1 του βιβλίου, στρογγυλεμένες τιμές)
+const COLS=[{n:'Υπέρυθρο',lam:900,vf:1.5,c:'#7a2b2b',mat:'GaAs'},{n:'Κόκκινο',lam:650,vf:2.0,c:'#ff2a1a',mat:'GaAsP'},{n:'Πορτοκαλί',lam:610,vf:2.1,c:'#ff8c00',mat:'GaAsP'},
+ {n:'Κίτρινο',lam:590,vf:2.1,c:'#ffd500',mat:'GaP'},{n:'Πράσινο',lam:570,vf:2.2,c:'#2ee04b',mat:'GaP'},{n:'Μπλε',lam:480,vf:3.7,c:'#2f6bff',mat:'SiC'}];
+const IFMAX=0.05,IFMIN=0.005;
+function vled(I,vf){return vf+0.06*Math.log(Math.max(I,1e-12)/0.01)+5*(I-0.01);}
+function solveLed(Vi,R,vf){if(Vi<=0)return 0;let lo=0,hi=Vi/R;for(let k=0;k<60;k++){const m=(lo+hi)/2;if(Vi-m*R-vled(m,vf)>0)lo=m;else hi=m;}return lo;}
+const rLed=v=>snap(logMap(v,100,4700));
+// φωτοφωρατές
+const VCC1=10;
+const luxOf=v=>Math.pow(10,-1+v*5/100); // 0,1 … 10000 lux
+function luxName(E){return E<1?'σχεδόν σκοτάδι':E<20?'αμυδρό φως':E<150?'διάδρομος':E<700?'φωτισμένη αίθουσα':E<3000?'κοντά σε παράθυρο':'συννεφιά έξω';}
+function rLDR(E){return Math.min(1e6,500e3*Math.pow(Math.max(E,1e-3),-0.7));}
+function detI(dev,E,R){if(dev===0)return VCC1/(R+rLDR(E));
+ if(dev===1)return Math.min(2e-9+0.07e-6*E,VCC1*0.98/R);
+ return Math.min(501*(10e-12+0.022e-6*E),(VCC1-0.2)/R);}
+const rDet=v=>snap(logMap(v,1e3,1e6));
+// οπτικός συζεύκτης
+const V1=5,V2=12,VFIR=1.5;
+const rL=v=>snap(logMap(v,220,10e3));
+// ---------- κατάσταση ----------
+let S={},hist=[],tt=0,burnt=false;
+function clearCtl(){$('ctl').innerHTML='';$('btns').innerHTML='';}
+function btn(t,w,f,cls){const b=document.createElement('button');b.innerHTML=t;if(w)b.style.minWidth=w+'px';if(cls)b.className=cls;$('btns').appendChild(b);if(f)b.onclick=f;return b;}
+function build(){g.innerHTML='';flows.length=0;sliders.length=0;clearCtl();S={};hist=[];
+ if(tab===0){$('ptitle').textContent='Χαρακτηριστική I–V του LED και ευθεία φόρτου';S.col=1;
+  S.cb=COLS.map((c,k)=>{const b=btn(`<i style="background:${c.c}"></i>${c.n}`,0,()=>{S.col=k;S.cb.forEach((x,j)=>x.classList.toggle('on',j===k));update();},'colbtn'+(k===1?' on':''));return b;});
+  btn('↺ Νέο LED',0,()=>{burnt=false;update();});
+  S.sV=slider($('ctl'),'vi','Τάση πηγής V<sub>i</sub>',0,15,0.1,5,v=>fmt(v,1)+' V');
+  S.sR=slider($('ctl'),'r','Αντίσταση R',0,100,1,inv(rLed,220),v=>fmtU(rLed(v),'Ω',rLed(v)<1000?0:1));
+  battery(g,120,120,250,'');S.lV=txt(g,92,185,'',19,'t','end');wire(g,[[120,120],[120,60],[230,60]]);resistor(g,230,60,370,60,'',0,0);S.lR=txt(g,300,26,'',18);
+  wire(g,[[370,60],[470,60],[470,120]]);S.glow=el('circle',{cx:470,cy:170,r:46,opacity:0},g);S.d=ledV(g,470,120,220,'');tlab(g,452,112,'A','end');tlab(g,452,232,'K','end');
+  wire(g,[[470,220],[470,300],[120,300],[120,250]]);ground(g,300,300);
+  S.lI=txt(g,300,100,'',18,'ta');S.lVF=txt(g,540,215,'',17,'ta','start');S.lVR=txt(g,300,140,'',16,'tm');S.lName=txt(g,540,130,'',17,'t','start');
+  S.f=flowPath(g,[[120,110],[120,60],[470,60],[470,300],[120,300],[120,252]]);}
+ if(tab===1){$('ptitle').textContent='Τάση εξόδου V_out συναρτήσει του φωτισμού';S.dev=1;
+  S.db=['Φωτοαντίσταση (LDR)','Φωτοδίοδος','Φωτοτρανζίστορ'].map((n,k)=>btn(n,0,()=>{S.dev=k;S.db.forEach((x,j)=>x.classList.toggle('on',j===k));drawDet();update();},k===1?'on':''));
+  S.sE=slider($('ctl'),'e','Φωτισμός E',0,100,1,70,v=>{const E=luxOf(v);return (E<10?fmt(E,1):fmt(E,0))+' lux';});
+  S.sR=slider($('ctl'),'r','Αντίσταση R',0,100,1,inv(rDet,47e3),v=>fmtU(rDet(v),'Ω',rDet(v)<1000?0:1));
+  drawDet();}
+ if(tab===2){$('ptitle').textContent='Είσοδος (ρεύμα LED) και έξοδος (τάση V_out) στον χρόνο';
+  S.sRL=slider($('ctl'),'rl','Αντίσταση φόρτου R<sub>L</sub>',0,100,1,inv(rL,1000),v=>fmtU(rL(v),'Ω',rL(v)<1000?0:1));
+  S.sCTR=slider($('ctl'),'ctr','Λόγος μεταφοράς ρεύματος CTR',20,200,5,100,v=>fmt(v,0)+' %');
+  S.press=false;S.auto=false;
+  const pb=btn('👆 Κράτα πατημένο το S',190);pb.addEventListener('pointerdown',e=>{e.preventDefault();S.press=true;});['pointerup','pointerleave','pointercancel'].forEach(ev=>pb.addEventListener(ev,()=>{S.press=false;}));
+  S.ab=btn('▶ Αυτόματοι παλμοί 1 Hz',200,()=>{S.auto=!S.auto;S.ab.classList.toggle('on',S.auto);});
+  // είσοδος
+  battery(g,50,120,240,'');txt(g,40,150,'5 V',16,'t','end');wire(g,[[50,120],[50,60],[70,60]]);S.sw=pushSw(g,70,130,60,'S');wire(g,[[130,60],[140,60]]);resistor(g,140,60,240,60,'R = 220 Ω',190,28,15);
+  wire(g,[[240,60],[262,60],[262,130]]);
+  // ολοκληρωμένο
+  el('rect',{x:262,y:90,width:176,height:180,rx:6,fill:'none',stroke:'var(--muted)','stroke-width':1.6,'stroke-dasharray':'6 4'},g);txt(g,350,286,'4N25',15,'tl');
+  S.d=diode(g,262,130,262,230);S.ir=[];for(const o of [-22,0,22]){S.ir.push(arrow(g,282,180+o,330,180+o,'var(--muted)'));}
+  tlab(g,250,104,'1','end');tlab(g,250,262,'2','end');
+  wire(g,[[262,230],[262,300],[50,300],[50,240]]);ground(g,150,300);txt(g,150,334,'γείωση εισόδου',13,'tm');
+  // έξοδος
+  S.q=photoTr(g,410,180,130,230);S.q.ar.style.display='none';wire(g,[[410,130],[410,110],[560,110]]);
+  tlab(g,420,124,'5 (C)');tlab(g,420,262,'4 (E)');
+  resistor(g,560,40,560,110,'',0,0);txt(g,578,66,'R',17,'t','start');S.lRL=txt(g,578,88,'',14,'tm','start');
+  wire(g,[[410,230],[410,300],[660,300],[660,240]]);battery(g,660,120,240,'');txt(g,640,205,'12 V',16,'t','end');wire(g,[[660,120],[660,40],[560,40]]);
+  dot(g,560,110);
+  wire(g,[[560,110],[610,110]]);el('circle',{cx:614,cy:110,r:4,class:'term'},g);S.lO=txt(g,570,140,'',16,'ta','start');
+  ground(g,540,300);txt(g,540,334,'γείωση εξόδου',13,'tm');
+  S.fi=flowPath(g,[[50,110],[50,60],[262,60],[262,300],[50,300],[50,242]]);S.fo=flowPath(g,[[660,110],[660,40],[560,40],[560,110],[410,110],[410,300],[660,300],[660,242]]);}
+ update();}
+function drawDet(){g.innerHTML='';flows.length=0;
+ battery(g,110,110,250,'');txt(g,82,180,'+10 V',18,'t','end');wire(g,[[110,110],[110,40],[330,40],[330,70]]);
+ const dev=S.dev;
+ if(dev===0){S.dg=ldr(g,330,70,170);}
+ if(dev===1){S.dg=photoDiode(g,330,170,70);tlab(g,312,76,'K','end');tlab(g,312,168,'A','end');}
+ if(dev===2){wire(g,[[330,70],[330,80]]);S.dg=photoTr(g,330,125,80,170);tlab(g,318,76,'C','end');tlab(g,342,168,'E');}
+ wire(g,[[330,170],[330,190]]);resistor(g,330,190,330,280,'',0,0);txt(g,312,235,'R',18,'t','end');
+ wire(g,[[330,280],[330,300],[110,300],[110,250]]);ground(g,220,300);
+ wire(g,[[330,190],[440,190]]);dot(g,330,190);el('circle',{cx:444,cy:190,r:4,class:'term'},g);wire(g,[[330,300],[440,300]]);el('circle',{cx:444,cy:300,r:4,class:'term'},g);dot(g,330,300);
+ // βολτόμετρο εξόδου
+ el('rect',{x:470,y:212,width:120,height:64,rx:8,class:'compf'},g);S.lO=txt(g,530,244,'',19,'ta');txt(g,530,200,'V<tspan font-size="12" dy="5">out</tspan>',16,'t');
+ wire(g,[[448,190],[530,190],[530,212]]);wire(g,[[448,300],[530,300],[530,276]]);
+ // πηγή φωτός
+ S.sun=el('g',{},g);const sx=560,sy=95;S.sunC=el('circle',{cx:sx,cy:sy,r:22,fill:'#ffd54a',stroke:'#c79a00','stroke-width':2},S.sun);
+ S.rays=[];for(let k=0;k<8;k++){const a=k*Math.PI/4;S.rays.push(el('path',{d:`M${sx+30*Math.cos(a)} ${sy+30*Math.sin(a)} L${sx+42*Math.cos(a)} ${sy+42*Math.sin(a)}`,stroke:'#e0a800','stroke-width':3,'stroke-linecap':'round'},S.sun));}
+ S.beam=el('path',{d:`M${sx-30} ${sy+4} L380 ${dev===2?125:120}`,stroke:'#ffc400','stroke-width':6,'stroke-dasharray':'2 10','stroke-linecap':'round',fill:'none'},g);
+ S.lE=txt(g,560,150,'',14,'tm');S.lI=txt(g,190,215,'',17,'ta');S.lRd=txt(g,390,120,'',14,'tm','start');
+ S.f=flowPath(g,[[110,100],[110,40],[330,40],[330,300],[110,300],[110,252]]);}
+function update(){
+ if(tab===0){const c=COLS[S.col],Vi=+S.sV.value,R=rLed(+S.sR.value);let I=solveLed(Vi,R,c.vf);if(I>IFMAX*1.02)burnt=true;if(burnt)I=0;const VF=burnt?Vi:vled(I,c.vf);const b=I<1e-4?0:Math.min(1,I/0.03);
+  Object.assign(S,{I,R,Vi,c});
+  S.d.tri.style.fill=burnt?'#555':(b>0?c.c:'');S.d.tri.style.fillOpacity=burnt?1:(b>0?0.35+0.65*b:1);S.glow.setAttribute('fill',c.lam>800?'#ff3b3b':c.c);S.glow.setAttribute('opacity',c.lam>800?0:(0.55*b).toFixed(2));
+  S.d.ar.style.opacity=b>0&&!burnt?1:0.25;
+  S.lV.innerHTML='V<tspan font-size="12" dy="5">i</tspan><tspan dy="-5"> = '+fmt(Vi,1)+' V</tspan>';S.lR.innerHTML='R = '+fmtU(R,'Ω',R<1000?0:1);
+  S.lI.innerHTML='I<tspan font-size="12" dy="5">F</tspan><tspan dy="-5"> = '+fmt(I*1000,1)+' mA</tspan>';S.lVR.innerHTML='V<tspan font-size="11" dy="4">R</tspan><tspan dy="-4"> = I</tspan><tspan font-size="11" dy="4">F</tspan><tspan dy="-4">·R = '+fmt(I*R,2)+' V</tspan>';
+  S.lVF.innerHTML='V<tspan font-size="12" dy="5">F</tspan><tspan dy="-5"> ≈ '+fmt(Math.max(0,VF),2)+' V</tspan>';S.lName.innerHTML=burnt?'💥 καμένο LED':'LED '+c.n.toLowerCase();
+  setFlow(S.f,I);
+  const f=3e8/(c.lam*1e-9),E=6.62e-34*f/1.6e-19,dv=Vi-c.vf;
+  $('ro').innerHTML=[['Χρώμα / υλικό',c.n+' / '+c.mat],['Μήκος κύματος λ, συχνότητα f = c/λ',c.lam+' nm, '+fmt(f/1e12,0)+' THz'],['Ενέργεια φωτονίου E<sub>φ</sub> = h·f',fmt(E,2)+' eV'],
+   ['Ρεύμα I<sub>F</sub> = (V<sub>i</sub> − V<sub>F</sub>) / R',fmt(I*1000,1)+' mA'],['Ισχύς LED P = V<sub>F</sub>·I<sub>F</sub>',fmt(VF*I*1000,1)+' mW'],
+   ['Ασφαλή όρια R (5–50 mA)',dv>0?fmt(dv/IFMAX,0)+' Ω … '+fmt(dv/IFMIN,0)+' Ω':'—']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+  const s=$('st');let m,ok=true;
+  if(burnt){m='💥 Το ρεύμα ξεπέρασε το I<sub>Fmax</sub> = 50 mA και το LED <b>κάηκε</b>. Μεγάλωσε την R ή μίκρυνε την V<sub>i</sub> και πάτησε «↺ Νέο LED».';ok=false;}
+  else if(I<1e-4){m='Το LED <b>δεν ανάβει</b>: η τάση V<sub>i</sub> δεν φτάνει την τάση ορθής πόλωσης V<sub>F</sub> ≈ '+fmt(c.vf,1)+' V.';ok=false;}
+  else if(I<IFMIN){m='Το LED ανάβει <b>αμυδρά</b> (I<sub>F</sub> < 5 mA). Για καλή φωτεινότητα χρειάζονται 10–20 mA.';ok=false;}
+  else if(I>0.03){m='Προσοχή: το ρεύμα πλησιάζει το μέγιστο I<sub>Fmax</sub> = 50 mA. Το LED θερμαίνεται πολύ.';ok=false;}
+  else m='Κανονική λειτουργία: I<sub>F</sub> = '+fmt(I*1000,1)+' mA.'+(c.lam>800?' Το υπέρυθρο φως <b>δεν το βλέπει</b> το μάτι (τηλεχειριστήρια). Δοκίμασε την κάμερα του κινητού!':'');
+  s.className='status '+(ok?'good':'warn');s.innerHTML=m;}
+ if(tab===1){const E=luxOf(+S.sE.value),R=rDet(+S.sR.value),dev=S.dev;const I=detI(dev,E,R),Vo=I*R;Object.assign(S,{E,R,I,Vo});
+  const lv=(+S.sE.value)/100;S.sunC.setAttribute('opacity',(0.25+0.75*lv).toFixed(2));S.rays.forEach(r=>r.setAttribute('opacity',lv.toFixed(2)));S.beam.setAttribute('opacity',(lv*0.9).toFixed(2));
+  S.lE.innerHTML=(E<10?fmt(E,1):fmt(E,0))+' lux · '+luxName(E);S.lO.innerHTML=fmt(Vo,2)+' V';S.lI.innerHTML='I = '+(I<1e-3?fmt(I*1e6,I<1e-6?3:1)+' μA':fmt(I*1000,2)+' mA');
+  S.lRd.innerHTML=dev===0?'R<tspan font-size="10" dy="4">LDR</tspan><tspan dy="-4"> = '+fmtU(rLDR(E),'Ω',1)+'</tspan>':'';setFlow(S.f,I*(dev===1?50:1));
+  const sat=(dev===2&&I>=(VCC1-0.2)/R*0.999)||(dev===1&&I>=VCC1*0.98/R*0.999);
+  const rows=[['Φωτισμός E',(E<10?fmt(E,1):fmt(E,0))+' lux']];
+  if(dev===0)rows.push(['Αντίσταση φωτοαντίστασης R<sub>LDR</sub>',fmtU(rLDR(E),'Ω',1)],['V<sub>out</sub> = V<sub>CC</sub>·R / (R + R<sub>LDR</sub>)',fmt(Vo,2)+' V']);
+  if(dev===1)rows.push(['Ρεύμα σκότους I<sub>D</sub>','2 nA'],['Φωτόρευμα I<sub>P</sub> (0,07 μA/lux)',fmt(0.07*E,2)+' μA'],['V<sub>out</sub> = I·R',fmt(Vo,2)+' V']);
+  if(dev===2)rows.push(['Κέρδος ρεύματος β','500'],['I<sub>C</sub> = (β + 1)(I<sub>CBO</sub> + I<sub>P</sub>)',I<1e-3?fmt(I*1e6,1)+' μA':fmt(I*1000,2)+' mA'],['V<sub>out</sub> = I<sub>C</sub>·R',fmt(Vo,2)+' V']);
+  $('ro').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+  const s=$('st');s.className='status '+(sat?'warn':'good');
+  s.innerHTML=sat?'<b>Κορεσμός:</b> το ρεύμα δεν μπορεί να ξεπεράσει το V<sub>CC</sub>/R. Η έξοδος έφτασε σχεδόν τα 10 V και δεν αλλάζει άλλο με περισσότερο φως (λειτουργία διακόπτη).':
+   dev===0?'Περισσότερο φως → <b>μικρότερη</b> R<sub>LDR</sub> → περισσότερο ρεύμα → μεγαλύτερη V<sub>out</sub>.':dev===1?'Η φωτοδίοδος είναι <b>ανάστροφα</b> πολωμένη (κάθοδος στο +). Το ρεύμα είναι ανάλογο του φωτισμού, αλλά πολύ μικρό (μA).':'Το φωτοτρανζίστορ δίνει περίπου (β + 1) = 501 φορές περισσότερο ρεύμα από τη φωτοδίοδο για τον ίδιο φωτισμό.';}
+ if(tab===2){S.RL=rL(+S.sRL.value);S.CTR=+S.sCTR.value/100;S.lRL.innerHTML=fmtU(S.RL,'Ω',S.RL<1000?0:1);step(0);}
+ redraw();}
+// οπτικός συζεύκτης: υπολογισμός για τη στιγμή t
+function step(dt){if(tab!==2)return;tt+=dt;const on=S.press||(S.auto&&(tt%1)<0.5);const IF=on?(V1-VFIR)/220:0;const ICmax=(V2-0.2)/S.RL;const IC=Math.min(S.CTR*IF,ICmax);const Vo=V2-IC*S.RL;
+ S.IF=IF;S.IC=IC;S.Vo=Vo;S.sw.set(on);S.d.tri.classList.toggle('onf',on);S.ir.forEach(a=>a.forEach(e=>{e.style.stroke=on?'#e8411f':'var(--muted)';e.style.fill=e.tagName==='path'&&e.getAttribute('fill')?(on?'#e8411f':'var(--muted)'):e.style.fill;e.style.opacity=on?1:0.35;}));
+ setFlow(S.fi,IF);setFlow(S.fo,IC);S.lO.innerHTML='V<tspan font-size="12" dy="5">out</tspan><tspan dy="-5"> = '+fmt(Vo,1)+' V</tspan>';
+ hist.push([tt,IF*1000,Vo]);while(hist.length&&hist[0][0]<tt-4)hist.shift();
+ const sat=S.CTR*IF>ICmax;
+ $('ro').innerHTML=[['Ρεύμα LED εισόδου I<sub>F</sub> = (5 − 1,5) V / 220 Ω',fmt(IF*1000,1)+' mA'],['Ρεύμα συλλέκτη I<sub>C</sub> = CTR·I<sub>F</sub>',fmt(IC*1000,1)+' mA'+(sat?' (κορεσμός)':'')],['Τάση εξόδου V<sub>out</sub> = 12 V − I<sub>C</sub>·R<sub>L</sub>',fmt(Vo,1)+' V'],['Ηλεκτρική σύνδεση εισόδου–εξόδου','καμία (μόνο φως)']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+ const s=$('st');s.className='status '+(on?(sat?'good':'warn'):'good');
+ s.innerHTML=!on?'S ανοικτό: το LED είναι σβηστό, το φωτοτρανζίστορ δεν άγει και V<sub>out</sub> = 12 V (λογικό «1»).':sat?'S κλειστό: το υπέρυθρο φως κάνει το φωτοτρανζίστορ να άγει σε κορεσμό και V<sub>out</sub> ≈ 0,2 V (λογικό «0»). Η έξοδος είναι <b>αντεστραμμένη</b>.':'Το φωτοτρανζίστορ άγει αλλά <b>δεν</b> φτάνει στον κορεσμό: η V<sub>out</sub> δεν πέφτει κοντά στο 0. Μεγάλωσε το CTR ή την R<sub>L</sub>.';}
+function redraw(){
+ if(tab===0&&S.c){const vf=S.c.vf,vmax=Math.max(4.5,S.Vi+0.3);const pts=[];for(let i=1;i<=200;i++){const I=0.06*i/200;pts.push([vled(I,vf),I*1000]);}pts.unshift([0,0],[vled(1e-5,vf),0.01]);
+  const Q=burnt?[]:[{x:vled(Math.max(S.I,1e-6),vf),y:S.I*1000,label:'Q'}];
+  plot($('cv'),{xmin:0,xmax:vmax,ymin:0,ymax:60,xlabel:'V_F (V)',ylabel:'I_F (mA)',series:[{pts,color:S.c.lam>800?C.mut():S.c.c,w:3},{pts:[[S.Vi,0],[0,S.Vi/S.R*1000]],color:C.acc(),dash:[6,5],w:1.8}],
+   points:Q,hlines:[{y:50,label:'μέγιστο ρεύμα 50 mA',color:C.warn()},{y:5,label:'ελάχιστο για ένδειξη 5 mA'}],legend:[{t:'LED '+S.c.n.toLowerCase(),color:S.c.lam>800?C.mut():S.c.c},{t:'ευθεία φόρτου',color:C.acc(),dash:[6,5]}]});}
+ if(tab===1&&S.E){const R=S.R;const ser=[];const cols=[C.good(),C.acc(),C.warn()],nm=['LDR','φωτοδίοδος','φωτοτρανζίστορ'];
+  for(let d=0;d<3;d++){const pts=[];for(let k=0;k<=100;k++){const x=-1+5*k/100;pts.push([x,detI(d,Math.pow(10,x),R)*R]);}ser.push({pts,color:cols[d],w:d===S.dev?3.2:1.4,dash:d===S.dev?[]:[5,4]});}
+  plot($('cv'),{xmin:-1,xmax:4,ymin:0,ymax:10.5,xlabel:'φωτισμός E (lux, λογαριθμική κλίμακα)',ylabel:'V_out (V)',xticks:[{v:-1,l:'0,1'},{v:0,l:'1'},{v:1,l:'10'},{v:2,l:'100'},{v:3,l:'1000'},{v:4,l:'10000'}],yticks:[0,2,4,6,8,10],
+   series:ser,points:[{x:Math.log10(S.E),y:S.Vo,color:cols[S.dev]}],legend:nm.map((t,d)=>({t,color:cols[d],dash:d===S.dev?[]:[5,4]}))});}
+ if(tab===2&&S.RL){const t0=tt-4;plot($('cv'),{subs:[{xmin:t0,xmax:tt,ymin:0,ymax:20,xlabel:'',ylabel:'I_F (mA)',title:'Είσοδος: ρεύμα LED',xticks:[],yticks:[0,5,10,15,20],series:[{pts:hist.map(q=>[q[0],q[1]]),color:C.warn(),w:2.4}]},
+  {xmin:t0,xmax:tt,ymin:0,ymax:13,xlabel:'χρόνος (τελευταία 4 s)',ylabel:'V_out (V)',title:'Έξοδος: τάση συλλέκτη',xticks:[],yticks:[0,4,8,12],series:[{pts:hist.map(q=>[q[0],q[2]]),color:C.acc(),w:2.4}]}]});}}
+new ResizeObserver(redraw).observe($('cv'));
+let lt=performance.now();function loop(t){const dt=Math.min(0.05,(t-lt)/1000);lt=t;if(tab===2&&S.RL){step(dt);redraw();}requestAnimationFrame(loop);}requestAnimationFrame(loop);
+tabs(Math.min(2,Math.max(0,+(qs.get('t')||0))));
+</script>
+</body>
+</html>
