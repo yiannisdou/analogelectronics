@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Προσομοιώσεις αναλογικών κυκλωμάτων</title>
+<title>Αναλογικά Ηλεκτρονικά – Προσομοιώσεις</title>
 <style>
 :root{--bg:#f4f6fa;--panel:#fff;--text:#1d2433;--muted:#5b6475;--line:#d5dbe5;--hov:#1e8e7e;--hov-soft:#f0f8f6}
 body.dark{--bg:#121721;--panel:#1b2230;--text:#e6eaf2;--muted:#9aa4b6;--line:#2e3746;--hov:#4fd1bc;--hov-soft:#1a2c2c}
@@ -25,17 +25,21 @@ button:hover{border-color:var(--hov)}
 .card .small{font-size:17px;color:var(--muted);line-height:1.4}
 h2.sec{font-size:26px;margin:38px 0 6px}
 .secsub{color:var(--muted);font-size:18px;line-height:1.5;margin-bottom:18px}
+.ch{font-size:15px;color:var(--muted);font-weight:normal;margin-right:6px}
+footer{margin-top:40px;color:var(--muted);font-size:15px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="titles">
-      <h1>Προσομοιώσεις αναλογικών κυκλωμάτων</h1>
-      <div class="subtitle">Διαδραστικές προσομοιώσεις με πηγή τάσης, αντιστάσεις και LED, ροή ρεύματος και μετρήσεις με βολτόμετρο και αμπερόμετρο.</div>
+      <h1>Αναλογικά Ηλεκτρονικά – Προσομοιώσεις</h1>
+      <div class="subtitle">Διαδραστικές προσομοιώσεις για τη θεωρία του μαθήματος «Αναλογικά και Ψηφιακά Ηλεκτρονικά» της Β΄ ΕΠΑΛ, οργανωμένες ανά κεφάλαιο.</div>
     </div>
     <button id="themeBtn"></button>
   </header>
+  <h2 class="sec" style="margin-top:0">Εικονικό εργαστήριο</h2>
+  <div class="secsub">Σχεδίασε μόνος σου κυκλώματα και μέτρησε με βολτόμετρο και αμπερόμετρο.</div>
   <div class="grid">
     <a class="card" data-sim href="idou-circuits-analog.html">
       <h2>🛠 idou circuits <span style="font-size:.68em;font-weight:normal;white-space:nowrap">(analog)</span></h2>
@@ -44,110 +48,122 @@ h2.sec{font-size:26px;margin:38px 0 6px}
     </a>
   </div>
 
-  <h2 class="sec">Ηλεκτροτεχνία</h2>
-  <div class="secsub">Προσομοιώσεις για τους βασικούς νόμους των ηλεκτρικών κυκλωμάτων, με όργανα μέτρησης, ροή ρεύματος, πίνακα υπολογισμών και γραφήματα.</div>
+  <h2 class="sec"><span class="ch">Κεφ. 1</span>Εισαγωγή στην Ηλεκτρονική</h2>
+  <div class="secsub">Αναλογικά και ψηφιακά σήματα και μεγέθη.</div>
   <div class="grid">
-    <a class="card" data-sim href="ohm_law.html">
-      <h2>Νόμος του Ohm</h2>
-      <div class="main">I = U / R</div>
-      <div class="small">Αμπερόμετρο · βολτόμετρο · χαρακτηριστική</div>
-    </a>
-    <a class="card" data-sim href="resistors_series.html">
-      <h2>Αντιστάσεις σε σειρά</h2>
-      <div class="main">R<sub>ολ</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub></div>
-      <div class="small">Ίδιο ρεύμα · μοίρασμα της τάσης</div>
-    </a>
-    <a class="card" data-sim href="resistors_parallel.html">
-      <h2>Αντιστάσεις παράλληλα</h2>
-      <div class="main">1/R<sub>ολ</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub> + 1/R<sub>3</sub></div>
-      <div class="small">Ίδια τάση · μοίρασμα του ρεύματος</div>
-    </a>
-    <a class="card" data-sim href="resistors_mixed.html">
-      <h2>Μεικτή συνδεσμολογία</h2>
-      <div class="main">R<sub>ολ</sub> = R<sub>1</sub> + R<sub>2</sub> ∥ R<sub>3</sub></div>
-      <div class="small">Επίλυση βήμα βήμα</div>
-    </a>
-    <a class="card" data-sim href="kirchhoff_1.html">
-      <h2>1ος κανόνας Kirchhoff</h2>
-      <div class="main">Σ I<sub>εισ</sub> = Σ I<sub>εξ</sub></div>
-      <div class="small">Κανόνας των κόμβων</div>
-    </a>
-    <a class="card" data-sim href="kirchhoff_2.html">
-      <h2>2ος κανόνας Kirchhoff</h2>
-      <div class="main">Σ E = Σ I·R</div>
-      <div class="small">Κανόνας των βρόχων</div>
-    </a>
-    <a class="card" data-sim href="sources_series.html">
-      <h2>Πηγές σε σειρά</h2>
-      <div class="main">E<sub>ολ</sub> = n·E, r<sub>ολ</sub> = n·r</div>
-      <div class="small">Μεγαλύτερη τάση · ανάποδη σύνδεση</div>
-    </a>
-    <a class="card" data-sim href="sources_parallel.html">
-      <h2>Πηγές παράλληλα</h2>
-      <div class="main">E<sub>ολ</sub> = E, r<sub>ολ</sub> = r / m</div>
-      <div class="small">Μεγαλύτερο ρεύμα · μικρότερη r</div>
-    </a>
-    <a class="card" data-sim href="sources_mixed.html">
-      <h2>Μεικτή σύνδεση πηγών</h2>
-      <div class="main">E<sub>ολ</sub> = n·E, r<sub>ολ</sub> = n·r / m</div>
-      <div class="small">Κλάδοι σε σειρά, συνδεδεμένοι παράλληλα</div>
-    </a>
-    <a class="card" data-sim href="rheostat.html">
-      <h2>Ροοστάτης</h2>
-      <div class="main">I = U / (R<sub>Λ</sub> + R<sub>ρ</sub>)</div>
-      <div class="small">Ρύθμιση ρεύματος · λαμπτήρας</div>
-    </a>
-    <a class="card" data-sim href="potentiometer.html">
-      <h2>Ποτενσιόμετρο</h2>
-      <div class="main">U<sub>εξ</sub> = U · R<sub>κάτω</sub> / P</div>
-      <div class="small">Διαιρέτης τάσης · επίδραση φορτίου</div>
-    </a>
-    <a class="card" data-sim href="electric_power.html">
-      <h2>Ηλεκτρική ισχύς</h2>
-      <div class="main">P = U·I = I<sup>2</sup>·R = U<sup>2</sup>/R</div>
-      <div class="small">Ενέργεια W = P·t</div>
-    </a>
-    <a class="card" data-sim href="efficiency.html">
-      <h2>Βαθμός απόδοσης</h2>
-      <div class="main">η = P<sub>ωφ</sub> / P<sub>ολ</sub></div>
-      <div class="small">Πραγματική πηγή · μέγιστη ισχύς για R = r</div>
-    </a>
-    <a class="card" data-sim href="lr_transient.html">
-      <h2>Μεταβατικά φαινόμενα LR</h2>
-      <div class="main">τ = L / R, i = I·(1 − e<sup>−t/τ</sup>)</div>
-      <div class="small">Σύνδεση και αποσύνδεση πηνίου · διαγράμματα i(t), u<sub>L</sub>(t)</div>
-    </a>
-    <a class="card" data-sim href="rc_charge.html">
-      <h2>Φόρτιση και εκφόρτιση πυκνωτή</h2>
-      <div class="main">τ = R·C, u<sub>C</sub> = U·(1 − e<sup>−t/τ</sup>)</div>
-      <div class="small">Κύκλωμα RC · διαγράμματα u<sub>C</sub>(t), i(t)</div>
-    </a>
-    <a class="card" data-sim href="capacitors_series.html">
-      <h2>Πυκνωτές σε σειρά</h2>
-      <div class="main">1/C<sub>ολ</sub> = 1/C<sub>1</sub> + 1/C<sub>2</sub> + 1/C<sub>3</sub></div>
-      <div class="small">Ίδιο φορτίο Q · μοίρασμα της τάσης</div>
-    </a>
-    <a class="card" data-sim href="capacitors_parallel.html">
-      <h2>Πυκνωτές παράλληλα</h2>
-      <div class="main">C<sub>ολ</sub> = C<sub>1</sub> + C<sub>2</sub> + C<sub>3</sub></div>
-      <div class="small">Ίδια τάση · τα φορτία προστίθενται</div>
-    </a>
-    <a class="card" data-sim href="field_lines.html">
-      <h2>Δυναμικές γραμμές πεδίου</h2>
-      <div class="main">F = k·|Q<sub>1</sub>·Q<sub>2</sub>| / r<sup>2</sup></div>
-      <div class="small">Ομώνυμα και ετερώνυμα φορτία · ένταση E · νόμος του Coulomb</div>
-    </a>
-    <a class="card" data-sim href="ac_generator.html">
-      <h2>Παραγωγή εναλλασσόμενης τάσης</h2>
-      <div class="main">e = E<sub>0</sub>·ημωt, E<sub>0</sub> = N·B·A·ω</div>
-      <div class="small">Γεννήτρια AC · στάτης, δρομέας, δακτύλιοι · ροή Φ και ΗΕΔ</div>
-    </a>
-    <a class="card" data-sim href="ac_rms.html">
-      <h2>AC και ενεργός τιμή</h2>
-      <div class="main">U<sub>εν</sub> = U<sub>m</sub> / √2, I<sub>εν</sub> = I<sub>m</sub> / √2</div>
-      <div class="small">Στρεφόμενο διάνυσμα · πλάτος, περίοδος · ισχύς p(t)</div>
+    <a class="card" data-sim href="analog_digital.html">
+      <h2>Αναλογικό και ψηφιακό σήμα</h2>
+      <div class="main">Συνεχείς και διακριτές τιμές</div>
+      <div class="small">Ποτενσιόμετρο · δειγματοληψία</div>
     </a>
   </div>
+
+  <h2 class="sec"><span class="ch">Κεφ. 2</span>Ημιαγωγοί</h2>
+  <div class="secsub">Δομή των ημιαγωγών, ηλεκτρόνια, οπές και προσμίξεις.</div>
+  <div class="grid">
+    <a class="card" data-sim href="semiconductors.html">
+      <h2>Ημιαγωγοί</h2>
+      <div class="main">Ηλεκτρόνια και οπές</div>
+      <div class="small">Ενδογενής · τύπου N · τύπου P</div>
+    </a>
+  </div>
+
+  <h2 class="sec"><span class="ch">Κεφ. 3</span>Κρυσταλλοδίοδοι</h2>
+  <div class="secsub">Η δίοδος PN, η δίοδος Zener και τα κυκλώματα ανόρθωσης και ψαλιδισμού.</div>
+  <div class="grid">
+    <a class="card" data-sim href="diode_loadline.html">
+      <h2>Δίοδος PN</h2>
+      <div class="main">Χαρακτηριστική I – V</div>
+      <div class="small">Ευθεία φόρτου · σημείο λειτουργίας Q</div>
+    </a>
+    <a class="card" data-sim href="zener_regulator.html">
+      <h2>Δίοδος Zener</h2>
+      <div class="main">Σταθεροποιητής τάσης</div>
+      <div class="small">V<sub>Z</sub> σταθερή · όρια R<sub>min</sub>, R<sub>max</sub></div>
+    </a>
+    <a class="card" data-sim href="rectifiers.html">
+      <h2>Ανορθωτές</h2>
+      <div class="main">Ημιανόρθωση · πλήρης ανόρθωση</div>
+      <div class="small">Γέφυρα · φίλτρο πυκνωτή</div>
+    </a>
+    <a class="card" data-sim href="clippers.html">
+      <h2>Ψαλιδιστές</h2>
+      <div class="main">Ψαλιδισμός σήματος</div>
+      <div class="small">Διπλασιαστής τάσης V<sub>C2</sub> = 2V<sub>m</sub></div>
+    </a>
+  </div>
+
+  <h2 class="sec"><span class="ch">Κεφ. 4</span>Τρανζίστορ</h2>
+  <div class="secsub">Το διπολικό τρανζίστορ, ο ενισχυτής κοινού εκπομπού και το JFET.</div>
+  <div class="grid">
+    <a class="card" data-sim href="bjt_ce.html">
+      <h2>Τρανζίστορ NPN</h2>
+      <div class="main">Κοινός εκπομπός</div>
+      <div class="small">I<sub>C</sub> = β · I<sub>B</sub> · κόρος, αποκοπή, ενεργός</div>
+    </a>
+    <a class="card" data-sim href="bjt_amplifier.html">
+      <h2>Ενισχυτής κοινού εκπομπού</h2>
+      <div class="main">Πόλωση με διαιρέτη τάσης</div>
+      <div class="small">Απολαβή τάσης A<sub>V</sub></div>
+    </a>
+    <a class="card" data-sim href="jfet.html">
+      <h2>JFET καναλιού N</h2>
+      <div class="main">Χαρακτηριστικές απαγωγού</div>
+      <div class="small">Διαγωγιμότητα · I<sub>DSS</sub>, V<sub>P</sub></div>
+    </a>
+  </div>
+
+  <h2 class="sec"><span class="ch">Κεφ. 5</span>Στοιχεία τεσσάρων στρώσεων</h2>
+  <div class="secsub">Δίοδος Shockley, SCR, DIAC και TRIAC.</div>
+  <div class="grid">
+    <a class="card" data-sim href="thyristors.html">
+      <h2>Θυρίστορ</h2>
+      <div class="main">Δίοδος Shockley · SCR · TRIAC</div>
+      <div class="small">Σκανδαλισμός · ρυθμιστής φωτισμού με DIAC</div>
+    </a>
+  </div>
+
+  <h2 class="sec"><span class="ch">Κεφ. 6</span>Οπτοηλεκτρονική</h2>
+  <div class="secsub">Φωτοπηγές, φωτοφωρατές και οπτικός συζεύκτης.</div>
+  <div class="grid">
+    <a class="card" data-sim href="optoelectronics.html">
+      <h2>Οπτοηλεκτρονική</h2>
+      <div class="main">R = (V<sub>i</sub> − V<sub>F</sub>) / I<sub>F</sub></div>
+      <div class="small">Δίοδος LED · φωτοφωρατές · οπτικός συζεύκτης</div>
+    </a>
+  </div>
+
+  <h2 class="sec"><span class="ch">Κεφ. 8</span>Τελεστικοί ενισχυτές</h2>
+  <div class="secsub">Τα βασικά κυκλώματα με τελεστικό ενισχυτή.</div>
+  <div class="grid">
+    <a class="card" data-sim href="opamp.html">
+      <h2>Τελεστικός ενισχυτής</h2>
+      <div class="main">A = 1 + R<sub>1</sub> / R<sub>2</sub>, A = −R<sub>1</sub> / R<sub>2</sub></div>
+      <div class="small">Μη αναστρέφων · ακόλουθος · αναστρέφων · αθροιστής · αφαιρέτης</div>
+    </a>
+  </div>
+
+  <h2 class="sec">Αισθητήρια</h2>
+  <div class="secsub">Αισθητήρια θερμοκρασίας, φωτός και στάθμης (Συλλογή, Μεταφορά και Έλεγχος Δεδομένων, κεφ. 2).</div>
+  <div class="grid">
+    <a class="card" data-sim href="sensors.html">
+      <h2>Αισθητήρια</h2>
+      <div class="main">y = S · x</div>
+      <div class="small">Θερμοκρασία (NTC) · φως · στάθμη με φλοτέρ</div>
+    </a>
+  </div>
+
+  <h2 class="sec">Ηλεκτροτεχνία</h2>
+  <div class="secsub">Προσομοιώσεις για το μάθημα της Ηλεκτροτεχνίας, σε ξεχωριστή σελίδα.</div>
+  <div class="grid">
+    <a class="card" data-sim href="electrotechnia/index.html">
+      <h2>⚡ Ηλεκτροτεχνία</h2>
+      <div class="main">20 προσομοιώσεις</div>
+      <div class="small">Συνεχές ρεύμα · πηγές · ισχύς · πεδίο και πυκνωτές · πηνία · εναλλασσόμενο</div>
+    </a>
+  </div>
+
+  <footer>Ιωάννης Δούφλιας · κώδικας MIT · περιεχόμενο CC BY-NC-SA 4.0</footer>
 </div>
 <script>
 const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
