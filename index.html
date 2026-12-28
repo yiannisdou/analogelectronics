@@ -10,23 +10,30 @@ body.dark{--bg:#121721;--panel:#1b2230;--text:#e6eaf2;--muted:#9aa4b6;--line:#2e
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--text);font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;min-height:100vh}
-.wrap{max-width:1200px;margin:0 auto;padding:22px 24px 30px}
-header{display:flex;align-items:flex-start;gap:20px;margin-bottom:26px}
+.wrap{max-width:1200px;margin:0 auto;padding:12px 16px 14px}
+header{display:flex;align-items:flex-start;gap:16px;margin-bottom:10px}
 header .titles{flex:1;min-width:0}
-h1{font-size:30px;margin:0 0 8px;line-height:1.15}
-.subtitle{color:var(--muted);font-size:18px;line-height:1.5}
-button{font-family:inherit;font-size:17px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:8px 18px;white-space:nowrap}
+h1{font-size:23px;margin:0 0 2px;line-height:1.15}
+.subtitle{color:var(--muted);font-size:15px;line-height:1.3}
+button{font-family:inherit;font-size:15px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:5px 12px;white-space:nowrap}
 button:hover{border-color:var(--hov)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px 22px;text-decoration:none;color:var(--text);display:block;transition:background .12s,border-color .12s}
+.secs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 12px;align-items:start}
+section{display:grid;grid-template-rows:auto auto;grid-template-rows:subgrid;grid-row:span 2;min-width:0;margin-bottom:14px}
+section{grid-column:span var(--k)}.k1{--k:1}.k2{--k:2}.k3{--k:3}.k4{--k:4}.k5{--k:5}
+.grid{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:10px 12px;grid-row:2}
+section>h2{grid-row:1;align-self:end}
+@media (max-width:999px){.secs{grid-template-columns:repeat(4,minmax(0,1fr))}.k5,.k6{--k:4}}
+@media (max-width:719px){.secs{grid-template-columns:repeat(2,minmax(0,1fr))}.k3,.k4,.k5,.k6{--k:2}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px 9px;text-decoration:none;color:var(--text);display:block;transition:background .12s,border-color .12s}
 .card:hover,.card:focus-visible{background:var(--hov-soft);border-color:var(--hov);outline:none}
-.card h2{font-size:24px;margin:0 0 10px}
-.card .main{font-size:19px;line-height:1.35;margin-bottom:8px}
-.card .small{font-size:17px;color:var(--muted);line-height:1.4}
-h2.sec{font-size:26px;margin:38px 0 6px}
-.secsub{color:var(--muted);font-size:18px;line-height:1.5;margin-bottom:18px}
-.ch{font-size:15px;color:var(--muted);font-weight:normal;margin-right:6px}
-footer{margin-top:40px;color:var(--muted);font-size:15px}
+.card h2{font-size:18px;line-height:1.2;margin:0 0 3px}
+.card .main{font-size:15px;line-height:1.25;margin-bottom:2px}
+.card .small{font-size:14px;color:var(--muted);line-height:1.25}
+h2.sec{font-size:17px;line-height:1.2;margin:0 0 5px}
+.ch{white-space:nowrap;font-size:14px;color:var(--muted);font-weight:normal;margin-right:5px}
+sub{line-height:0}
+footer{margin-top:2px;color:var(--muted);font-size:13px}
+@media (max-width:479px){header{flex-direction:column;gap:6px}}
 </style>
 </head>
 <body>
@@ -38,136 +45,138 @@ footer{margin-top:40px;color:var(--muted);font-size:15px}
     </div>
     <button id="themeBtn"></button>
   </header>
-  <h2 class="sec" style="margin-top:0">Εικονικό εργαστήριο</h2>
-  <div class="secsub">Σχεδίασε μόνος σου κυκλώματα και μέτρησε με βολτόμετρο και αμπερόμετρο.</div>
-  <div class="grid">
-    <a class="card" data-sim href="idou-circuits-analog.html">
-      <h2>🛠 idou circuits <span style="font-size:.68em;font-weight:normal;white-space:nowrap">(analog)</span></h2>
-      <div class="main">Φτιάξε το δικό σου κύκλωμα</div>
-      <div class="small">Πηγή · αντιστάσεις · LED · βολτόμετρο · αμπερόμετρο</div>
-    </a>
+  <div class="secs">
+  <section class="k1">
+    <h2 class="sec" title="Σχεδίασε μόνος σου κυκλώματα και μέτρησε με βολτόμετρο και αμπερόμετρο.">Εικονικό εργαστήριο</h2>
+    <div class="grid">
+      <a class="card" data-sim href="idou-circuits-analog.html">
+        <h2>🛠 idou circuits <span style="font-size:.68em;font-weight:normal;white-space:nowrap">(analog)</span></h2>
+        <div class="main">Φτιάξε το δικό σου κύκλωμα</div>
+        <div class="small">Πηγή · αντιστάσεις · LED · βολτόμετρο · αμπερόμετρο</div>
+      </a>
+    </div>
+  </section>
+  <section class="k1">
+    <h2 class="sec" title="Αναλογικά και ψηφιακά σήματα και μεγέθη."><span class="ch">Κεφ. 1</span>Εισαγωγή στην Ηλεκτρονική</h2>
+    <div class="grid">
+      <a class="card" data-sim href="analog_digital.html">
+        <h2>Αναλογικό και ψηφιακό σήμα</h2>
+        <div class="main">Συνεχείς και διακριτές τιμές</div>
+        <div class="small">Ποτενσιόμετρο · δειγματοληψία</div>
+      </a>
+    </div>
+  </section>
+  <section class="k1">
+    <h2 class="sec" title="Δομή των ημιαγωγών, ηλεκτρόνια, οπές και προσμίξεις."><span class="ch">Κεφ. 2</span>Ημιαγωγοί</h2>
+    <div class="grid">
+      <a class="card" data-sim href="semiconductors.html">
+        <h2>Ημιαγωγοί</h2>
+        <div class="main">Ηλεκτρόνια και οπές</div>
+        <div class="small">Ενδογενής · τύπου N · τύπου P</div>
+      </a>
+    </div>
+  </section>
+  <section class="k5">
+    <h2 class="sec" title="Η δίοδος PN, η δίοδος Zener και τα κυκλώματα ανόρθωσης και ψαλιδισμού."><span class="ch">Κεφ. 3</span>Κρυσταλλοδίοδοι</h2>
+    <div class="grid">
+      <a class="card" data-sim href="pn_junction.html">
+        <h2>Επαφή PN</h2>
+        <div class="main">Περιοχή απογύμνωσης · ιόντα</div>
+        <div class="small">Φραγμός δυναμικού V<sub>0</sub> · ορθή και ανάστροφη πόλωση</div>
+      </a>
+      <a class="card" data-sim href="diode_loadline.html">
+        <h2>Δίοδος PN</h2>
+        <div class="main">Χαρακτηριστική I – V</div>
+        <div class="small">Ευθεία φόρτου · σημείο λειτουργίας Q</div>
+      </a>
+      <a class="card" data-sim href="zener_regulator.html">
+        <h2>Δίοδος Zener</h2>
+        <div class="main">Σταθεροποιητής τάσης</div>
+        <div class="small">V<sub>Z</sub> σταθερή · όρια R<sub>min</sub>, R<sub>max</sub></div>
+      </a>
+      <a class="card" data-sim href="rectifiers.html">
+        <h2>Ανορθωτές</h2>
+        <div class="main">Ημιανόρθωση · πλήρης ανόρθωση</div>
+        <div class="small">Γέφυρα · φίλτρο πυκνωτή</div>
+      </a>
+      <a class="card" data-sim href="clippers.html">
+        <h2>Ψαλιδιστές</h2>
+        <div class="main">Ψαλιδισμός σήματος</div>
+        <div class="small">Διπλασιαστής τάσης V<sub>C2</sub> = 2V<sub>m</sub></div>
+      </a>
+    </div>
+  </section>
+  <section class="k3">
+    <h2 class="sec" title="Το διπολικό τρανζίστορ, ο ενισχυτής κοινού εκπομπού και το JFET."><span class="ch">Κεφ. 4</span>Τρανζίστορ</h2>
+    <div class="grid">
+      <a class="card" data-sim href="bjt_ce.html">
+        <h2>Τρανζίστορ NPN</h2>
+        <div class="main">Κοινός εκπομπός</div>
+        <div class="small">I<sub>C</sub> = β · I<sub>B</sub> · κόρος, αποκοπή, ενεργός</div>
+      </a>
+      <a class="card" data-sim href="bjt_amplifier.html">
+        <h2>Ενισχυτής κοινού εκπομπού</h2>
+        <div class="main">Πόλωση με διαιρέτη τάσης</div>
+        <div class="small">Απολαβή τάσης A<sub>V</sub></div>
+      </a>
+      <a class="card" data-sim href="jfet.html">
+        <h2>JFET καναλιού N</h2>
+        <div class="main">Χαρακτηριστικές απαγωγού</div>
+        <div class="small">Διαγωγιμότητα · I<sub>DSS</sub>, V<sub>P</sub></div>
+      </a>
+    </div>
+  </section>
+  <section class="k1">
+    <h2 class="sec" title="Δίοδος Shockley, SCR, DIAC και TRIAC."><span class="ch">Κεφ. 5</span>Στοιχεία τεσσάρων στρώσεων</h2>
+    <div class="grid">
+      <a class="card" data-sim href="thyristors.html">
+        <h2>Θυρίστορ</h2>
+        <div class="main">Δίοδος Shockley · SCR · TRIAC</div>
+        <div class="small">Σκανδαλισμός · ρυθμιστής φωτισμού με DIAC</div>
+      </a>
+    </div>
+  </section>
+  <section class="k1">
+    <h2 class="sec" title="Φωτοπηγές, φωτοφωρατές και οπτικός συζεύκτης."><span class="ch">Κεφ. 6</span>Οπτοηλεκτρονική</h2>
+    <div class="grid">
+      <a class="card" data-sim href="optoelectronics.html">
+        <h2>Οπτοηλεκτρονική</h2>
+        <div class="main">R = (V<sub>i</sub> − V<sub>F</sub>) / I<sub>F</sub></div>
+        <div class="small">Δίοδος LED · φωτοφωρατές · οπτικός συζεύκτης</div>
+      </a>
+    </div>
+  </section>
+  <section class="k1">
+    <h2 class="sec" title="Τα βασικά κυκλώματα με τελεστικό ενισχυτή."><span class="ch">Κεφ. 8</span>Τελεστικοί ενισχυτές</h2>
+    <div class="grid">
+      <a class="card" data-sim href="opamp.html">
+        <h2>Τελεστικός ενισχυτής</h2>
+        <div class="main">A = 1 + R<sub>1</sub> / R<sub>2</sub>, A = −R<sub>1</sub> / R<sub>2</sub></div>
+        <div class="small">Μη αναστρέφων · ακόλουθος · αναστρέφων · αθροιστής · αφαιρέτης</div>
+      </a>
+    </div>
+  </section>
+  <section class="k1">
+    <h2 class="sec" title="Αισθητήρια θερμοκρασίας, φωτός και στάθμης (Συλλογή, Μεταφορά και Έλεγχος Δεδομένων, κεφ. 2).">Αισθητήρια</h2>
+    <div class="grid">
+      <a class="card" data-sim href="sensors.html">
+        <h2>Αισθητήρια</h2>
+        <div class="main">y = S · x</div>
+        <div class="small">Θερμοκρασία (NTC) · φως · στάθμη με φλοτέρ</div>
+      </a>
+    </div>
+  </section>
+  <section class="k1">
+    <h2 class="sec" title="Προσομοιώσεις για το μάθημα της Ηλεκτροτεχνίας, σε ξεχωριστή σελίδα.">Ηλεκτροτεχνία</h2>
+    <div class="grid">
+      <a class="card" data-sim href="electrotechnia/index.html">
+        <h2>⚡ Ηλεκτροτεχνία</h2>
+        <div class="main">20 προσομοιώσεις</div>
+        <div class="small">Συνεχές ρεύμα · πηγές · ισχύς · πεδίο και πυκνωτές · πηνία · εναλλασσόμενο</div>
+      </a>
+    </div>
+  </section>
   </div>
-
-  <h2 class="sec"><span class="ch">Κεφ. 1</span>Εισαγωγή στην Ηλεκτρονική</h2>
-  <div class="secsub">Αναλογικά και ψηφιακά σήματα και μεγέθη.</div>
-  <div class="grid">
-    <a class="card" data-sim href="analog_digital.html">
-      <h2>Αναλογικό και ψηφιακό σήμα</h2>
-      <div class="main">Συνεχείς και διακριτές τιμές</div>
-      <div class="small">Ποτενσιόμετρο · δειγματοληψία</div>
-    </a>
-  </div>
-
-  <h2 class="sec"><span class="ch">Κεφ. 2</span>Ημιαγωγοί</h2>
-  <div class="secsub">Δομή των ημιαγωγών, ηλεκτρόνια, οπές και προσμίξεις.</div>
-  <div class="grid">
-    <a class="card" data-sim href="semiconductors.html">
-      <h2>Ημιαγωγοί</h2>
-      <div class="main">Ηλεκτρόνια και οπές</div>
-      <div class="small">Ενδογενής · τύπου N · τύπου P</div>
-    </a>
-  </div>
-
-  <h2 class="sec"><span class="ch">Κεφ. 3</span>Κρυσταλλοδίοδοι</h2>
-  <div class="secsub">Η δίοδος PN, η δίοδος Zener και τα κυκλώματα ανόρθωσης και ψαλιδισμού.</div>
-  <div class="grid">
-    <a class="card" data-sim href="pn_junction.html">
-      <h2>Επαφή PN</h2>
-      <div class="main">Περιοχή απογύμνωσης · ιόντα</div>
-      <div class="small">Φραγμός δυναμικού V<sub>0</sub> · ορθή και ανάστροφη πόλωση</div>
-    </a>
-    <a class="card" data-sim href="diode_loadline.html">
-      <h2>Δίοδος PN</h2>
-      <div class="main">Χαρακτηριστική I – V</div>
-      <div class="small">Ευθεία φόρτου · σημείο λειτουργίας Q</div>
-    </a>
-    <a class="card" data-sim href="zener_regulator.html">
-      <h2>Δίοδος Zener</h2>
-      <div class="main">Σταθεροποιητής τάσης</div>
-      <div class="small">V<sub>Z</sub> σταθερή · όρια R<sub>min</sub>, R<sub>max</sub></div>
-    </a>
-    <a class="card" data-sim href="rectifiers.html">
-      <h2>Ανορθωτές</h2>
-      <div class="main">Ημιανόρθωση · πλήρης ανόρθωση</div>
-      <div class="small">Γέφυρα · φίλτρο πυκνωτή</div>
-    </a>
-    <a class="card" data-sim href="clippers.html">
-      <h2>Ψαλιδιστές</h2>
-      <div class="main">Ψαλιδισμός σήματος</div>
-      <div class="small">Διπλασιαστής τάσης V<sub>C2</sub> = 2V<sub>m</sub></div>
-    </a>
-  </div>
-
-  <h2 class="sec"><span class="ch">Κεφ. 4</span>Τρανζίστορ</h2>
-  <div class="secsub">Το διπολικό τρανζίστορ, ο ενισχυτής κοινού εκπομπού και το JFET.</div>
-  <div class="grid">
-    <a class="card" data-sim href="bjt_ce.html">
-      <h2>Τρανζίστορ NPN</h2>
-      <div class="main">Κοινός εκπομπός</div>
-      <div class="small">I<sub>C</sub> = β · I<sub>B</sub> · κόρος, αποκοπή, ενεργός</div>
-    </a>
-    <a class="card" data-sim href="bjt_amplifier.html">
-      <h2>Ενισχυτής κοινού εκπομπού</h2>
-      <div class="main">Πόλωση με διαιρέτη τάσης</div>
-      <div class="small">Απολαβή τάσης A<sub>V</sub></div>
-    </a>
-    <a class="card" data-sim href="jfet.html">
-      <h2>JFET καναλιού N</h2>
-      <div class="main">Χαρακτηριστικές απαγωγού</div>
-      <div class="small">Διαγωγιμότητα · I<sub>DSS</sub>, V<sub>P</sub></div>
-    </a>
-  </div>
-
-  <h2 class="sec"><span class="ch">Κεφ. 5</span>Στοιχεία τεσσάρων στρώσεων</h2>
-  <div class="secsub">Δίοδος Shockley, SCR, DIAC και TRIAC.</div>
-  <div class="grid">
-    <a class="card" data-sim href="thyristors.html">
-      <h2>Θυρίστορ</h2>
-      <div class="main">Δίοδος Shockley · SCR · TRIAC</div>
-      <div class="small">Σκανδαλισμός · ρυθμιστής φωτισμού με DIAC</div>
-    </a>
-  </div>
-
-  <h2 class="sec"><span class="ch">Κεφ. 6</span>Οπτοηλεκτρονική</h2>
-  <div class="secsub">Φωτοπηγές, φωτοφωρατές και οπτικός συζεύκτης.</div>
-  <div class="grid">
-    <a class="card" data-sim href="optoelectronics.html">
-      <h2>Οπτοηλεκτρονική</h2>
-      <div class="main">R = (V<sub>i</sub> − V<sub>F</sub>) / I<sub>F</sub></div>
-      <div class="small">Δίοδος LED · φωτοφωρατές · οπτικός συζεύκτης</div>
-    </a>
-  </div>
-
-  <h2 class="sec"><span class="ch">Κεφ. 8</span>Τελεστικοί ενισχυτές</h2>
-  <div class="secsub">Τα βασικά κυκλώματα με τελεστικό ενισχυτή.</div>
-  <div class="grid">
-    <a class="card" data-sim href="opamp.html">
-      <h2>Τελεστικός ενισχυτής</h2>
-      <div class="main">A = 1 + R<sub>1</sub> / R<sub>2</sub>, A = −R<sub>1</sub> / R<sub>2</sub></div>
-      <div class="small">Μη αναστρέφων · ακόλουθος · αναστρέφων · αθροιστής · αφαιρέτης</div>
-    </a>
-  </div>
-
-  <h2 class="sec">Αισθητήρια</h2>
-  <div class="secsub">Αισθητήρια θερμοκρασίας, φωτός και στάθμης (Συλλογή, Μεταφορά και Έλεγχος Δεδομένων, κεφ. 2).</div>
-  <div class="grid">
-    <a class="card" data-sim href="sensors.html">
-      <h2>Αισθητήρια</h2>
-      <div class="main">y = S · x</div>
-      <div class="small">Θερμοκρασία (NTC) · φως · στάθμη με φλοτέρ</div>
-    </a>
-  </div>
-
-  <h2 class="sec">Ηλεκτροτεχνία</h2>
-  <div class="secsub">Προσομοιώσεις για το μάθημα της Ηλεκτροτεχνίας, σε ξεχωριστή σελίδα.</div>
-  <div class="grid">
-    <a class="card" data-sim href="electrotechnia/index.html">
-      <h2>⚡ Ηλεκτροτεχνία</h2>
-      <div class="main">20 προσομοιώσεις</div>
-      <div class="small">Συνεχές ρεύμα · πηγές · ισχύς · πεδίο και πυκνωτές · πηνία · εναλλασσόμενο</div>
-    </a>
-  </div>
-
   <footer>Ιωάννης Δούφλιας · κώδικας MIT · περιεχόμενο CC BY-NC-SA 4.0</footer>
 </div>
 <script>
